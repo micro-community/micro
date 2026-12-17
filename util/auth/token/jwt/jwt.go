@@ -21,7 +21,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/golang-jwt/jwt"
+	"github.com/golang-jwt/jwt/v5"
 	"github.com/micro-community/micro/v3/service/auth"
 	"github.com/micro-community/micro/v3/util/auth/token"
 )
@@ -33,7 +33,7 @@ type authClaims struct {
 	Metadata map[string]string `json:"metadata"`
 	Name     string            `json:"name"`
 
-	jwt.StandardClaims
+	jwt.RegisteredClaims
 }
 
 // JWT implementation of token provider
@@ -80,10 +80,10 @@ func (j *JWT) Generate(acc *auth.Account, opts ...token.GenerateOption) (*token.
 	expiry := time.Now().Add(options.Expiry)
 	t := jwt.NewWithClaims(jwt.SigningMethodRS256, authClaims{
 		Type: acc.Type, Scopes: acc.Scopes, Metadata: acc.Metadata, Name: name,
-		StandardClaims: jwt.StandardClaims{
+		RegisteredClaims: jwt.RegisteredClaims{
 			Subject:   acc.ID,
 			Issuer:    acc.Issuer,
-			ExpiresAt: expiry.Unix(),
+			ExpiresAt: jwt.NewNumericDate(expiry),
 		},
 	})
 	tok, err := t.SignedString(key)
@@ -118,7 +118,10 @@ func (j *JWT) Inspect(t string) (*auth.Account, error) {
 	}
 
 	// parse the public key
-	res, err := jwt.ParseWithClaims(t, &authClaims{}, func(token *jwt.Token) (interface{}, error) {
+	res, err := jwt.ParseWithClaims(t, &authClaims{}, func(tk *jwt.Token) (interface{}, error) {
+		if _, ok := tk.Method.(*jwt.SigningMethodRSA); !ok {
+			return nil, token.ErrInvalidToken
+		}
 		return jwt.ParseRSAPublicKeyFromPEM(pub)
 	})
 	if err != nil {
