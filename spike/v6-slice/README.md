@@ -1,0 +1,20 @@
+# go-micro v6 vertical-slice spike
+
+Feasibility spike for borrowing a minimal go-micro v6 RPC closure into this
+repository without taking a module dependency on `go-micro.dev/v6`.
+
+- `upstream/` — 32 packages (119 non-test Go files) copied from
+  `go-micro.dev/v6@v6.18.0`; only import paths were rewritten. See
+  `upstream/PROVENANCE.md` and `upstream/LICENSE` for source and Apache-2.0
+  attribution details.
+- `slice_test.go` — starts a copied v6 server (memory registry, memory broker,
+  HTTP transport) and performs a real unary RPC using the copied v6 client.
+- This directory is a separate Go module on purpose, so the root module's
+  build/vet/test commands do not include the spike.
+
+Run:
+
+```sh
+cd spike/v6-slice
+GOPROXY=off go test -v ./...
+```
