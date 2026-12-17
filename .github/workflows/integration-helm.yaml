@@ -9,26 +9,21 @@ jobs:
       DOCKER_BUILDKIT: "1"
     steps:
       - name: Checkout
-        uses: actions/checkout@v1
-      - name: Set up go 1.18
-        uses: actions/setup-go@v2
+        uses: actions/checkout@v4
+      - name: Set up Go
+        uses: actions/setup-go@v5
         with:
-          go-version: 1.18
-        id: go
+          go-version: stable
+          cache: true
       - name: Install Protoc
-        uses: arduino/setup-protoc@master
+        uses: arduino/setup-protoc@v3
 
       # http://man7.org/linux/man-pages/man1/date.1.html
       - name: Get Date
         id: get-date
         run: |
-          echo "::set-output name=date::$(/bin/date -u "+%Y%m%d")"
+          echo "date=$(/bin/date -u "+%Y%m%d")" >> "$GITHUB_OUTPUT"
         shell: bash
-      - name: Enable caching
-        uses: actions/cache@v2
-        with:
-          path: ~/go/pkg/mod
-          key: ${{ runner.os }}-go-kind-${{ steps.get-date.outputs.date }}
 
       # We set up a local docker registry to push to and pull from. We need to set up the Kind cluster to pull from this
       # We don't currently cache this because it doesn't seem to speed up the build
@@ -51,7 +46,7 @@ jobs:
           docker push localhost:5000/cells:v3
 
       - name: Setup Kind
-        uses: engineerd/setup-kind@v0.5.0
+        uses: engineerd/setup-kind@v0.6.2
         with:
           config: scripts/kind/kind-config.yaml
           version: v0.8.1

@@ -1,21 +1,23 @@
-FROM alpine:3.12.1 as builder
+FROM golang:1.27-alpine AS builder
 
-COPY --from=golang:1.18-alpine /usr/local/go/ /usr/local/go/
-ENV PATH="/usr/local/go/bin:${PATH}"
-RUN apk --no-cache add make git gcc libtool musl-dev
+WORKDIR /src
+RUN apk add --no-cache make git gcc musl-dev
 
-COPY go.mod .
-COPY go.sum .
+COPY go.mod go.sum ./
 RUN go mod download
-COPY . /
-RUN make ; rm -rf $GOPATH/pkg/mod
 
-FROM alpine:3.12.1
-COPY --from=golang:1.18-alpine /usr/local/go/ /usr/local/go/
-ENV PATH="/usr/local/go/bin:${PATH}"
+COPY . .
+RUN make build
 
-RUN apk --no-cache add make git gcc libtool musl-dev
-RUN apk --no-cache add ca-certificates && rm -rf /var/cache/apk/* /tmp/* 
+FROM alpine:3.22
 
-COPY --from=builder /micro /micro
-ENTRYPOINT ["/micro"]
+RUN apk add --no-cache ca-certificates \
+    && addgroup -S micro \
+    && adduser -S -G micro -h /home/micro micro
+
+COPY --from=builder /src/micro /usr/local/bin/micro
+
+USER micro
+WORKDIR /home/micro
+
+ENTRYPOINT ["/usr/local/bin/micro"]
