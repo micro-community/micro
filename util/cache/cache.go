@@ -19,6 +19,9 @@ func New() *Cache {
 	}
 }
 
+// jsonCodec sorts map keys so cache keys are deterministic across calls.
+var jsonCodec = sonic.Config{SortMapKeys: true}.Froze()
+
 // Cache for responses
 type Cache struct {
 	cache *cache.Cache
@@ -59,7 +62,7 @@ func (c *Cache) List() map[string]string {
 func key(ctx context.Context, req client.Request) string {
 	ns, _ := metadata.Get(ctx, "Micro-Namespace")
 
-	bytes, _ := sonic.Marshal(map[string]interface{}{
+	bytes, _ := jsonCodec.Marshal(map[string]interface{}{
 		"namespace": ns,
 		"request": map[string]interface{}{
 			"service":  req.Service(),

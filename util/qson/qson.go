@@ -29,6 +29,9 @@ import (
 )
 
 var (
+	// jsonCodec sorts map keys so generated JSON is deterministic.
+	jsonCodec = sonic.Config{SortMapKeys: true}.Froze()
+
 	// ErrInvalidParam is returned when invalid data is provided to the ToJSON or Unmarshal function.
 	// Specifically, this will be returned when there is no equals sign present in the URL query parameter.
 	ErrInvalidParam error = errors.New("qson: invalid url query param provided")
@@ -92,7 +95,7 @@ func ToJSON(query string) ([]byte, error) {
 		}
 		builder = merge(builder, tempMap)
 	}
-	return sonic.Marshal(builder)
+	return jsonCodec.Marshal(builder)
 }
 
 // queryToMap turns something like a[b][c]=4 into
