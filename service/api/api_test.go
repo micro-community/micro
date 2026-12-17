@@ -17,6 +17,7 @@ package api_test
 import (
 	"bytes"
 	"net/http"
+	"reflect"
 	"strings"
 	"testing"
 
@@ -199,7 +200,14 @@ func TestRequestPayloadFromRequest(t *testing.T) {
 		if err != nil {
 			t.Fatalf("Failed to extract payload from request: %v", err)
 		}
-		if string(extByte) != string(jsonUrlBytes) {
+		var got, want interface{}
+		if err := sonic.Unmarshal(extByte, &got); err != nil {
+			t.Fatalf("Failed to unmarshal extracted payload: %v", err)
+		}
+		if err := sonic.Unmarshal(jsonUrlBytes, &want); err != nil {
+			t.Fatalf("Failed to unmarshal expected payload: %v", err)
+		}
+		if !reflect.DeepEqual(got, want) {
 			t.Fatalf("Expected %v and %v to match", string(extByte), jsonUrlBytes)
 		}
 	})

@@ -263,6 +263,9 @@ func slice(s string) []string {
 // RequestPayload takes a *http.Request and returns the payload
 // If the request is a GET the query string parameters are extracted and marshaled to JSON and the raw bytes are returned.
 // If the request method is a POST the request body is read and returned
+// sortedJSON sorts map keys so serialized payloads are deterministic.
+var sortedJSON = sonic.Config{SortMapKeys: true}.Froze()
+
 func RequestPayload(r *http.Request) ([]byte, error) {
 	var err error
 
@@ -309,7 +312,7 @@ func RequestPayload(r *http.Request) ([]byte, error) {
 		}
 
 		// marshal
-		return sonic.Marshal(vals)
+		return sortedJSON.Marshal(vals)
 	case strings.Contains(ct, "multipart/form-data"):
 		// 10MB buffer
 		if err := r.ParseMultipartForm(int64(10 << 20)); err != nil {
@@ -330,7 +333,7 @@ func RequestPayload(r *http.Request) ([]byte, error) {
 			}
 			vals[k] = b
 		}
-		return sonic.Marshal(vals)
+		return sortedJSON.Marshal(vals)
 		// TODO: application/grpc
 	}
 
@@ -403,7 +406,7 @@ func RequestPayload(r *http.Request) ([]byte, error) {
 	}
 	pathbuf := []byte("{}")
 	if len(req) > 0 {
-		pathbuf, err = sonic.Marshal(req)
+		pathbuf, err = sortedJSON.Marshal(req)
 		if err != nil {
 			return nil, err
 		}
@@ -477,7 +480,7 @@ func RequestPayload(r *http.Request) ([]byte, error) {
 			dstmap[ps[0]] = em
 		}
 
-		bodyout, err := sonic.Marshal(dstmap)
+		bodyout, err := sortedJSON.Marshal(dstmap)
 		if err != nil {
 			return nil, err
 		}
