@@ -144,7 +144,8 @@ func TestHTTPTransportError(t *testing.T) {
 				if err == io.EOF {
 					return
 				}
-				t.Fatal(err)
+				t.Error(err)
+				return
 			}
 
 			sock.(*httpTransportSocket).error(&transport.Message{
@@ -186,11 +187,13 @@ func TestHTTPTransportError(t *testing.T) {
 
 	err = c.Recv(&rm)
 	if err == nil {
-		t.Fatal("Expected error but got nil")
+		t.Error("Expected error but got nil")
+		return
 	}
 
 	if err.Error() != "500 Internal Server Error: an error occurred" {
-		t.Fatalf("Did not receive expected error, got: %v", err)
+		t.Errorf("Did not receive expected error, got: %v", err)
+		return
 	}
 
 	close(done)
@@ -218,7 +221,8 @@ func TestHTTPTransportTimeout(t *testing.T) {
 			case <-done:
 				return
 			case <-time.After(time.Second):
-				t.Fatal("deadline not executed")
+				t.Error("deadline not executed")
+				return
 			}
 		}()
 

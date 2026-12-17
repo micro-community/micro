@@ -23,7 +23,8 @@ func TestServer_StartStop(t *testing.T) {
 	s := makeService(t)
 	serv, err := NewServer(&Config{Zone: s, LocalhostChecking: true})
 	if err != nil {
-		t.Fatalf("err: %v", err)
+		t.Errorf("err: %v", err)
+		return
 	}
 	defer serv.Shutdown()
 }
@@ -31,7 +32,8 @@ func TestServer_StartStop(t *testing.T) {
 func TestServer_Lookup(t *testing.T) {
 	serv, err := NewServer(&Config{Zone: makeServiceWithServiceName(t, "_foobar._tcp"), LocalhostChecking: true})
 	if err != nil {
-		t.Fatalf("err: %v", err)
+		t.Errorf("err: %v", err)
+		return
 	}
 	defer serv.Shutdown()
 
@@ -42,18 +44,22 @@ func TestServer_Lookup(t *testing.T) {
 		select {
 		case e := <-entries:
 			if e.Name != "hostname._foobar._tcp.local." {
-				t.Fatalf("bad: %v", e)
+				t.Errorf("bad: %v", e)
+				return
 			}
 			if e.Port != 80 {
-				t.Fatalf("bad: %v", e)
+				t.Errorf("bad: %v", e)
+				return
 			}
 			if e.Info != "Local web server" {
-				t.Fatalf("bad: %v", e)
+				t.Errorf("bad: %v", e)
+				return
 			}
 			found = true
 
 		case <-time.After(80 * time.Millisecond):
-			t.Fatalf("timeout")
+			t.Errorf("timeout")
+			return
 		}
 		close(doneCh)
 	}()
@@ -66,10 +72,12 @@ func TestServer_Lookup(t *testing.T) {
 	}
 	err = Query(params)
 	if err != nil {
-		t.Fatalf("err: %v", err)
+		t.Errorf("err: %v", err)
+		return
 	}
 	<-doneCh
 	if !found {
-		t.Fatalf("record not found")
+		t.Errorf("record not found")
+		return
 	}
 }

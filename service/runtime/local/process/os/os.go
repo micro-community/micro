@@ -114,5 +114,5 @@ func (p *Process) Wait(pid *process.PID) error {
 		return nil
 	}
 
-	return fmt.Errorf(ps.String())
+	return fmt.Errorf("%s", ps.String())
 }

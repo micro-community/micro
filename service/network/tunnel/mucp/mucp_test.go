@@ -30,7 +30,8 @@ func testBrokenTunAccept(t *testing.T, tun tunnel.Tunnel, wait chan bool, wg *sy
 	// listen on some virtual address
 	tl, err := tun.Listen("test-tunnel")
 	if err != nil {
-		t.Fatal(err)
+		t.Error(err)
+		return
 	}
 
 	// receiver ready; notify sender
@@ -39,14 +40,16 @@ func testBrokenTunAccept(t *testing.T, tun tunnel.Tunnel, wait chan bool, wg *sy
 	// accept a connection
 	c, err := tl.Accept()
 	if err != nil {
-		t.Fatal(err)
+		t.Error(err)
+		return
 	}
 
 	// accept the message and close the tunnel
 	// we do this to simulate loss of network connection
 	m := new(transport.Message)
 	if err := c.Recv(m); err != nil {
-		t.Fatal(err)
+		t.Error(err)
+		return
 	}
 
 	// close all the links
@@ -60,7 +63,8 @@ func testBrokenTunAccept(t *testing.T, tun tunnel.Tunnel, wait chan bool, wg *sy
 	// accept the message
 	m = new(transport.Message)
 	if err := c.Recv(m); err != nil {
-		t.Fatal(err)
+		t.Error(err)
+		return
 	}
 
 	// notify the sender we have received
@@ -76,7 +80,8 @@ func testBrokenTunSend(t *testing.T, tun tunnel.Tunnel, wait chan bool, wg *sync
 	// dial a new session
 	c, err := tun.Dial("test-tunnel")
 	if err != nil {
-		t.Fatal(err)
+		t.Error(err)
+		return
 	}
 	defer c.Close()
 
@@ -88,7 +93,8 @@ func testBrokenTunSend(t *testing.T, tun tunnel.Tunnel, wait chan bool, wg *sync
 
 	// send the message
 	if err := c.Send(&m); err != nil {
-		t.Fatal(err)
+		t.Error(err)
+		return
 	}
 
 	// wait for the listener to get ready
@@ -99,7 +105,8 @@ func testBrokenTunSend(t *testing.T, tun tunnel.Tunnel, wait chan bool, wg *sync
 
 	// send the message
 	if err := c.Send(&m); err != nil {
-		t.Fatal(err)
+		t.Error(err)
+		return
 	}
 
 	// wait for the listener to receive the message
@@ -115,7 +122,8 @@ func testAccept(t *testing.T, tun tunnel.Tunnel, wait chan bool, wg *sync.WaitGr
 	// listen on some virtual address
 	tl, err := tun.Listen("test-tunnel")
 	if err != nil {
-		t.Fatal(err)
+		t.Error(err)
+		return
 	}
 
 	// receiver ready; notify sender
@@ -124,24 +132,28 @@ func testAccept(t *testing.T, tun tunnel.Tunnel, wait chan bool, wg *sync.WaitGr
 	// accept a connection
 	c, err := tl.Accept()
 	if err != nil {
-		t.Fatal(err)
+		t.Error(err)
+		return
 	}
 
 	// get a message
 	// accept the message
 	m := new(transport.Message)
 	if err := c.Recv(m); err != nil {
-		t.Fatal(err)
+		t.Error(err)
+		return
 	}
 
 	if v := m.Header["test"]; v != "send" {
-		t.Fatalf("Accept side expected test:send header. Received: %s", v)
+		t.Errorf("Accept side expected test:send header. Received: %s", v)
+		return
 	}
 
 	// now respond
 	m.Header["test"] = "accept"
 	if err := c.Send(m); err != nil {
-		t.Fatal(err)
+		t.Error(err)
+		return
 	}
 
 	wait <- true
@@ -159,7 +171,8 @@ func testSend(t *testing.T, tun tunnel.Tunnel, wait chan bool, wg *sync.WaitGrou
 	// dial a new session
 	c, err := tun.Dial("test-tunnel")
 	if err != nil {
-		t.Fatal(err)
+		t.Error(err)
+		return
 	}
 	defer c.Close()
 
@@ -171,19 +184,22 @@ func testSend(t *testing.T, tun tunnel.Tunnel, wait chan bool, wg *sync.WaitGrou
 
 	// send the message
 	if err := c.Send(&m); err != nil {
-		t.Fatal(err)
+		t.Error(err)
+		return
 	}
 
 	// now wait for the response
 	mr := new(transport.Message)
 	if err := c.Recv(mr); err != nil {
-		t.Fatal(err)
+		t.Error(err)
+		return
 	}
 
 	<-wait
 
 	if v := mr.Header["test"]; v != "accept" {
-		t.Fatalf("Message not received from accepted side. Received: %s", v)
+		t.Errorf("Message not received from accepted side. Received: %s", v)
+		return
 	}
 }
 
@@ -202,14 +218,16 @@ func TestTunnel(t *testing.T) {
 	// start tunB
 	err := tunB.Connect()
 	if err != nil {
-		t.Fatal(err)
+		t.Error(err)
+		return
 	}
 	defer tunB.Close()
 
 	// start tunA
 	err = tunA.Connect()
 	if err != nil {
-		t.Fatal(err)
+		t.Error(err)
+		return
 	}
 	defer tunA.Close()
 
@@ -239,7 +257,8 @@ func TestLoopbackTunnel(t *testing.T) {
 	// start tunnel
 	err := tun.Connect()
 	if err != nil {
-		t.Fatal(err)
+		t.Error(err)
+		return
 	}
 	defer tun.Close()
 
@@ -276,14 +295,16 @@ func TestTunnelRTTRate(t *testing.T) {
 	// start tunB
 	err := tunB.Connect()
 	if err != nil {
-		t.Fatal(err)
+		t.Error(err)
+		return
 	}
 	defer tunB.Close()
 
 	// start tunA
 	err = tunA.Connect()
 	if err != nil {
-		t.Fatal(err)
+		t.Error(err)
+		return
 	}
 	defer tunA.Close()
 
@@ -333,14 +354,16 @@ func TestReconnectTunnel(t *testing.T) {
 	// start tunnel
 	err := tunB.Connect()
 	if err != nil {
-		t.Fatal(err)
+		t.Error(err)
+		return
 	}
 	defer tunB.Close()
 
 	// start tunnel
 	err = tunA.Connect()
 	if err != nil {
-		t.Fatal(err)
+		t.Error(err)
+		return
 	}
 	defer tunA.Close()
 

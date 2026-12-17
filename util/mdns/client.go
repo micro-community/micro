@@ -99,14 +99,13 @@ func Query(params *QueryParam) error {
 		params.Domain = "local"
 	}
 
+	var cancel context.CancelFunc
 	if params.Context == nil {
 		if params.Timeout == 0 {
 			params.Timeout = time.Second
 		}
-		params.Context, _ = context.WithTimeout(context.Background(), params.Timeout)
-		if err != nil {
-			return err
-		}
+		params.Context, cancel = context.WithTimeout(context.Background(), params.Timeout)
+		defer cancel()
 	}
 
 	// Run the query
@@ -165,8 +164,6 @@ func Listen(entries chan<- *ServiceEntry, exit chan struct{}) error {
 			}
 		}
 	}
-
-	return nil
 }
 
 // Lookup is the same as Query, however it uses all the default parameters

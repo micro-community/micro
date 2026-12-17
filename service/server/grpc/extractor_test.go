@@ -35,20 +35,20 @@ func (t *TestHandler) Test(ctx context.Context, req *TestRequest, rsp *TestRespo
 }
 
 type TestRequest2 struct {
-	int64Arg        int64                         `json:"int64Arg,omitempty"`
-	stringArg       string                        `json:"stringArg,omitempty"`
-	stringSliceArg  []string                      `json:"stringSliceArg,omitempty"`
-	pointerSliceArg []*TestRequest                `json:"pointerSliceArg,omitempty"`
-	mapArg          map[string]bool               `json:"mapArg,omitempty"`
-	mapPointerArg   map[*TestRequest]TestResponse `json:"mapPointerArg,omitempty"`
+	Int64Arg        int64                         `json:"int64Arg,omitempty"`
+	StringArg       string                        `json:"stringArg,omitempty"`
+	StringSliceArg  []string                      `json:"stringSliceArg,omitempty"`
+	PointerSliceArg []*TestRequest                `json:"pointerSliceArg,omitempty"`
+	MapArg          map[string]bool               `json:"mapArg,omitempty"`
+	MapPointerArg   map[*TestRequest]TestResponse `json:"mapPointerArg,omitempty"`
 }
 type TestResponse2 struct {
-	int64Arg        int64                         `json:"int64Arg,omitempty"`
-	stringArg       string                        `json:"stringArg,omitempty"`
-	stringSliceArg  []string                      `json:"stringSliceArg,omitempty"`
-	pointerSliceArg []*TestRequest                `json:"pointerSliceArg,omitempty"`
-	mapArg          map[string]bool               `json:"mapArg,omitempty"`
-	mapPointerArg   map[*TestRequest]TestResponse `json:"mapPointerArg,omitempty"`
+	Int64Arg        int64                         `json:"int64Arg,omitempty"`
+	StringArg       string                        `json:"stringArg,omitempty"`
+	StringSliceArg  []string                      `json:"stringSliceArg,omitempty"`
+	PointerSliceArg []*TestRequest                `json:"pointerSliceArg,omitempty"`
+	MapArg          map[string]bool               `json:"mapArg,omitempty"`
+	MapPointerArg   map[*TestRequest]TestResponse `json:"mapPointerArg,omitempty"`
 }
 
 func (t *TestHandler) Test2(ctx context.Context, req *TestRequest2, rsp *TestResponse2) error {

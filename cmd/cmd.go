@@ -595,7 +595,7 @@ func (c *command) Init(opts ...Option) error {
 func (c *command) Run() error {
 	defer func() {
 		if r := recover(); r != nil {
-			report.Errorf(nil, fmt.Sprintf("panic: %v", string(debug.Stack())))
+			report.Errorf(nil, "%s", fmt.Sprintf("panic: %v", string(debug.Stack())))
 			panic(r)
 		}
 	}()

@@ -25,7 +25,7 @@ func OpenTraceHandler() server.HandlerWrapper {
 		// return a function that returns a function
 		return func(ctx context.Context, req server.Request, rsp interface{}) error {
 			// Concatenate the operation name:
-			operationName := fmt.Sprintf(req.Service() + "." + req.Endpoint())
+			operationName := req.Service() + "." + req.Endpoint()
 
 			// Don't trace calls to debug:
 			if strings.HasPrefix(req.Endpoint(), "Debug.") {
@@ -35,7 +35,7 @@ func OpenTraceHandler() server.HandlerWrapper {
 			if !ok {
 				md = mmd.Metadata{}
 			}
-			spanCtx, err := opentelemetry.DefaultOpenTracer.Extract(opentracing.TextMap, opentelemetry.MicroMetadataReaderWriter{md})
+			spanCtx, err := opentelemetry.DefaultOpenTracer.Extract(opentracing.TextMap, opentelemetry.MicroMetadataReaderWriter{Metadata: md})
 			if err != nil && err != opentracing.ErrSpanContextNotFound {
 				logger.Errorf("Error reconstructing span %s", err)
 			}
@@ -147,9 +147,9 @@ func (o *opentraceWrapper) Stream(ctx context.Context, req client.Request, opts 
 func (o *opentraceWrapper) wrapContext(ctx context.Context, req client.Request, opts ...client.CallOption) (context.Context, opentracing.Span) {
 	// set the open tracing headers
 	md := mmd.Metadata{}
-	operationName := fmt.Sprintf(req.Service() + "." + req.Endpoint())
+	operationName := fmt.Sprintf("%s", req.Service()+"."+req.Endpoint())
 	span, newCtx := opentracing.StartSpanFromContextWithTracer(ctx, opentelemetry.DefaultOpenTracer, operationName, ext.SpanKindRPCClient)
-	if err := opentelemetry.DefaultOpenTracer.Inject(span.Context(), opentracing.TextMap, opentelemetry.MicroMetadataReaderWriter{md}); err != nil {
+	if err := opentelemetry.DefaultOpenTracer.Inject(span.Context(), opentracing.TextMap, opentelemetry.MicroMetadataReaderWriter{Metadata: md}); err != nil {
 		logger.Errorf("Error injecting span %s", err)
 	}
 	ctx = mmd.MergeContext(newCtx, md, true)

@@ -29,7 +29,8 @@ func call(b *testing.B, c int) {
 	// server listen
 	l, err := tr.Listen("localhost:0")
 	if err != nil {
-		b.Fatal(err)
+		b.Error(err)
+		return
 	}
 	defer l.Close()
 
@@ -57,7 +58,8 @@ func call(b *testing.B, c int) {
 			select {
 			case <-done:
 			default:
-				b.Fatalf("Unexpected accept err: %v", err)
+				b.Errorf("Unexpected accept err: %v", err)
+				return
 			}
 		}
 	}()
@@ -72,19 +74,22 @@ func call(b *testing.B, c int) {
 	// client connection
 	client, err := tr.Dial(l.Addr())
 	if err != nil {
-		b.Fatalf("Unexpected dial err: %v", err)
+		b.Errorf("Unexpected dial err: %v", err)
+		return
 	}
 
 	send := func(c transport.Client) {
 		// send message
 		if err := c.Send(&m); err != nil {
-			b.Fatalf("Unexpected send err: %v", err)
+			b.Errorf("Unexpected send err: %v", err)
+			return
 		}
 
 		var rm transport.Message
 		// receive message
 		if err := c.Recv(&rm); err != nil {
-			b.Fatalf("Unexpected recv err: %v", err)
+			b.Errorf("Unexpected recv err: %v", err)
+			return
 		}
 	}
 
@@ -104,7 +109,8 @@ func call(b *testing.B, c int) {
 		go func() {
 			cl, err := tr.Dial(l.Addr())
 			if err != nil {
-				b.Fatalf("Unexpected dial err: %v", err)
+				b.Errorf("Unexpected dial err: %v", err)
+				return
 			}
 			defer cl.Close()
 

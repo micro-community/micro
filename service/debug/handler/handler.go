@@ -91,7 +91,7 @@ func (d *Debug) Trace(ctx context.Context, req *pb.TraceRequest, rsp *pb.TraceRe
 }
 
 // Log returns some log lines
-func (d *Debug) Log(ctx context.Context, req pb.LogRequest, rsp *pb.LogResponse) error {
+func (d *Debug) Log(ctx context.Context, req *pb.LogRequest, rsp *pb.LogResponse) error {
 	var options []log.ReadOption
 
 	since := time.Unix(req.Since, 0)

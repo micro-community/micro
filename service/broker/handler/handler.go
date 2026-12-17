@@ -18,7 +18,7 @@ func (h *Broker) Publish(ctx context.Context, req *pbBroker.PublishRequest, rsp 
 	// authorize the request
 	acc, ok := auth.AccountFromContext(ctx)
 	if !ok {
-		return errors.Unauthorized("broker.Broker.Publish", inAuthNamespace.ErrForbidden.Error())
+		return errors.Unauthorized("broker.Broker.Publish", "%s", inAuthNamespace.ErrForbidden.Error())
 	}
 
 	// validate the request
@@ -47,7 +47,7 @@ func (h *Broker) Publish(ctx context.Context, req *pbBroker.PublishRequest, rsp 
 	})
 	logger.Debugf("Published message to %s topic in the %v namespace", req.Topic, acc.Issuer)
 	if err != nil {
-		return errors.InternalServerError("broker.Broker.Publish", err.Error())
+		return errors.InternalServerError("broker.Broker.Publish", "%s", err.Error())
 	}
 	return nil
 }
@@ -56,7 +56,7 @@ func (h *Broker) Subscribe(ctx context.Context, req *pbBroker.SubscribeRequest, 
 	// authorize the request
 	acc, ok := auth.AccountFromContext(ctx)
 	if !ok {
-		return errors.Unauthorized("broker.Broker.Subscribe", inAuthNamespace.ErrForbidden.Error())
+		return errors.Unauthorized("broker.Broker.Subscribe", "%s", inAuthNamespace.ErrForbidden.Error())
 	}
 	ns := acc.Issuer
 
@@ -88,7 +88,7 @@ func (h *Broker) Subscribe(ctx context.Context, req *pbBroker.SubscribeRequest, 
 	}
 	sub, err := broker.DefaultBroker.Subscribe(ns+"."+req.Topic, Broker, opts...)
 	if err != nil {
-		return errors.InternalServerError("broker.Broker.Subscribe", err.Error())
+		return errors.InternalServerError("broker.Broker.Subscribe", "%s", err.Error())
 	}
 	defer func() {
 		logger.Debugf("Unsubscribing from topic %s in namespace %v", req.Topic, ns)

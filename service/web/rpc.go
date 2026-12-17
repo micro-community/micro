@@ -49,7 +49,7 @@ func (h *rpcHandler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	defer r.Body.Close()
 
 	badRequest := func(description string) {
-		e := errors.BadRequest("go.micro.rpc", description)
+		e := errors.BadRequest("go.micro.rpc", "%s", description)
 		w.WriteHeader(400)
 		w.Write([]byte(e.Error()))
 	}

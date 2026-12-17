@@ -27,8 +27,7 @@ import (
 )
 
 func TestKubernetes(t *testing.T) {
-	// TODO: fix local test running
-	return
+	t.Skip("TODO: fix local test running")
 
 	if os.Getenv("IN_TRAVIS_CI") == "yes" {
 		t.Skip("In Travis CI")

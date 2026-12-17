@@ -23,12 +23,12 @@ var (
 func init() {
 	user, err := user.Current()
 	if err != nil {
-		logger.Fatalf(err.Error())
+		logger.Fatalf("%s", err.Error())
 	}
 	Dir = filepath.Join(user.HomeDir, path)
 	err = os.MkdirAll(Dir, 0700)
 	if err != nil {
-		logger.Fatalf(err.Error())
+		logger.Fatalf("%s", err.Error())
 	}
 }
 

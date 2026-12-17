@@ -83,7 +83,7 @@ func (p *Proxy) ServeRequest(ctx context.Context, req server.Request, rsp server
 		// lookup the file
 		b, err := os.ReadFile(file)
 		if err != nil {
-			return errors.InternalServerError(req.Service(), err.Error())
+			return errors.InternalServerError(req.Service(), "%s", err.Error())
 		}
 
 		// write back the header
@@ -94,7 +94,7 @@ func (p *Proxy) ServeRequest(ctx context.Context, req server.Request, rsp server
 			return nil
 		}
 		if err != nil {
-			return errors.InternalServerError(req.Service(), err.Error())
+			return errors.InternalServerError(req.Service(), "%s", err.Error())
 		}
 	}
 
