@@ -87,7 +87,7 @@ var (
 		},
 		&cli.BoolFlag{
 			Name:    "enable_cors",
-			Usage:   "Enable CORS, allowing the API to be called by frontend applications",
+			Usage:   "Enable CORS, allowing the API to be called by frontend applications. Restrict allowed origins with MICRO_API_CORS_ALLOWED_ORIGINS",
 			EnvVars: []string{"MICRO_API_ENABLE_CORS"},
 			Value:   true,
 		},

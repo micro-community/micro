@@ -17,7 +17,7 @@ var Flags = []cli.Flag{
 	&cli.BoolFlag{
 		Name:    "disable_admin",
 		EnvVars: []string{"MICRO_AUTH_DISABLE_ADMIN"},
-		Usage:   "Prevent generation of default accounts in namespaces",
+		Usage:   "Prevent generation of default accounts in namespaces. Recommended in production to avoid the default admin/micro credentials",
 	},
 }
 

@@ -109,6 +109,7 @@ func (a *Auth) setupDefaultAccount(ns string) error {
 		if err := a.createAccount(&acc); err != nil {
 			return err
 		}
+		logger.Warnf("Default admin account created with username %q and default password %q. Change the password immediately or set MICRO_AUTH_DISABLE_ADMIN=true to disable default accounts.", defaultAccount.ID, defaultAccount.Secret)
 	}
 
 	// set the namespace in the cache
