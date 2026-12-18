@@ -3,7 +3,7 @@
 ## 1. 结论摘要
 
 - 方向：以 `go-micro.dev/v6` 为参考做选择性重构，不直接依赖该模块，也不整体 fork。
-- 切片（`spike/v6-slice/`）已经验证：从 v6.18.0 搬运最小 RPC 闭环 + `gateway/api` + `gateway/mcp` + `gateway/a2a`（58 个包、207 个非测试 Go 文件、约 3.2 万行，含 `config`/`auth`/`store`/`events`/`model` 等内部依赖）到独立嵌套模块，仅机械改写 import 路径，即可跑通真实 HTTP RPC、HTTP→RPC 网关和 MCP 工具发现/调用。前两个切片 0 新增外部模块；`gateway/mcp` 引入 `dario.cat/mergo` 与 `go.opentelemetry.io/otel`（含 trace/metric/log/auto-sdk 及 logr/stdr 间接依赖）；`gateway/a2a` 无新增外部依赖。根模块 `go.mod` 未改动。
+- 切片（`spike/v6-slice/`）已经验证：从 v6.18.0 搬运最小 RPC 闭环 + `gateway/api` + `gateway/mcp` + `gateway/a2a` + `web`（76 个包、271 个非测试 Go 文件、约 4.8 万行，含 `config`/`auth`/`store`/`events`/`model` 等内部依赖）到独立嵌套模块，仅机械改写 import 路径，即可跑通真实 HTTP RPC、HTTP→RPC 网关和 MCP 工具发现/调用。前两个切片 0 新增外部模块；`gateway/mcp` 引入 `dario.cat/mergo` 与 `go.opentelemetry.io/otel`（含 trace/metric/log/auto-sdk 及 logr/stdr 间接依赖）；`gateway/a2a` 与 `web` 无新增外部依赖。根模块 `go.mod` 未改动。
 - 建议进入下一阶段前先冻结边界：只搬运明确列入清单的包；不引入 v6 的 agent/app/gateway/web/MCP 及 CLI 生态。
 
 ## 2. 上游来源与许可证
@@ -34,7 +34,7 @@
 | `gateway/api` | 1 个入口包 | 6 包 / 23 文件 / 约 4.0k 行 | 无 | 最轻，适合作为首个 AI/现代表达切片 |
 | `gateway/a2a` | 4 文件 | 30 包 / 106 文件 / 约 16.2k 行 | 无 | A2A 协议与客户端能力 |
 | `gateway/mcp` | 20 文件 / 约 5.7k 行 | 56 包 / 202 文件 / 约 29.7k 行 | `dario.cat/mergo`、`go.opentelemetry.io/otel`（grpc/websocket 根模块已有） | 服务工具化/MCP 暴露的主入口，依赖 config/auth/store/service 等 |
-| `web` | 4 文件 / 约 1.2k 行 | 33 包 / 110 文件 / 约 16.0k 行 | 无 | 会拉入 store/events 等 |
+| `web` | 4 文件 / 约 1.7k 行 | 73 包 / 255 文件 / 约 44.2k 行（含 root micro、agent、12 个 model provider） | 无（相对当前切片新增 18 包 / 64 文件 / 约 16.2k 行） | 强耦合 root `micro.Service`：`web/options.go`、`web/service.go`  import `go-micro.dev/v6`，会拉入整个 agent 与 model provider；自研 web 层需解除该耦合 |
 | `agent` | 39 文件 / 约 10.2k 行 | 70 包 / 243 文件 / 约 42.3k 行 | 14 个外部模块根，含 OTel、模型 provider 及配置/认证/缓存/事件/CLI 依赖 | 含 anthropic/gemini/groq/atlascloud 等 provider，变动最快 |
 | `cmd/micro`（CLI/TUI） | 66 文件 / 约 19.4k 行 | 119 包 / 383 文件 / 约 71.0k 行 | 34 个外部模块根（charmbracelet、nats、rabbitmq、redis、etcd、consul、sqlite/CGO 等） | 整体搬运会破坏轻量核心边界，不建议整体复制 |
 
@@ -58,8 +58,8 @@ AI 能力层的边界原则：
 
 ## 4. 切片内容与依赖影响
 
-- 切片：58 个包（在原先 33 个包基础上新增 gateway/mcp、gateway/a2a、gateway/schema、auth、cache、cmd、config 系、debug/profile 系、events、internal/util/http、model、service/profile、store、wrapper/x402）。
-- 规模：207 个非测试 Go 文件、约 3.2 万行（v6 全仓为 769 个 Go 文件、约 13.4 万行）。
+- 切片：76 个包（在原先 33 个包基础上新增 gateway/mcp、gateway/a2a、gateway/schema、auth、cache、cmd、config 系、debug/profile 系、events、internal/util/http、model 及 12 个 provider、service/profile、store、wrapper/x402、root micro、agent 系、web）。
+- 规模：271 个非测试 Go 文件、约 4.8 万行（v6 全仓为 769 个 Go 文件、约 13.4 万行）。
 - 外部依赖：核心 RPC + gateway/api 切片时与根模块共用依赖（新增模块数为 0）；加入 gateway/mcp 后新增 `dario.cat/mergo`、`go.opentelemetry.io/otel`（含 trace/metric/log/auto-sdk 及 logr/stdr 间接依赖），根模块 `go.mod` 保持不变。
 - 风险提示：v6 全量 `go.mod` 有约 123 个直接依赖（含 sqlite3/CGO、etcd、nats、consul、rabbitmq 等）；扩大搬运范围时必须逐包核算依赖增量，禁止整体引入。
 
@@ -114,7 +114,20 @@ GOPROXY=off go test -count=1 -v -run TestA2ASlice .
 
 结果：`TestA2ASlice` 通过。验证链路：用 `gateway/a2a.NewAgentHandler` 暴露一个嵌入式 echo agent（含 canonical `/.well-known/agent-card.json` 发现）；用 `gateway/a2a.NewClient` 获取 Agent Card 并通过 JSON-RPC `message/send` 发送消息，返回 artifact `echo: hello a2a`。新增 1 个包 / 4 个文件（共 58 包 / 207 文件 / 约 3.2 万行），无新增外部依赖。
 
-尚未验证：`gateway/a2a` 的 Gateway 注册中心 agent 发现（需要 `agent/proto` 的 Agent.Chat RPC 桥接，未搬运）、`message/stream` SSE、push notification、`tasks/resubscribe`、AP2 支付签名、Registry Agent 卡片元数据路径；`gateway/mcp` 的 SSE/Streamable HTTP/WebSocket/stdio 传输（除 JSON-RPC handler 外未起真实网络服务）、鉴权/Scope/JWT、限流/熔断、x402 支付、gRPC reflection 工具、上游 `cmd`/模板接线；gRPC transport、流式 RPC、protobuf 代码生成链路、TLS、mdns 发现、高并发/长稳、完整上游 API 网关 handler/鉴权/模板、与根模块现有 `service/client` 等接口的并存或迁移方式。
+`web` 切片验证（2026-12-18）：
+
+```sh
+cd spike/v6-slice
+GOPROXY=off go test -count=1 -v -run 'TestWeb' .
+```
+
+结果：`TestWebSlice` 与 `TestWebSSESlice` 通过。验证链路：
+1. `web.NewService`（内存注册中心、`:0` 自动端口）注册 `/hello` handler，`Start()` 后从注册中心取得节点地址，HTTP GET 返回 `hello web`，随后 `Stop()` 清理；
+2. `web.NewSSEBroadcaster` 启动后客户端收到 `Content-Type: text/event-stream` 与 `event: connected`，通过 `BroadcastEvent` 收到 `event=greeting` 的数据事件。
+
+重要发现（已修正上方规模表）：上游 `web` 自身仅 4 个文件，但 `web/options.go`、`web/service.go` 直接 import 根包 `go-micro.dev/v6`（默认 `micro.NewService`），完整闭包为 73 包 / 255 文件 / 约 44.2k 行，会连带拉入 root `micro`、`agent`、`agent/proto`、`agent/run` 与 12 个模型 provider 包。本次按真实闭包搬运（新增 18 包 / 64 文件 / 约 16.2k 行），未做功能改动，无新增外部依赖。后续自研/裁剪 `web` 层时应把对 `micro.Service` 的依赖解耦为自有接口。
+
+尚未验证：`web` 的静态目录服务、TLS、Run 信号生命周期与 profile 启动/停止路径、`web.NewService.Init` 的完整 CLI 选项行为；`gateway/a2a` 的 Gateway 注册中心 agent 发现（需要 `agent/proto` 的 Agent.Chat RPC 桥接，本次随 web 闭包已搬运 `agent/proto`，但尚未测试该桥接）、`message/stream` SSE、push notification、`tasks/resubscribe`、AP2 支付签名、Registry Agent 卡片元数据路径；`gateway/mcp` 的 SSE/Streamable HTTP/WebSocket/stdio 传输（除 JSON-RPC handler 外未起真实网络服务）、鉴权/Scope/JWT、限流/熔断、x402 支付、gRPC reflection 工具、上游 `cmd`/模板接线；gRPC transport、流式 RPC、protobuf 代码生成链路、TLS、mdns 发现、高并发/长稳、完整上游 API 网关 handler/鉴权/模板、与根模块现有 `service/client` 等接口的并存或迁移方式。
 
 ## 6. 同步与演进策略
 
