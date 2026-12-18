@@ -3,7 +3,7 @@
 ## 1. 结论摘要
 
 - 方向：以 `go-micro.dev/v6` 为参考做选择性重构，不直接依赖该模块，也不整体 fork。
-- 首个切片（`spike/v6-slice/`）已经验证：从 v6.18.0 搬运最小 RPC 闭环 + `gateway/api`（33 个包、120 个非测试 Go 文件、约 1.7 万行）到独立嵌套模块，仅机械改写 import 路径，即可跑通真实 HTTP RPC 与 HTTP→RPC 网关；**未新增任何外部依赖模块**。
+- 切片（`spike/v6-slice/`）已经验证：从 v6.18.0 搬运最小 RPC 闭环 + `gateway/api` + `gateway/mcp`（57 个包、203 个非测试 Go 文件、约 3.0 万行，含 `config`/`auth`/`store`/`events`/`model` 等内部依赖）到独立嵌套模块，仅机械改写 import 路径，即可跑通真实 HTTP RPC、HTTP→RPC 网关和 MCP 工具发现/调用。前两个切片 0 新增外部模块；`gateway/mcp` 引入 `dario.cat/mergo` 与 `go.opentelemetry.io/otel`（含 trace/metric/log/auto-sdk 及 logr/stdr 间接依赖），根模块 `go.mod` 未改动。
 - 建议进入下一阶段前先冻结边界：只搬运明确列入清单的包；不引入 v6 的 agent/app/gateway/web/MCP 及 CLI 生态。
 
 ## 2. 上游来源与许可证
@@ -58,9 +58,9 @@ AI 能力层的边界原则：
 
 ## 4. 切片内容与依赖影响
 
-- 切片：33 个包（broker、client、codec 系、debug/log、debug/trace、errors、gateway/api、internal 工具、logger、metadata、registry、registry/cache、selector、server、transport、transport/headers）。
-- 规模：120 个非测试 Go 文件（含 `gateway/api`）、约 1.7 万行（v6 全仓为 769 个 Go 文件、约 13.4 万行）。
-- 外部依赖：仅使用 11 个模块（9 个直接 + 2 个间接），全部已在本仓库根 `go.mod` 中，**新增模块数为 0**。
+- 切片：57 个包（在原先 33 个包基础上新增 gateway/mcp、gateway/schema、auth、cache、cmd、config 系、debug/profile 系、events、internal/util/http、model、service/profile、store、wrapper/x402）。
+- 规模：203 个非测试 Go 文件、约 3.0 万行（v6 全仓为 769 个 Go 文件、约 13.4 万行）。
+- 外部依赖：核心 RPC + gateway/api 切片时与根模块共用依赖（新增模块数为 0）；加入 gateway/mcp 后新增 `dario.cat/mergo`、`go.opentelemetry.io/otel`（含 trace/metric/log/auto-sdk 及 logr/stdr 间接依赖），根模块 `go.mod` 保持不变。
 - 风险提示：v6 全量 `go.mod` 有约 123 个直接依赖（含 sqlite3/CGO、etcd、nats、consul、rabbitmq 等）；扩大搬运范围时必须逐包核算依赖增量，禁止整体引入。
 
 ## 5. 验证记录
@@ -89,7 +89,23 @@ GOPROXY=off go test -count=1 -v .
 
 重要说明：上游 `gateway/api` 只提供 HTTP 网关的生命周期骨架（监听、mux、注册器注入），真正的 HTTP→RPC 代理 handler、鉴权与模板实现在上游 `cmd/micro/api` 和 `cmd/micro/gateway` 中，并依赖 `store`/`auth`/CLI 模板，本次未搬运；切片证明的是“上游骨架 + 自有适配器”的接入模式可行。
 
-尚未验证：gRPC transport、流式 RPC、protobuf 代码生成链路、TLS、mdns 发现、高并发/长稳、完整上游 API 网关 handler/鉴权/模板、与根模块现有 `service/client` 等接口的并存或迁移方式。
+`gateway/mcp` 切片验证（2026-12-18）：
+
+```sh
+cd spike/v6-slice
+GOPROXY=off go test -count=1 -v -run TestMCPSlice .
+```
+
+结果：`TestMCPSlice` 通过。验证链路：
+1. 启动搬运后的 v6 RPC 服务（Greeter.Hello）；
+2. 用搬运后的 `gateway/mcp.NewRegistryResolver` + `NewHandler` 启动 JSON-RPC MCP handler；
+3. `tools/list` 发现工具 `greeter_Greeter_Hello`（来自 `model.Tools` 的服务发现命名：`service.endpoint` 把 `.` 替换为 `_`）；
+4. `tools/call` 调用该工具经 RPC 返回 `{"message":"hello mcp"}`；
+5. 另用 `NewServer(Options{Registry, Client})` 验证独立 Server 的目录发现路径包含该工具。
+
+规模与依赖：新增 24 个内部包、83 个非测试 Go 文件（总计 57 包 / 203 文件 / 约 3.0 万行）；外部依赖新增 `dario.cat/mergo` 与 `go.opentelemetry.io/otel` 系列模块（当前解析版本见 `spike/v6-slice/go.mod`），根模块 `go.mod` 不变。
+
+尚未验证：`gateway/mcp` 的 SSE/Streamable HTTP/WebSocket/stdio 传输（除 JSON-RPC handler 外未起真实网络服务）、鉴权/Scope/JWT、限流/熔断、x402 支付、gRPC reflection 工具、上游 `cmd`/模板接线；gRPC transport、流式 RPC、protobuf 代码生成链路、TLS、mdns 发现、高并发/长稳、完整上游 API 网关 handler/鉴权/模板、与根模块现有 `service/client` 等接口的并存或迁移方式。
 
 ## 6. 同步与演进策略
 
