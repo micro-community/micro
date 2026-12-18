@@ -20,6 +20,9 @@ repository without taking a module dependency on `go-micro.dev/v6`.
   A2A client: agent card discovery, JSON-RPC `message/send` and reply artifact.
 - `web_test.go` — verifies the copied `web.Service` HTTP handler + registry
   registration and the SSE broadcaster (`connected` + broadcast event).
+- `agent_test.go` — verifies the copied agent runtime with a mock provider
+  registered via `model.Register` + a custom tool, and verifies `gateway/a2a`
+  Gateway discovery from registry + `message/send` → `Agent.Chat` RPC bridge.
 - This directory is a separate Go module on purpose, so the root module's
   build/vet/test commands do not include the spike.
 
