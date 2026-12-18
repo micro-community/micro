@@ -13,10 +13,10 @@ copied for the v6 vertical-slice feasibility spike.
   repository has no `NOTICE` file.
 - Copyright: Go Micro authors and contributors.
 
-## Copied packages (32 packages, 119 non-test Go files)
+## Copied packages (33 packages, 120 non-test Go files)
 
 broker, client, codec, codec/bytes, codec/grpc, codec/json, codec/jsonrpc,
-codec/proto, codec/protorpc, debug/log, debug/trace, errors, internal/network,
+codec/proto, codec/protorpc, debug/log, debug/trace, errors, gateway/api, internal/network,
 internal/util/addr, internal/util/backoff, internal/util/buf,
 internal/util/mdns, internal/util/net, internal/util/pool,
 internal/util/registry, internal/util/ring, internal/util/signal,
