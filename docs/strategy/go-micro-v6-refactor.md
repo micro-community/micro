@@ -3,7 +3,7 @@
 ## 1. 结论摘要
 
 - 方向：以 `go-micro.dev/v6` 为参考做选择性重构，不直接依赖该模块，也不整体 fork。
-- 切片（`spike/v6-slice/`）已经验证：从 v6.18.0 搬运最小 RPC 闭环 + `gateway/api` + `gateway/mcp`（57 个包、203 个非测试 Go 文件、约 3.0 万行，含 `config`/`auth`/`store`/`events`/`model` 等内部依赖）到独立嵌套模块，仅机械改写 import 路径，即可跑通真实 HTTP RPC、HTTP→RPC 网关和 MCP 工具发现/调用。前两个切片 0 新增外部模块；`gateway/mcp` 引入 `dario.cat/mergo` 与 `go.opentelemetry.io/otel`（含 trace/metric/log/auto-sdk 及 logr/stdr 间接依赖），根模块 `go.mod` 未改动。
+- 切片（`spike/v6-slice/`）已经验证：从 v6.18.0 搬运最小 RPC 闭环 + `gateway/api` + `gateway/mcp` + `gateway/a2a`（58 个包、207 个非测试 Go 文件、约 3.2 万行，含 `config`/`auth`/`store`/`events`/`model` 等内部依赖）到独立嵌套模块，仅机械改写 import 路径，即可跑通真实 HTTP RPC、HTTP→RPC 网关和 MCP 工具发现/调用。前两个切片 0 新增外部模块；`gateway/mcp` 引入 `dario.cat/mergo` 与 `go.opentelemetry.io/otel`（含 trace/metric/log/auto-sdk 及 logr/stdr 间接依赖）；`gateway/a2a` 无新增外部依赖。根模块 `go.mod` 未改动。
 - 建议进入下一阶段前先冻结边界：只搬运明确列入清单的包；不引入 v6 的 agent/app/gateway/web/MCP 及 CLI 生态。
 
 ## 2. 上游来源与许可证
@@ -58,8 +58,8 @@ AI 能力层的边界原则：
 
 ## 4. 切片内容与依赖影响
 
-- 切片：57 个包（在原先 33 个包基础上新增 gateway/mcp、gateway/schema、auth、cache、cmd、config 系、debug/profile 系、events、internal/util/http、model、service/profile、store、wrapper/x402）。
-- 规模：203 个非测试 Go 文件、约 3.0 万行（v6 全仓为 769 个 Go 文件、约 13.4 万行）。
+- 切片：58 个包（在原先 33 个包基础上新增 gateway/mcp、gateway/a2a、gateway/schema、auth、cache、cmd、config 系、debug/profile 系、events、internal/util/http、model、service/profile、store、wrapper/x402）。
+- 规模：207 个非测试 Go 文件、约 3.2 万行（v6 全仓为 769 个 Go 文件、约 13.4 万行）。
 - 外部依赖：核心 RPC + gateway/api 切片时与根模块共用依赖（新增模块数为 0）；加入 gateway/mcp 后新增 `dario.cat/mergo`、`go.opentelemetry.io/otel`（含 trace/metric/log/auto-sdk 及 logr/stdr 间接依赖），根模块 `go.mod` 保持不变。
 - 风险提示：v6 全量 `go.mod` 有约 123 个直接依赖（含 sqlite3/CGO、etcd、nats、consul、rabbitmq 等）；扩大搬运范围时必须逐包核算依赖增量，禁止整体引入。
 
@@ -105,7 +105,16 @@ GOPROXY=off go test -count=1 -v -run TestMCPSlice .
 
 规模与依赖：新增 24 个内部包、83 个非测试 Go 文件（总计 57 包 / 203 文件 / 约 3.0 万行）；外部依赖新增 `dario.cat/mergo` 与 `go.opentelemetry.io/otel` 系列模块（当前解析版本见 `spike/v6-slice/go.mod`），根模块 `go.mod` 不变。
 
-尚未验证：`gateway/mcp` 的 SSE/Streamable HTTP/WebSocket/stdio 传输（除 JSON-RPC handler 外未起真实网络服务）、鉴权/Scope/JWT、限流/熔断、x402 支付、gRPC reflection 工具、上游 `cmd`/模板接线；gRPC transport、流式 RPC、protobuf 代码生成链路、TLS、mdns 发现、高并发/长稳、完整上游 API 网关 handler/鉴权/模板、与根模块现有 `service/client` 等接口的并存或迁移方式。
+`gateway/a2a` 切片验证（2026-12-18）：
+
+```sh
+cd spike/v6-slice
+GOPROXY=off go test -count=1 -v -run TestA2ASlice .
+```
+
+结果：`TestA2ASlice` 通过。验证链路：用 `gateway/a2a.NewAgentHandler` 暴露一个嵌入式 echo agent（含 canonical `/.well-known/agent-card.json` 发现）；用 `gateway/a2a.NewClient` 获取 Agent Card 并通过 JSON-RPC `message/send` 发送消息，返回 artifact `echo: hello a2a`。新增 1 个包 / 4 个文件（共 58 包 / 207 文件 / 约 3.2 万行），无新增外部依赖。
+
+尚未验证：`gateway/a2a` 的 Gateway 注册中心 agent 发现（需要 `agent/proto` 的 Agent.Chat RPC 桥接，未搬运）、`message/stream` SSE、push notification、`tasks/resubscribe`、AP2 支付签名、Registry Agent 卡片元数据路径；`gateway/mcp` 的 SSE/Streamable HTTP/WebSocket/stdio 传输（除 JSON-RPC handler 外未起真实网络服务）、鉴权/Scope/JWT、限流/熔断、x402 支付、gRPC reflection 工具、上游 `cmd`/模板接线；gRPC transport、流式 RPC、protobuf 代码生成链路、TLS、mdns 发现、高并发/长稳、完整上游 API 网关 handler/鉴权/模板、与根模块现有 `service/client` 等接口的并存或迁移方式。
 
 ## 6. 同步与演进策略
 
