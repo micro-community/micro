@@ -3,7 +3,7 @@
 Feasibility spike for borrowing a minimal go-micro v6 RPC closure into this
 repository without taking a module dependency on `go-micro.dev/v6`.
 
-- `upstream/` — 33 packages (120 non-test Go files) copied from
+- `upstream/` — 57 packages (203 non-test Go files) copied from
   `go-micro.dev/v6@v6.18.0`; only import paths were rewritten. See
   `upstream/PROVENANCE.md` and `upstream/LICENSE` for source and Apache-2.0
   attribution details.
@@ -12,6 +12,10 @@ repository without taking a module dependency on `go-micro.dev/v6`.
 - `gateway_api_test.go` — puts the copied `gateway/api` HTTP gateway in front of
   that service using our own `HandlerRegistrar` adapter (upstream's CLI/template
   handlers are intentionally not copied).
+- `mcp_test.go` — verifies the copied `gateway/mcp` JSON-RPC handler and
+  `RegistryResolver`: `tools/list` discovers the live service as
+  `greeter_Greeter_Hello` and `tools/call` invokes it over RPC; also checks the
+  standalone `NewServer` catalog path.
 - This directory is a separate Go module on purpose, so the root module's
   build/vet/test commands do not include the spike.
 
