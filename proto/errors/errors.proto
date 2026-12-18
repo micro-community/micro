@@ -9,4 +9,10 @@ message Error {
   int32 code = 2;
   string detail = 3;
   string status = 4;
+  string reason = 5;
+  string domain = 6;
 };
+
+message MultiError {
+  repeated Error errors = 1;
+}
