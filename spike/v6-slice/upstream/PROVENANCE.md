@@ -13,7 +13,7 @@ copied for the v6 vertical-slice feasibility spike.
   repository has no `NOTICE` file.
 - Copyright: Go Micro authors and contributors.
 
-## Copied packages (57 packages, 203 non-test Go files)
+## Copied packages (58 packages, 207 non-test Go files)
 
 broker, client, codec, codec/bytes, codec/grpc, codec/json, codec/jsonrpc,
 codec/proto, codec/protorpc, debug/log, debug/trace, errors, gateway/api, internal/network,
@@ -28,6 +28,8 @@ config/encoder/json, config/loader, config/loader/memory, config/reader,
 config/reader/json, config/source, config/source/file, debug/profile,
 debug/profile/http, debug/profile/pprof, events, gateway/mcp, gateway/schema,
 internal/util/http, model, service, service/profile, store, wrapper/x402.
+
+Added for the gateway/a2a slice: gateway/a2a.
 
 ## Modifications
 
