@@ -25,12 +25,33 @@
 - 具体传输/编解码/注册发现实现可替换；上游搬运代码只作为实现细节，不直接暴露给业务方。
 - 自定义与创新优先放在契约层与本仓库自研组件中；上游代码默认少改、可追踪。
 
-### 3.2 明确不搬运（本仓库也不需要）
+### 3.2 AI 现代化能力纳入目标架构（分阶段引入）
 
-- v6 的 `agent`、`app`、`gateway`、`web`、MCP/CLI 相关生态及其重依赖。
+`agent`、`gateway`（含 MCP/A2A/API）、`web`、CLI/TUI 是明确要纳入规划的能力层，作为**第二阶段能力层**分阶段引入；核心 RPC 切片不整体搬运它们，原因是体量大、依赖重、变动快。基于 `v6.18.0` 源码的实测规模：
+
+| 能力 | 自身非测试 Go 规模 | 独立依赖闭包规模 | 新增外部模块（相对根 go.mod） | 备注 |
+|---|---:|---:|---:|---|
+| `gateway/api` | 1 个入口包 | 6 包 / 23 文件 / 约 4.0k 行 | 无 | 最轻，适合作为首个 AI/现代表达切片 |
+| `gateway/a2a` | 4 文件 | 30 包 / 106 文件 / 约 16.2k 行 | 无 | A2A 协议与客户端能力 |
+| `gateway/mcp` | 20 文件 / 约 5.7k 行 | 56 包 / 202 文件 / 约 29.7k 行 | `dario.cat/mergo`、`go.opentelemetry.io/otel`（grpc/websocket 根模块已有） | 服务工具化/MCP 暴露的主入口，依赖 config/auth/store/service 等 |
+| `web` | 4 文件 / 约 1.2k 行 | 33 包 / 110 文件 / 约 16.0k 行 | 无 | 会拉入 store/events 等 |
+| `agent` | 39 文件 / 约 10.2k 行 | 70 包 / 243 文件 / 约 42.3k 行 | 14 个外部模块根，含 OTel、模型 provider 及配置/认证/缓存/事件/CLI 依赖 | 含 anthropic/gemini/groq/atlascloud 等 provider，变动最快 |
+| `cmd/micro`（CLI/TUI） | 66 文件 / 约 19.4k 行 | 119 包 / 383 文件 / 约 71.0k 行 | 34 个外部模块根（charmbracelet、nats、rabbitmq、redis、etcd、consul、sqlite/CGO 等） | 整体搬运会破坏轻量核心边界，不建议整体复制 |
+
+补充：`v6.18.0` 模块中没有顶层 `app` 包；上游 README 说明 `app`/`--type app` 属于后续源码开发能力，若需要应跟踪后续版本（如 v6.19+）再评估。
+
+AI 能力层的边界原则：
+
+- 优先以协议/接口方式接入：MCP、A2A、HTTP gateway、Web/SSE、Agent runtime、模型 provider、CLI/TUI 均作为可插拔能力层，核心 RPC 不反向依赖它们。
+- 模型 provider 走适配器/插件，不把全部 provider 实现硬拷贝进核心。
+- 有外部协议标准的模块（MCP/A2A/HTTP gateway）可搬运最小协议实现 + 自有适配层；`agent`、`web`、CLI/TUI 优先在自有契约上重构或按切片引入，禁止直接拷贝 `cmd/micro` 全量。
+- 迁移顺序按“价值/依赖/耦合度”排序：先 `gateway/api` 或 `gateway/mcp`，再 `gateway/a2a`/`web`，最后 `agent` 与 CLI/TUI；每个都单独做切片与依赖核算。
+
+### 3.3 当前不搬运（需单独评估）
+
 - 上游 `cmd`、`client/grpc`、`server/grpc` 当前切片未搬运：`client/grpc` 会引入 `cmd` 包，依赖面会显著扩大；如果后续要支持 gRPC 传输，需单独评估依赖与裁剪方案。
 
-### 3.3 搬运边界约定
+### 3.4 搬运边界约定
 
 - 上游代码放在隔离目录（切片阶段：`spike/v6-slice/upstream/`；正式阶段建议统一在独立子树并由适配层接入），避免与自研代码混写。
 - 默认只允许“import 路径改写 + 最少适配”；每次功能性修改都记录到来源清单，降低后续同步成本。
@@ -69,6 +90,7 @@ GOPROXY=off go test -v ./
 
 ## 7. 下一步
 
-1. 评审本边界方案与切片结果，确认正式重构的目录边界和首批迁移目标（建议从 codec/client/server 契约适配开始）。
+1. 评审本边界方案与切片结果，确认正式重构的目录边界和首批迁移目标：核心 RPC（codec/client/server 契约适配）+ AI 能力层按上表顺序逐个做切片（建议优先 `gateway/api` 或 `gateway/mcp`）。
 2. 为正式搬运建立自动化脚本：按清单复制、改 import、生成来源清单、跑编译与测试。
 3. 在正式阶段先做影子验证（新旧实现并行 + 对比测试），再逐步替换根模块实现。
+4. 针对 AI 能力层单独做依赖与安全评审（模型 provider、otel、CLI 重依赖按需引入）。
