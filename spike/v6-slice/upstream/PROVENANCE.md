@@ -38,6 +38,5 @@ Packages: ., agent, agent/proto, agent/run, auth, broker, cache, client, cmd, co
 2. Upstream `*_test.go` files were not copied.
 3. No functional code changes are included in the generated tree; any future
    functional patch must be recorded here and kept to a minimum.
-
 Project license terms, including the `Required Notice` line in the repository
 root `LICENSE`, continue to apply to this repository.

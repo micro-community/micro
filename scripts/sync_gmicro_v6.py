@@ -120,7 +120,7 @@ def rewrite_imports(text, module_path):
     )
 
 
-def provenance_text(packages, files, lines):
+def provenance_text(packages, files, lines, root_module=None, reuse_root_errors=False):
     pkg_lines = []
     current = "Packages: "
     for p in packages:
@@ -131,6 +131,14 @@ def provenance_text(packages, files, lines):
         else:
             current += piece
     pkg_lines.append(current)
+    patch = ""
+    if reuse_root_errors:
+        patch = f"""4. With `--reuse-root-errors`, `errors/errors.pb.go` and
+   `errors/errors.pb.micro.go` are replaced by `errors/alias.go`, aliasing the
+   root `{root_module}/proto/errors` model; methods are implemented in the root
+   package to avoid duplicate global proto registration.
+
+"""
     return f"""# Upstream provenance
 
 This directory contains a functionally unmodified subset of **Go Micro v6**
@@ -158,8 +166,7 @@ copied for this repository's v6 refactor work.
 2. Upstream `*_test.go` files were not copied.
 3. No functional code changes are included in the generated tree; any future
    functional patch must be recorded here and kept to a minimum.
-
-Project license terms, including the `Required Notice` line in the repository
+{patch}Project license terms, including the `Required Notice` line in the repository
 root `LICENSE`, continue to apply to this repository.
 """
 
@@ -171,6 +178,8 @@ def main():
     ap.add_argument("--module-path", required=True, help="target Go import prefix, e.g. github.com/micro-community/micro/v3/internal/upstream/gmicro")
     ap.add_argument("--check", action="store_true", help="compare generated files with existing --dest instead of writing")
     ap.add_argument("--allow-unknown-sha", action="store_true", help="skip pinned zip SHA-256 check")
+    ap.add_argument("--reuse-root-errors", action="store_true", help="replace upstream generated errors with aliases to root proto/errors")
+    ap.add_argument("--root-module", default="github.com/micro-community/micro/v3", help="root module path used by --reuse-root-errors")
     args = ap.parse_args()
 
     actual_sha = sha256_file(args.zip)
@@ -193,9 +202,47 @@ def main():
                 generated[rel] = text.encode()
                 files += 1
                 lines += text.count("\n") + 1
+        if args.reuse_root_errors:
+            for rel in ("errors/errors.pb.go", "errors/errors.pb.micro.go"):
+                generated.pop(rel, None)
+            if "errors/errors.go" not in generated:
+                sys.exit("--reuse-root-errors requires the errors package in the copied closure")
+            body = generated["errors/errors.go"].decode()
+            for block in (
+                '''func (e *Error) Error() string {
+	b, _ := json.Marshal(e)
+	return string(b)
+}
+''',
+                '''func (e *MultiError) Append(err ...*Error) {
+	e.Errors = append(e.Errors, err...)
+}
+
+func (e *MultiError) HasErrors() bool {
+	return len(e.Errors) > 0
+}
+
+func (e *MultiError) Error() string {
+	b, _ := json.Marshal(e)
+	return string(b)
+}
+''',
+                '''func (e *Error) Is(target error) bool {
+	other, ok := target.(*Error)
+	return ok && e != nil && other != nil && e.Code != 0 && e.Code == other.Code &&
+		(other.Reason == "" || e.Reason == other.Reason) && (other.Domain == "" || e.Domain == other.Domain)
+}
+''',
+            ):
+                body = body.replace(block, "", 1)
+            generated["errors/errors.go"] = body.encode()
+            alias = "package errors\n\nimport pb \"" + args.root_module + "/proto/errors\"\n\n// Error and MultiError reuse the repository-owned proto model to avoid\n// registering a duplicate errors.proto descriptor from the upstream copy.\ntype Error = pb.Error\ntype MultiError = pb.MultiError\n"
+            generated["errors/alias.go"] = alias.encode()
+            files = sum(1 for k in generated if k.endswith(".go"))
+            lines = sum(v.decode().count("\n") + 1 for k, v in generated.items() if k.endswith(".go"))
         license_path = os.path.join(src_root, "LICENSE")
         generated["LICENSE"] = open(license_path, "rb").read()
-        generated["PROVENANCE.md"] = provenance_text(packages, files, lines).encode()
+        generated["PROVENANCE.md"] = provenance_text(packages, files, lines, args.root_module, args.reuse_root_errors).encode()
 
         if args.check:
             problems = []
