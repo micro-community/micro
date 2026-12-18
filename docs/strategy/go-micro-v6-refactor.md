@@ -127,7 +127,18 @@ GOPROXY=off go test -count=1 -v -run 'TestWeb' .
 
 重要发现（已修正上方规模表）：上游 `web` 自身仅 4 个文件，但 `web/options.go`、`web/service.go` 直接 import 根包 `go-micro.dev/v6`（默认 `micro.NewService`），完整闭包为 73 包 / 255 文件 / 约 44.2k 行，会连带拉入 root `micro`、`agent`、`agent/proto`、`agent/run` 与 12 个模型 provider 包。本次按真实闭包搬运（新增 18 包 / 64 文件 / 约 16.2k 行），未做功能改动，无新增外部依赖。后续自研/裁剪 `web` 层时应把对 `micro.Service` 的依赖解耦为自有接口。
 
-尚未验证：`web` 的静态目录服务、TLS、Run 信号生命周期与 profile 启动/停止路径、`web.NewService.Init` 的完整 CLI 选项行为；`gateway/a2a` 的 Gateway 注册中心 agent 发现（需要 `agent/proto` 的 Agent.Chat RPC 桥接，本次随 web 闭包已搬运 `agent/proto`，但尚未测试该桥接）、`message/stream` SSE、push notification、`tasks/resubscribe`、AP2 支付签名、Registry Agent 卡片元数据路径；`gateway/mcp` 的 SSE/Streamable HTTP/WebSocket/stdio 传输（除 JSON-RPC handler 外未起真实网络服务）、鉴权/Scope/JWT、限流/熔断、x402 支付、gRPC reflection 工具、上游 `cmd`/模板接线；gRPC transport、流式 RPC、protobuf 代码生成链路、TLS、mdns 发现、高并发/长稳、完整上游 API 网关 handler/鉴权/模板、与根模块现有 `service/client` 等接口的并存或迁移方式。
+`agent` 功能验证与 `gateway/a2a` Gateway 注册发现验证（2026-12-18）：
+
+```sh
+cd spike/v6-slice
+GOPROXY=off go test -count=1 -v -run 'TestAgentSlice|TestA2AGatewayRegistrySlice' .
+```
+
+结果均通过：
+1. `TestAgentSlice`：通过 `model.Register("slice-mock", ...)` 注册 mock 模型 provider，构造 `agent.New(...)`（自定义工具 `greet_tool`），`ag.Ask(...)` 触发 mock 模型调用 `model.Options.ToolHandler` 执行自定义工具，返回 `final answer: hello world`，并确认 `greet_tool` 已提供给模型；
+2. `TestA2AGatewayRegistrySlice`：注册带 `metadata.type=agent` 的 `Agent.Chat` RPC 服务，`gateway/a2a.Gateway` 从内存注册中心生成 Agent Card（`/agents/echo/.well-known/agent-card.json`，名称 `echo`、URL `http://gw/agents/echo`），POST `message/send` 经 RPC 桥接返回 completed task 与 artifact `pong: ping`。
+
+尚未验证：真实模型 provider 调用（需要 API Key，本切片只用 mock provider；各 provider 协议请求路径未实测）；`web` 的静态目录服务、TLS、Run 信号生命周期与 profile 启动/停止路径、`web.NewService.Init` 的完整 CLI 选项行为；`gateway/a2a` 的 `message/stream` SSE、push notification、`tasks/resubscribe`、AP2 支付签名、多 agent/技能路由高级路径；`gateway/mcp` 的 SSE/Streamable HTTP/WebSocket/stdio 传输（除 JSON-RPC handler 外未起真实网络服务）、鉴权/Scope/JWT、限流/熔断、x402 支付、gRPC reflection 工具、上游 `cmd`/模板接线；gRPC transport、流式 RPC、protobuf 代码生成链路、TLS、mdns 发现、高并发/长稳、完整上游 API 网关 handler/鉴权/模板、与根模块现有 `service/client` 等接口的并存或迁移方式。
 
 ## 6. 同步与演进策略
 
