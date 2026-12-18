@@ -142,7 +142,7 @@ GOPROXY=off go test -count=1 -v -run 'TestAgentSlice|TestA2AGatewayRegistrySlice
 
 ## 6. 同步与演进策略
 
-- 固定基线：任何搬运以指定上游 tag + 制品哈希为准（当前 `v6.18.0` + 上述 SHA-256），先记录再搬运。
+- 固定基线：任何搬运以指定上游 tag + 制品哈希为准（当前 `v6.18.0` + 上述 SHA-256），先记录再搬运。已落地自动化同步脚本 `scripts/sync_gmicro_v6.py`（支持生成与 `--check` 一致性校验）；正式阶段方案见 `docs/strategy/go-micro-v6-formal-refactor-plan.md`。
 - 来源清单：持续维护 `PROVENANCE.md`（包清单、文件数、修改说明、版本与哈希）。
 - 同步节奏：定期（建议按上游 release 或季度）对比上游改动，按需 cherry-pick；每次同步跑切片测试和 `go vet`/`govulncheck`。
 - 禁止无记录改动：上游子树内的功能性改动必须登记原因与补丁点，便于下次合并。
