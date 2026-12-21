@@ -3,14 +3,16 @@ package runtime
 import (
 	"bytes"
 	"fmt"
+	compatv3 "github.com/micro-community/micro/v3/compat/v3"
 	"io"
 	"os"
 	"os/exec"
 	"path/filepath"
 
+	publicclient "github.com/micro-community/micro/v3/client"
 	pb "github.com/micro-community/micro/v3/proto/runtime"
 	"github.com/micro-community/micro/v3/service/build/util/tar"
-	"github.com/micro-community/micro/v3/service/client"
+	legacyclient "github.com/micro-community/micro/v3/service/client"
 	"github.com/micro-community/micro/v3/service/context"
 	"github.com/micro-community/micro/v3/service/runtime"
 	"github.com/micro-community/micro/v3/service/runtime/source/git"
@@ -36,8 +38,8 @@ func upload(ctx *cli.Context, srv *runtime.Service, source *git.Source) (string,
 	}
 
 	// create an upload stream
-	cli := pb.NewSourceService("runtime", client.DefaultClient)
-	stream, err := cli.Upload(context.DefaultContext, client.WithAuthToken())
+	cli := pb.NewSourceService("runtime", compatv3.WrapClient(legacyclient.DefaultClient))
+	stream, err := cli.Upload(context.DefaultContext, publicclient.WithServiceToken())
 	if err != nil {
 		return "", err
 	}

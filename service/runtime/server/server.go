@@ -1,9 +1,9 @@
 package server
 
 import (
+	compatv3 "github.com/micro-community/micro/v3/compat/v3"
 	"os"
 
-	pb "github.com/micro-community/micro/v3/proto/runtime"
 	"github.com/micro-community/micro/v3/service"
 	log "github.com/micro-community/micro/v3/service/logger"
 	"github.com/micro-community/micro/v3/service/runtime"
@@ -69,9 +69,9 @@ func Run(ctx *cli.Context) error {
 	}
 
 	// register the handlers
-	pb.RegisterRuntimeHandler(srv.Server(), &handler.Runtime{Runtime: manager})
-	pb.RegisterBuildHandler(srv.Server(), new(handler.Build))
-	pb.RegisterSourceHandler(srv.Server(), new(handler.Source))
+	compatv3.RegisterRuntimeHandler(srv.Server(), &handler.Runtime{Runtime: manager})
+	compatv3.RegisterBuildHandler(srv.Server(), new(handler.Build))
+	compatv3.RegisterSourceHandler(srv.Server(), new(handler.Source))
 
 	// start runtime service
 	if err := srv.Run(); err != nil {

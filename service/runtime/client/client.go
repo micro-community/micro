@@ -1,11 +1,13 @@
 package client
 
 import (
+	compatv3 "github.com/micro-community/micro/v3/compat/v3"
 	"io"
 	"sync"
 
+	publicclient "github.com/micro-community/micro/v3/client"
 	pb "github.com/micro-community/micro/v3/proto/runtime"
-	"github.com/micro-community/micro/v3/service/client"
+	legacyclient "github.com/micro-community/micro/v3/service/client"
 	"github.com/micro-community/micro/v3/service/context"
 	"github.com/micro-community/micro/v3/service/runtime"
 )
@@ -25,7 +27,7 @@ func (s *svc) Init(opts ...runtime.Option) error {
 		o(&s.options)
 	}
 
-	s.runtime = pb.NewRuntimeService("runtime", client.DefaultClient)
+	s.runtime = pb.NewRuntimeService("runtime", compatv3.WrapClient(legacyclient.DefaultClient))
 
 	return nil
 }
@@ -61,7 +63,7 @@ func (s *svc) Create(resource runtime.Resource, opts ...runtime.CreateOption) er
 			},
 		}
 
-		if _, err := s.runtime.Create(context.DefaultContext, req, client.WithAuthToken()); err != nil {
+		if _, err := s.runtime.Create(context.DefaultContext, req, publicclient.WithServiceToken()); err != nil {
 			return err
 		}
 
@@ -88,7 +90,7 @@ func (s *svc) Create(resource runtime.Resource, opts ...runtime.CreateOption) er
 			},
 		}
 
-		if _, err := s.runtime.Create(context.DefaultContext, req, client.WithAuthToken()); err != nil {
+		if _, err := s.runtime.Create(context.DefaultContext, req, publicclient.WithServiceToken()); err != nil {
 			return err
 		}
 
@@ -125,7 +127,7 @@ func (s *svc) Create(resource runtime.Resource, opts ...runtime.CreateOption) er
 			},
 		}
 
-		if _, err := s.runtime.Create(context.DefaultContext, req, client.WithAuthToken()); err != nil {
+		if _, err := s.runtime.Create(context.DefaultContext, req, publicclient.WithServiceToken()); err != nil {
 			return err
 		}
 
@@ -167,7 +169,7 @@ func (s *svc) Create(resource runtime.Resource, opts ...runtime.CreateOption) er
 			},
 		}
 
-		if _, err := s.runtime.Create(context.DefaultContext, req, client.WithAuthToken()); err != nil {
+		if _, err := s.runtime.Create(context.DefaultContext, req, publicclient.WithServiceToken()); err != nil {
 			return err
 		}
 	default:
@@ -209,7 +211,7 @@ func (s *svc) Logs(resource runtime.Resource, options ...runtime.LogsOption) (ru
 			Options: &pb.LogsOptions{
 				Namespace: opts.Namespace,
 			},
-		}, client.WithAuthToken())
+		}, publicclient.WithServiceToken())
 		if err != nil {
 			return nil, err
 		}
@@ -314,7 +316,7 @@ func (s *svc) Read(opts ...runtime.ReadOption) ([]*runtime.Service, error) {
 		},
 	}
 
-	resp, err := s.runtime.Read(context.DefaultContext, req, client.WithAuthToken())
+	resp, err := s.runtime.Read(context.DefaultContext, req, publicclient.WithServiceToken())
 	if err != nil {
 		return nil, err
 	}
@@ -365,7 +367,7 @@ func (s *svc) Update(resource runtime.Resource, opts ...runtime.UpdateOption) er
 			},
 		}
 
-		if _, err := s.runtime.Update(context.DefaultContext, req, client.WithAuthToken()); err != nil {
+		if _, err := s.runtime.Update(context.DefaultContext, req, publicclient.WithServiceToken()); err != nil {
 			return err
 		}
 
@@ -392,7 +394,7 @@ func (s *svc) Update(resource runtime.Resource, opts ...runtime.UpdateOption) er
 			},
 		}
 
-		if _, err := s.runtime.Update(context.DefaultContext, req, client.WithAuthToken()); err != nil {
+		if _, err := s.runtime.Update(context.DefaultContext, req, publicclient.WithServiceToken()); err != nil {
 			return err
 		}
 
@@ -429,7 +431,7 @@ func (s *svc) Update(resource runtime.Resource, opts ...runtime.UpdateOption) er
 			},
 		}
 
-		if _, err := s.runtime.Update(context.DefaultContext, req, client.WithAuthToken()); err != nil {
+		if _, err := s.runtime.Update(context.DefaultContext, req, publicclient.WithServiceToken()); err != nil {
 			return err
 		}
 
@@ -458,7 +460,7 @@ func (s *svc) Update(resource runtime.Resource, opts ...runtime.UpdateOption) er
 			},
 		}
 
-		if _, err := s.runtime.Update(context.DefaultContext, req, client.WithAuthToken()); err != nil {
+		if _, err := s.runtime.Update(context.DefaultContext, req, publicclient.WithServiceToken()); err != nil {
 			return err
 		}
 	default:
@@ -499,7 +501,7 @@ func (s *svc) Delete(resource runtime.Resource, opts ...runtime.DeleteOption) er
 			},
 		}
 
-		if _, err := s.runtime.Delete(context.DefaultContext, req, client.WithAuthToken()); err != nil {
+		if _, err := s.runtime.Delete(context.DefaultContext, req, publicclient.WithServiceToken()); err != nil {
 			return err
 		}
 
@@ -526,7 +528,7 @@ func (s *svc) Delete(resource runtime.Resource, opts ...runtime.DeleteOption) er
 			},
 		}
 
-		if _, err := s.runtime.Delete(context.DefaultContext, req, client.WithAuthToken()); err != nil {
+		if _, err := s.runtime.Delete(context.DefaultContext, req, publicclient.WithServiceToken()); err != nil {
 			return err
 		}
 
@@ -563,7 +565,7 @@ func (s *svc) Delete(resource runtime.Resource, opts ...runtime.DeleteOption) er
 			},
 		}
 
-		if _, err := s.runtime.Delete(context.DefaultContext, req, client.WithAuthToken()); err != nil {
+		if _, err := s.runtime.Delete(context.DefaultContext, req, publicclient.WithServiceToken()); err != nil {
 			return err
 		}
 
@@ -590,7 +592,7 @@ func (s *svc) Delete(resource runtime.Resource, opts ...runtime.DeleteOption) er
 			},
 		}
 
-		if _, err := s.runtime.Delete(context.DefaultContext, req, client.WithAuthToken()); err != nil {
+		if _, err := s.runtime.Delete(context.DefaultContext, req, publicclient.WithServiceToken()); err != nil {
 			return err
 		}
 	default:
@@ -626,6 +628,6 @@ func NewRuntime(opts ...runtime.Option) runtime.Runtime {
 
 	return &svc{
 		options: options,
-		runtime: pb.NewRuntimeService("runtime", client.DefaultClient),
+		runtime: pb.NewRuntimeService("runtime", compatv3.WrapClient(legacyclient.DefaultClient)),
 	}
 }
