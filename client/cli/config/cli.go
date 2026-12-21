@@ -2,14 +2,16 @@ package config
 
 import (
 	"fmt"
+	compatv3 "github.com/micro-community/micro/v3/compat/v3"
 	"strings"
 
 	"github.com/bytedance/sonic"
+	publicclient "github.com/micro-community/micro/v3/client"
 	"github.com/micro-community/micro/v3/client/cli/namespace"
 	"github.com/micro-community/micro/v3/client/cli/util"
 	"github.com/micro-community/micro/v3/cmd"
 	proto "github.com/micro-community/micro/v3/proto/config"
-	"github.com/micro-community/micro/v3/service/client"
+	legacyclient "github.com/micro-community/micro/v3/service/client"
 	"github.com/micro-community/micro/v3/service/context"
 	log "github.com/micro-community/micro/v3/service/logger"
 	"github.com/micro-community/micro/v3/util/helper"
@@ -23,7 +25,7 @@ func setConfig(ctx *cli.Context) error {
 	key := args.Get(0)
 	val := args.Get(1)
 
-	pb := proto.NewConfigService("config", client.DefaultClient)
+	pb := proto.NewConfigService("config", compatv3.WrapClient(legacyclient.DefaultClient))
 
 	if args.Len() == 0 {
 		return cli.ShowSubcommandHelp(ctx)
@@ -59,7 +61,7 @@ func setConfig(ctx *cli.Context) error {
 		Options: &proto.Options{
 			Secret: ctx.Bool("secret"),
 		},
-	}, client.WithAuthToken())
+	}, publicclient.WithServiceToken())
 	return util.CliError(err)
 }
 
@@ -96,7 +98,7 @@ func getConfig(ctx *cli.Context) error {
 
 	// TODO: allow the specifying of a config.Key. This will be service name
 	// The actuall key-val set is a path e.g micro/accounts/key
-	pb := proto.NewConfigService("config", client.DefaultClient)
+	pb := proto.NewConfigService("config", compatv3.WrapClient(legacyclient.DefaultClient))
 	rsp, err := pb.Get(context.DefaultContext, &proto.GetRequest{
 		// The current namespace,
 		Namespace: ns,
@@ -105,7 +107,7 @@ func getConfig(ctx *cli.Context) error {
 		Options: &proto.Options{
 			Secret: ctx.Bool("secret"),
 		},
-	}, client.WithAuthToken())
+	}, publicclient.WithServiceToken())
 	if err != nil {
 		return util.CliError(err)
 	}
@@ -145,13 +147,13 @@ func delConfig(ctx *cli.Context) error {
 
 	// TODO: allow the specifying of a config.Key. This will be service name
 	// The actuall key-val set is a path e.g micro/accounts/key
-	pb := proto.NewConfigService("config", client.DefaultClient)
+	pb := proto.NewConfigService("config", compatv3.WrapClient(legacyclient.DefaultClient))
 	_, err = pb.Delete(context.DefaultContext, &proto.DeleteRequest{
 		// The current namespace
 		Namespace: ns,
 		// The actual key for the val
 		Path: key,
-	}, client.WithAuthToken())
+	}, publicclient.WithServiceToken())
 	return util.CliError(err)
 }
 

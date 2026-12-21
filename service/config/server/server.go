@@ -1,6 +1,7 @@
 package server
 
 import (
+	compatv3 "github.com/micro-community/micro/v3/compat/v3"
 	pb "github.com/micro-community/micro/v3/proto/config"
 	"github.com/micro-community/micro/v3/service"
 	"github.com/micro-community/micro/v3/service/config/handler"
@@ -35,7 +36,7 @@ func Run(c *cli.Context) error {
 	store.DefaultStore.Init(store.Table("config"))
 
 	// register the handler
-	pb.RegisterConfigHandler(srv.Server(), handler.NewConfig(c.String("config_secret_key")))
+	pb.RegisterConfigHandler(compatv3.WrapServer(srv.Server()), handler.NewConfig(c.String("config_secret_key")))
 	// register the subscriber
 	//srv.Subscribe(watchTopic, new(watcher))
 

@@ -1,11 +1,13 @@
 package client
 
 import (
+	compatv3 "github.com/micro-community/micro/v3/compat/v3"
 	"net/http"
 
 	"github.com/bytedance/sonic"
+	publicclient "github.com/micro-community/micro/v3/client"
 	proto "github.com/micro-community/micro/v3/proto/config"
-	"github.com/micro-community/micro/v3/service/client"
+	legacyclient "github.com/micro-community/micro/v3/service/client"
 	"github.com/micro-community/micro/v3/service/config"
 	"github.com/micro-community/micro/v3/service/context"
 	"github.com/micro-community/micro/v3/service/errors"
@@ -34,7 +36,7 @@ func (m *srv) Get(path string, options ...config.Option) (config.Value, error) {
 		Options: &proto.Options{
 			Secret: o.Secret,
 		},
-	}, client.WithAuthToken())
+	}, publicclient.WithServiceToken())
 	if verr := errors.FromError(err); verr != nil && verr.Code == http.StatusNotFound {
 		return nullValue, nil
 	} else if err != nil {
@@ -59,7 +61,7 @@ func (m *srv) Set(path string, value interface{}, options ...config.Option) erro
 		Options: &proto.Options{
 			Secret: o.Secret,
 		},
-	}, client.WithAuthToken())
+	}, publicclient.WithServiceToken())
 	return err
 }
 
@@ -67,7 +69,7 @@ func (m *srv) Delete(path string, options ...config.Option) error {
 	_, err := m.client.Delete(context.DefaultContext, &proto.DeleteRequest{
 		Namespace: m.namespace,
 		Path:      path,
-	}, client.WithAuthToken())
+	}, publicclient.WithServiceToken())
 	return err
 }
 
@@ -83,7 +85,7 @@ func NewConfig(namespace string) *srv {
 
 	s := &srv{
 		namespace: namespace,
-		client:    proto.NewConfigService(addr, client.DefaultClient),
+		client:    proto.NewConfigService(addr, compatv3.WrapClient(legacyclient.DefaultClient)),
 	}
 
 	return s
