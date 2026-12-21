@@ -2,7 +2,7 @@
 
 ## 1. 结论摘要
 
-- 方向：以 `go-micro.dev/v6` 为参考做选择性重构，不直接依赖该模块，也不整体 fork。
+- 方向：以 `go-micro.dev/v6` 为参考做选择性重构，不直接依赖该模块，也不整体 fork。最终目标已确认：公开 API 全量采用上游 v6 类型与包结构；迁移期的自有契约与适配层最终移除。
 - 切片（`spike/v6-slice/`）已经验证：从 v6.18.0 搬运最小 RPC 闭环 + `gateway/api` + `gateway/mcp` + `gateway/a2a` + `web`（76 个包、271 个非测试 Go 文件、约 4.8 万行，含 `config`/`auth`/`store`/`events`/`model` 等内部依赖）到独立嵌套模块，仅机械改写 import 路径，即可跑通真实 HTTP RPC、HTTP→RPC 网关和 MCP 工具发现/调用。前两个切片 0 新增外部模块；`gateway/mcp` 引入 `dario.cat/mergo` 与 `go.opentelemetry.io/otel`（含 trace/metric/log/auto-sdk 及 logr/stdr 间接依赖）；`gateway/a2a` 与 `web` 无新增外部依赖。根模块 `go.mod` 未改动。
 - 建议进入下一阶段前先冻结边界：只搬运明确列入清单的包；不引入 v6 的 agent/app/gateway/web/MCP 及 CLI 生态。
 
