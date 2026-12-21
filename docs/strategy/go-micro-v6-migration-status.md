@@ -8,56 +8,70 @@
 - AI 与状态：agent、agent/proto、model、store、gateway/api、gateway/mcp、gateway/a2a、web。
 - 支撑：auth、cache、config、events、debug/log、debug/trace。
 - 生成器：`scripts/gen_v6_public_api.go`；上游同步：`scripts/sync_gmicro_v6.py`（含 errors/protorpc 兼容补丁与 `--check`）。
+- 公共 `api/api.go` 提供 `api.WithEndpoint`（返回公开 `server.HandlerOption`）。
 
 ### 端到端验证
 
-- 公开 core RPC、metadata、默认 DefaultClient/DefaultRegistry。
+- 公开 core RPC、metadata、默认 DefaultClient/DefaultRegistry（`client/public_api_test.go`）。
 - 生成的 unary + streaming client/server（Greeter）。
 - Agent mock provider + 自定义工具。
 - MCP tools/list + tools/call。
 - A2A Agent Card + message/send → Agent.Chat RPC。
 - Web HTTP 服务 + SSE。
+- gateway/api 公开路由端到端。
 
 ### 调用方与 proto
 
-- `util/cache`：公开 client/metadata；最小 Request 接口同时兼容旧 v3 与新 v6。
-- `util/namespace`、`util/ctx`、`util/helper`：公开 metadata。
-- `protoc-gen-micro`：生成公开 client/server/api。
-- `proto/alert`、`util/report`：公开 client。
-- `cmd/protoc-gen-micro/examples/greeter`：公开 client/server + streaming 测试。
-- errors/protorpc 已消除重复 proto 注册；公开 client 可与旧实现共存。
-- protorpc canonical proto/实现已迁到公开 `codec/protorpc`，旧 `util/codec/protorpc` 为兼容 wrapper。
+- `util/cache`、`util/namespace`、`util/ctx`、`util/helper`：公开 client/metadata。
+- `protoc-gen-micro`：生成公开 client/server/api；client-streaming 使用 `CloseSend`。
+- `proto/` 15 个服务包已全部重新生成公开 API：alert、api、auth、broker、build、client、config、debug、events、network、registry、router、runtime、store、transport。
+- 成对迁移（公开 proto + compat server/client + 调用方）：
+  - config、auth、api、client、registry、router、broker、events、store、runtime。
+- debug、network：仅重新生成公开 proto（handler 通用注册，无调用方改动）。
+- build、transport：公开生成 + build client 迁移；仓库内无对应 server 注册点。
+- `cmd/protoc-gen-micro/examples/greeter` 已重新生成并有公开 client/server + streaming 测试。
+- protorpc canonical 模型/实现在公开 `codec/protorpc`；旧 `util/codec/protorpc` 为兼容 wrapper。
+- 上游 client/server/AI 路径通过 `--use-public-codec` 接到公开 codec。
+- 旧 `service/client/mucp/stream.go` 增加 `CloseSend` half-close（发 EOS、不关闭接收侧）。
+
+### compat/v3 兼容层
+
+- `WrapServer` / `WrapClient`（unary 通用；streaming 显式适配）。
+- 显式流式适配：Registry.Watch、Router.Watch、Broker.Publish/Subscribe、Events.Stream (Publish/Consume)、Store.List / BlobStore.Read/Write。
+- Runtime：Logs、Build.Read、Source.Upload、proto/build Build（`RegisterBuildServiceHandler`）。
+- 所有适配均有对应测试。
 
 ## 当前状态
 
-- 标准全量测试最近一次为 **81 个包全部通过**；构建与 vet 通过。
-- 模块路径仍为 `/v3`，最终 `/v6` 主版本迁移未开始。
+- 标准全量测试：`go build ./...`、`go vet ./...`、`go test -count=1 ./...` 全部通过（**85 个测试包**）。
+- 模块路径仍为 `github.com/micro-community/micro/v3`，最终 `/v6` 主版本迁移未开始。
 - 根目录旧 `service` 包仍在，公开 upstream `service` facade 未建立。
-- 根 `micro` 便捷入口未建立：当前仓库根有 `main.go`（package main），需要单独做包结构调整，不能直接 alias 到根。
-- `compat/v3` 尚未实现；最终兼容要求已写入正式方案。
+- 根 `micro` 便捷入口未建立（仓库根 `main.go` 为 package main，需单独包结构调整）。
+- Batch 2 处于收尾：新代码已走公开 API；遗留旧 import 主要是旧实现内部与未迁移 CLI/测试辅助代码，按计划留给 compat/v3 与 Batch 4 清理。
 
-## 剩余旧 import 规模（按文件数，含测试）
+## 剩余旧 import 规模（非测试+测试文件，排除 spike/internal/upstream/mu）
 
 | 旧路径 | 文件数 |
 |---|---:|
-| `service/client` | 84 |
-| `service/server` | 63 |
-| `service/registry` | 69 |
+| `service/client` | 78 |
+| `service/server` | 65 |
+| `service/registry` | 70 |
 | `service/context/metadata` | 22 |
-| `util/codec` | 46 |
+| `util/codec` | 48 |
 | `service/network/transport` | 39 |
-| `service/api` | 29 |
+| `service/broker` | 26 |
+| `service/api` | 15 |
+| `service/logger` | 103 |
+| `service/errors` | 54 |
 
-- `proto/` 下仍有 14 个 `.pb.micro.go` 使用旧 client/server；`proto/alert` 已切公开。
-- 其余 examples/dep-test 也有旧生成代码，需按服务逐个迁移，不能一次性盲改。
+- 仍有旧生成代码的位置：`cmd/usage/proto`、`service/network/mucp/proto`、`service/server/grpc/proto/test`、`test/dep-test/...`（非正式服务）。
+- 上述旧包在 Batch 4 处理：公开 API 完全采用 v6 后，兼容能力收敛到独立入口包 `compat/v3`，核心路径删除 `toV6Xxx`/旧适配。
 
 ## 下一步顺序
 
-1. **proto/codec 统一优先**：把 canonical proto 模型逐步迁到公开 codec 路径，再让旧 `util/codec` 进入兼容层；每次迁移跑全量测试，避免重复注册。
-2. **proto 与所属服务成对迁移**：client 与 server 一起看；涉及旧平台 server 注册的 proto（auth/config/broker/events/registry/runtime/store 等）不能只重新生成 client 而不处理 server。
-3. **调用方自底向上迁移**：先 metadata/codec，再 client/server，再 CLI/平台服务；过渡期使用最小接口隔离，不强改不兼容的 import。
-4. **公开 service 与根 micro 入口单独设计**：处理现有 `service` 包冲突和根 `main.go` 包冲突。
-5. **Batch 4**：模块路径 `/v3` → `/v6`、proto 重生成、核心删除 toV6Xxx、独立 `compat/v3`、旧平台服务清理。
+1. **Batch 2 收尾提交**：proto/build + proto/transport + build client + compat build 适配，提交前 review。
+2. **Batch 3 AI 能力适配**：MCP/A2A/API/Agent/Web 的 CLI 与配置接入（薄封装）、MCP/CLI 服务化。
+3. **Batch 4 兼容收敛与清理**：模块路径 `/v3` → `/v6`、全量 proto 重生成、核心删除 `toV6Xxx`/旧适配、`compat/v3` 单一入口包（import 即补全兼容能力、幂等、不覆盖显式配置）、旧平台服务冻结/清理。
 
 ## 验收命令
 

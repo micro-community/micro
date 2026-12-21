@@ -4,9 +4,11 @@ import (
 	"bytes"
 	"io"
 
+	publicclient "github.com/micro-community/micro/v3/client"
+	compatv3 "github.com/micro-community/micro/v3/compat/v3"
 	pb "github.com/micro-community/micro/v3/proto/build"
 	"github.com/micro-community/micro/v3/service/build"
-	"github.com/micro-community/micro/v3/service/client"
+	legacyclient "github.com/micro-community/micro/v3/service/client"
 	"github.com/micro-community/micro/v3/service/context"
 )
 
@@ -29,7 +31,7 @@ func (b *builder) Build(src io.Reader, opts ...build.Option) (io.Reader, error) 
 	}
 
 	// start the stream
-	stream, err := b.client().Build(context.WithNamespace("micro"), client.WithAuthToken())
+	stream, err := b.client().Build(context.WithNamespace("micro"), publicclient.WithServiceToken())
 	if err != nil {
 		return nil, err
 	}
@@ -101,7 +103,7 @@ func (b *builder) Build(src io.Reader, opts ...build.Option) (io.Reader, error) 
 
 func (b *builder) client() pb.BuildService {
 	if b.srv == nil {
-		b.srv = pb.NewBuildService("build", client.DefaultClient)
+		b.srv = pb.NewBuildService("build", compatv3.WrapClient(legacyclient.DefaultClient))
 	}
 	return b.srv
 }
