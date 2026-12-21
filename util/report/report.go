@@ -13,8 +13,8 @@ import (
 	"fmt"
 	"strings"
 
+	"github.com/micro-community/micro/v3/client"
 	pb "github.com/micro-community/micro/v3/proto/alert"
-	"github.com/micro-community/micro/v3/service/client"
 	"github.com/micro-community/micro/v3/util/helper"
 	"github.com/urfave/cli/v2"
 )

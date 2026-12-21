@@ -16,10 +16,10 @@ import (
 // Paths for packages used by code generated in this file,
 // relative to the import_prefix of the generator.Generator.
 const (
-	apiPkgPath     = "github.com/micro-community/micro/v3/service/api"
+	apiPkgPath     = "github.com/micro-community/micro/v3/api"
 	contextPkgPath = "context"
-	clientPkgPath  = "github.com/micro-community/micro/v3/service/client"
-	serverPkgPath  = "github.com/micro-community/micro/v3/service/server"
+	clientPkgPath  = "github.com/micro-community/micro/v3/client"
+	serverPkgPath  = "github.com/micro-community/micro/v3/server"
 )
 
 func init() {
