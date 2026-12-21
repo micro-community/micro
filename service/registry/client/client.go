@@ -1,10 +1,12 @@
 package client
 
 import (
+	compatv3 "github.com/micro-community/micro/v3/compat/v3"
 	"time"
 
+	publicclient "github.com/micro-community/micro/v3/client"
 	pb "github.com/micro-community/micro/v3/proto/registry"
-	"github.com/micro-community/micro/v3/service/client"
+	legacyclient "github.com/micro-community/micro/v3/service/client"
 	"github.com/micro-community/micro/v3/service/context"
 	"github.com/micro-community/micro/v3/service/errors"
 	"github.com/micro-community/micro/v3/service/registry"
@@ -19,20 +21,20 @@ type srv struct {
 	client pb.RegistryService
 }
 
-func (s *srv) callOpts() []client.CallOption {
-	opts := []client.CallOption{client.WithAuthToken()}
+func (s *srv) callOpts() []publicclient.CallOption {
+	opts := []publicclient.CallOption{publicclient.WithServiceToken()}
 
 	// set registry address
 	if len(s.opts.Addrs) > 0 {
-		opts = append(opts, client.WithAddress(s.opts.Addrs...))
+		opts = append(opts, publicclient.WithAddress(s.opts.Addrs...))
 	}
 
 	// set timeout
 	if s.opts.Timeout > time.Duration(0) {
-		opts = append(opts, client.WithRequestTimeout(s.opts.Timeout))
+		opts = append(opts, publicclient.WithRequestTimeout(s.opts.Timeout))
 	}
 
-	s.client = pb.NewRegistryService(name, client.DefaultClient)
+	s.client = pb.NewRegistryService(name, compatv3.WrapClient(legacyclient.DefaultClient))
 	return opts
 }
 
@@ -151,6 +153,6 @@ func NewRegistry(opts ...registry.Option) registry.Registry {
 
 	return &srv{
 		opts:   options,
-		client: pb.NewRegistryService(name, client.DefaultClient),
+		client: pb.NewRegistryService(name, compatv3.WrapClient(legacyclient.DefaultClient)),
 	}
 }

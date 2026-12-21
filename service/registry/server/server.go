@@ -2,6 +2,7 @@ package server
 
 import (
 	"context"
+	compatv3 "github.com/micro-community/micro/v3/compat/v3"
 	"time"
 
 	pb "github.com/micro-community/micro/v3/proto/registry"
@@ -103,7 +104,7 @@ func Run(ctx *cli.Context) error {
 	id := srv.Server().Options().Id
 
 	// register the handler
-	pb.RegisterRegistryHandler(srv.Server(), &handler.Registry{
+	compatv3.RegisterRegistryHandler(srv.Server(), &handler.Registry{
 		ID:    id,
 		Event: service.NewEvent(topic),
 	})
