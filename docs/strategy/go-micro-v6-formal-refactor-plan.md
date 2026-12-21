@@ -82,7 +82,7 @@ spike/v6-slice/                     # 正式验收前保留作对照；验收后
 
 - 公开 `client` 会间接引入上游 `codec/protorpc` 等生成代码；与旧 `util/codec/protorpc` 混用时会触发全局 proto 重复注册（如 `protorpc.Request is already registered`）。因此调用方迁移不能只替换 import，必须按“proto/codec 先统一，再 client/server，再上层调用方”的顺序推进。
 - 过渡期优先用最小接口隔离差异。例如 `util/cache` 的 Get/Set 只依赖 `Service/Endpoint/Method/Body` 四个方法，因此可同时接受旧 v3 和新 v6 请求；`CallOption` 辅助函数在 protorpc 模型统一后已迁到公开 v6 client。
-- 已通过 `--reuse-root-protorpc` 补丁让上游 `codec/protorpc` 复用本仓库 `util/codec/protorpc` 的 Request/Response 模型，消除 `protorpc.Request` 重复注册；最终公开 codec 迁移完成后再把 canonical 模型迁到公开路径并反转兼容别名。
+- protorpc canonical proto/实现已迁到公开 `codec/protorpc`；旧 `util/codec/protorpc` 仅保留类型/函数兼容 wrapper 与 codec 适配，上游 internal 树通过 `--reuse-root-protorpc` 复用公开模型，消除 `protorpc.Request` 重复注册。其他 codec 按同样方式逐项迁移。
 - 任何调用方迁移都必须跑根模块全量测试；只跑当前包无法发现跨包 proto 注册冲突。
 
 ## 5. Web 与 AI 能力层的解耦设计

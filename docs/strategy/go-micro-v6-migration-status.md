@@ -26,6 +26,7 @@
 - `proto/alert`、`util/report`：公开 client。
 - `cmd/protoc-gen-micro/examples/greeter`：公开 client/server + streaming 测试。
 - errors/protorpc 已消除重复 proto 注册；公开 client 可与旧实现共存。
+- protorpc canonical proto/实现已迁到公开 `codec/protorpc`，旧 `util/codec/protorpc` 为兼容 wrapper。
 
 ## 当前状态
 
