@@ -8,11 +8,11 @@ import (
 	"time"
 
 	"github.com/micro-community/micro/v3/internal/adapters/gmicro"
-	mybroker "github.com/micro-community/micro/v3/service/broker/memory"
+	v6registry "github.com/micro-community/micro/v3/internal/upstream/gmicro/registry"
 	myclient "github.com/micro-community/micro/v3/service/client"
 	legacyclient "github.com/micro-community/micro/v3/service/client/grpc"
+	mymetadata "github.com/micro-community/micro/v3/service/context/metadata"
 	mytransport "github.com/micro-community/micro/v3/service/network/transport/http"
-	myregistry "github.com/micro-community/micro/v3/service/registry"
 	myregmem "github.com/micro-community/micro/v3/service/registry/memory"
 	myrouter "github.com/micro-community/micro/v3/service/router"
 	regRouter "github.com/micro-community/micro/v3/service/router/registry"
@@ -25,15 +25,24 @@ type HelloReq struct {
 }
 type HelloRsp struct {
 	Message string `json:"message"`
+	Meta    string `json:"meta,omitempty"`
 }
 type Greeter struct{}
 
-func (Greeter) Hello(_ context.Context, req *HelloReq, rsp *HelloRsp) error {
+func (Greeter) Hello(ctx context.Context, req *HelloReq, rsp *HelloRsp) error {
 	rsp.Message = "hello " + req.Name
+	if v, ok := mymetadata.Get(ctx, "X-Test"); ok {
+		rsp.Meta = v
+	}
 	return nil
 }
 func (Greeter) Fail(_ context.Context, _ *HelloReq, _ *HelloRsp) error {
 	return fmt.Errorf("boom")
+}
+
+func (Greeter) Slow(_ context.Context, _ *HelloReq, _ *HelloRsp) error {
+	time.Sleep(100 * time.Millisecond)
+	return nil
 }
 
 func runBackend(t *testing.T, upstream bool) {
@@ -92,10 +101,54 @@ func runBackend(t *testing.T, upstream bool) {
 		t.Fatalf("expected boom error, got %v", err)
 	}
 	t.Logf("upstream=%v reply=%q error=%v", upstream, rsp.Message, err)
+
+	mdCtx := mymetadata.Set(ctx, "X-Test", "abc")
+	rsp = HelloRsp{}
+	if err := cli.Call(mdCtx, cli.NewRequest("greeter", "Greeter.Hello", &HelloReq{Name: "meta"}), &rsp); err != nil {
+		t.Fatalf("metadata call: %v", err)
+	}
+	if rsp.Meta != "abc" {
+		t.Fatalf("metadata was not propagated: %+v", rsp)
+	}
+
+	if err := cli.Call(context.Background(), cli.NewRequest("greeter", "Greeter.Slow", &HelloReq{}), &HelloRsp{}, myclient.WithRequestTimeout(10*time.Millisecond)); err == nil {
+		t.Fatal("expected timeout error")
+	}
 }
 
 func TestLegacyGreeter(t *testing.T)          { runBackend(t, false) }
 func TestUpstreamAdapterGreeter(t *testing.T) { runBackend(t, true) }
 
-var _ = mybroker.NewBroker
-var _ = myregistry.DefaultDomain
+func TestRegistryWatchAdapter(t *testing.T) {
+	reg := myregmem.NewRegistry()
+	wrapped := gmicro.WrapRegistry(reg)
+	w, err := wrapped.Watch()
+	if err != nil {
+		t.Fatalf("watch: %v", err)
+	}
+	defer w.Stop()
+
+	resultCh := make(chan *v6registry.Result, 1)
+	errCh := make(chan error, 1)
+	go func() {
+		r, err := w.Next()
+		if err != nil {
+			errCh <- err
+			return
+		}
+		resultCh <- r
+	}()
+	if err := wrapped.Register(&v6registry.Service{Name: "watch-svc"}); err != nil {
+		t.Fatalf("register: %v", err)
+	}
+	select {
+	case r := <-resultCh:
+		if r.Service == nil || r.Service.Name != "watch-svc" {
+			t.Fatalf("unexpected watch result: %+v", r)
+		}
+	case err := <-errCh:
+		t.Fatalf("watch next: %v", err)
+	case <-time.After(5 * time.Second):
+		t.Fatal("watch timeout")
+	}
+}

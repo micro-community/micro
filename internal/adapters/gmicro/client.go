@@ -3,8 +3,10 @@ package gmicro
 import (
 	"context"
 	v6client "github.com/micro-community/micro/v3/internal/upstream/gmicro/client"
+	v6metadata "github.com/micro-community/micro/v3/internal/upstream/gmicro/metadata"
 	v6selector "github.com/micro-community/micro/v3/internal/upstream/gmicro/selector"
 	myclient "github.com/micro-community/micro/v3/service/client"
+	mymetadata "github.com/micro-community/micro/v3/service/context/metadata"
 	myregistry "github.com/micro-community/micro/v3/service/registry"
 	mycodec "github.com/micro-community/micro/v3/util/codec"
 )
@@ -128,6 +130,13 @@ func callOptions(opts []myclient.CallOption) []v6client.CallOption {
 	return out
 }
 
+func toV6Context(ctx context.Context) context.Context {
+	if md, ok := mymetadata.FromContext(ctx); ok {
+		return v6metadata.NewContext(ctx, v6metadata.Metadata(md))
+	}
+	return ctx
+}
+
 func (c *Client) toV6Request(req myclient.Request) v6client.Request {
 	if r, ok := req.(request); ok {
 		return r.r
@@ -136,11 +145,11 @@ func (c *Client) toV6Request(req myclient.Request) v6client.Request {
 }
 
 func (c *Client) Call(ctx context.Context, req myclient.Request, rsp interface{}, opts ...myclient.CallOption) error {
-	return c.c.Call(ctx, c.toV6Request(req), rsp, callOptions(opts)...)
+	return c.c.Call(toV6Context(ctx), c.toV6Request(req), rsp, callOptions(opts)...)
 }
 
 func (c *Client) Stream(ctx context.Context, req myclient.Request, opts ...myclient.CallOption) (myclient.Stream, error) {
-	s, err := c.c.Stream(ctx, c.toV6Request(req), callOptions(opts)...)
+	s, err := c.c.Stream(toV6Context(ctx), c.toV6Request(req), callOptions(opts)...)
 	if err != nil {
 		return nil, err
 	}
@@ -157,9 +166,9 @@ func (c *Client) Publish(ctx context.Context, msg myclient.Message, opts ...mycl
 		v6opts = append(v6opts, v6client.WithExchange(o.Exchange))
 	}
 	if m, ok := msg.(message); ok {
-		return c.c.Publish(ctx, m.m, v6opts...)
+		return c.c.Publish(toV6Context(ctx), m.m, v6opts...)
 	}
-	return c.c.Publish(ctx, c.c.NewMessage(msg.Topic(), msg.Payload(), v6client.WithMessageContentType(msg.ContentType())), v6opts...)
+	return c.c.Publish(toV6Context(ctx), c.c.NewMessage(msg.Topic(), msg.Payload(), v6client.WithMessageContentType(msg.ContentType())), v6opts...)
 }
 
 func (c *Client) String() string { return "gmicro-" + c.c.String() }

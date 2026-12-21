@@ -1,8 +1,12 @@
 package gmicro
 
 import (
+	"context"
+
+	v6metadata "github.com/micro-community/micro/v3/internal/upstream/gmicro/metadata"
 	v6server "github.com/micro-community/micro/v3/internal/upstream/gmicro/server"
 	mybrokermem "github.com/micro-community/micro/v3/service/broker/memory"
+	mymetadata "github.com/micro-community/micro/v3/service/context/metadata"
 	myregistry "github.com/micro-community/micro/v3/service/registry"
 	myserver "github.com/micro-community/micro/v3/service/server"
 	mycodec "github.com/micro-community/micro/v3/util/codec"
@@ -41,6 +45,14 @@ func serverOptions(o myserver.Options) []v6server.Option {
 		out.RegisterTTL = o.RegisterTTL
 		out.RegisterCheck = o.RegisterCheck
 		out.TLSConfig = o.TLSConfig
+		out.HdlrWrappers = append(out.HdlrWrappers, func(next v6server.HandlerFunc) v6server.HandlerFunc {
+			return func(ctx context.Context, req v6server.Request, rsp interface{}) error {
+				if md, ok := v6metadata.FromContext(ctx); ok {
+					ctx = mymetadata.NewContext(ctx, mymetadata.Metadata(md))
+				}
+				return next(ctx, req, rsp)
+			}
+		})
 		if o.Registry != nil {
 			out.Registry = WrapRegistry(o.Registry)
 		}
