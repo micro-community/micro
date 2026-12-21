@@ -2,22 +2,24 @@ package cli
 
 import (
 	"fmt"
+	compatv3 "github.com/micro-community/micro/v3/compat/v3"
 	"os"
 	"sort"
 	"strings"
 	"text/tabwriter"
 
+	publicclient "github.com/micro-community/micro/v3/client"
 	"github.com/micro-community/micro/v3/client/cli/namespace"
 	"github.com/micro-community/micro/v3/client/cli/util"
 	pb "github.com/micro-community/micro/v3/proto/auth"
-	"github.com/micro-community/micro/v3/service/client"
+	legacyclient "github.com/micro-community/micro/v3/service/client"
 	"github.com/micro-community/micro/v3/service/context"
 	"github.com/micro-community/micro/v3/service/errors"
 	"github.com/urfave/cli/v2"
 )
 
 func listRules(ctx *cli.Context) error {
-	cli := pb.NewRulesService("auth", client.DefaultClient)
+	cli := pb.NewRulesService("auth", compatv3.WrapClient(legacyclient.DefaultClient))
 
 	env, err := util.GetEnv(ctx)
 	if err != nil {
@@ -30,7 +32,7 @@ func listRules(ctx *cli.Context) error {
 
 	rsp, err := cli.List(context.DefaultContext, &pb.ListRequest{
 		Options: &pb.Options{Namespace: ns},
-	}, client.WithAuthToken())
+	}, publicclient.WithServiceToken())
 	if err != nil {
 		return fmt.Errorf("Error listing rules: %v", err)
 	}
@@ -76,10 +78,10 @@ func createRule(ctx *cli.Context) error {
 		return err
 	}
 
-	cli := pb.NewRulesService("auth", client.DefaultClient)
+	cli := pb.NewRulesService("auth", compatv3.WrapClient(legacyclient.DefaultClient))
 	_, err = cli.Create(context.DefaultContext, &pb.CreateRequest{
 		Rule: rule, Options: &pb.Options{Namespace: ns},
-	}, client.WithAuthToken())
+	}, publicclient.WithServiceToken())
 	if verr := errors.FromError(err); verr != nil {
 		return fmt.Errorf("Error: %v", verr.Detail)
 	} else if err != nil {
@@ -104,10 +106,10 @@ func deleteRule(ctx *cli.Context) error {
 		return fmt.Errorf("Error getting namespace: %v", err)
 	}
 
-	cli := pb.NewRulesService("auth", client.DefaultClient)
+	cli := pb.NewRulesService("auth", compatv3.WrapClient(legacyclient.DefaultClient))
 	_, err = cli.Delete(context.DefaultContext, &pb.DeleteRequest{
 		Id: ctx.Args().First(), Options: &pb.Options{Namespace: ns},
-	}, client.WithAuthToken())
+	}, publicclient.WithServiceToken())
 	if verr := errors.FromError(err); err != nil {
 		return fmt.Errorf("Error: %v", verr.Detail)
 	} else if err != nil {

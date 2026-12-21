@@ -1,6 +1,7 @@
 package server
 
 import (
+	compatv3 "github.com/micro-community/micro/v3/compat/v3"
 	pb "github.com/micro-community/micro/v3/proto/auth"
 	"github.com/micro-community/micro/v3/service"
 	"github.com/micro-community/micro/v3/service/auth"
@@ -51,9 +52,9 @@ func Run(ctx *cli.Context) error {
 	ruleH.Init(auth.Store(store.DefaultStore))
 
 	// register handlers
-	pb.RegisterAuthHandler(srv.Server(), authH)
-	pb.RegisterRulesHandler(srv.Server(), ruleH)
-	pb.RegisterAccountsHandler(srv.Server(), authH)
+	pb.RegisterAuthHandler(compatv3.WrapServer(srv.Server()), authH)
+	pb.RegisterRulesHandler(compatv3.WrapServer(srv.Server()), ruleH)
+	pb.RegisterAccountsHandler(compatv3.WrapServer(srv.Server()), authH)
 
 	// run service
 	if err := srv.Run(); err != nil {

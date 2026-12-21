@@ -1,13 +1,15 @@
 package client
 
 import (
+	compatv3 "github.com/micro-community/micro/v3/compat/v3"
 	"strings"
 	"sync"
 	"time"
 
+	publicclient "github.com/micro-community/micro/v3/client"
 	pb "github.com/micro-community/micro/v3/proto/auth"
 	"github.com/micro-community/micro/v3/service/auth"
-	"github.com/micro-community/micro/v3/service/client"
+	legacyclient "github.com/micro-community/micro/v3/service/client"
 	"github.com/micro-community/micro/v3/service/context"
 	"github.com/micro-community/micro/v3/service/errors"
 	"github.com/micro-community/micro/v3/service/logger"
@@ -64,8 +66,8 @@ func (s *srv) Init(opts ...auth.Option) {
 	for _, o := range opts {
 		o(&s.options)
 	}
-	s.auth = pb.NewAuthService("auth", client.DefaultClient)
-	s.rules = pb.NewRulesService("auth", client.DefaultClient)
+	s.auth = pb.NewAuthService("auth", compatv3.WrapClient(legacyclient.DefaultClient))
+	s.rules = pb.NewRulesService("auth", compatv3.WrapClient(legacyclient.DefaultClient))
 	s.setupJWT()
 	s.ruleCache = rulesCache{
 		ruleCache: map[string]*cacheEntry{},
@@ -339,18 +341,18 @@ func serializeRule(r *pb.Rule) *auth.Rule {
 	}
 }
 
-func (s *srv) callOpts() []client.CallOption {
-	return []client.CallOption{
-		client.WithAddress(s.options.Addrs...),
-		client.WithAuthToken(),
+func (s *srv) callOpts() []publicclient.CallOption {
+	return []publicclient.CallOption{
+		publicclient.WithAddress(s.options.Addrs...),
+		publicclient.WithServiceToken(),
 	}
 }
 
 // NewAuth returns a new instance of the Auth service
 func NewAuth(opts ...auth.Option) auth.Auth {
 	service := &srv{
-		auth:    pb.NewAuthService("auth", client.DefaultClient),
-		rules:   pb.NewRulesService("auth", client.DefaultClient),
+		auth:    pb.NewAuthService("auth", compatv3.WrapClient(legacyclient.DefaultClient)),
+		rules:   pb.NewRulesService("auth", compatv3.WrapClient(legacyclient.DefaultClient)),
 		options: auth.NewOptions(opts...),
 	}
 

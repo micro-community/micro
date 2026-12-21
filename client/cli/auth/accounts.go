@@ -2,22 +2,24 @@ package cli
 
 import (
 	"fmt"
+	compatv3 "github.com/micro-community/micro/v3/compat/v3"
 	"os"
 	"strings"
 	"text/tabwriter"
 
 	"github.com/bytedance/sonic"
+	publicclient "github.com/micro-community/micro/v3/client"
 	"github.com/micro-community/micro/v3/client/cli/namespace"
 	"github.com/micro-community/micro/v3/client/cli/util"
 	pb "github.com/micro-community/micro/v3/proto/auth"
 	"github.com/micro-community/micro/v3/service/auth"
-	"github.com/micro-community/micro/v3/service/client"
+	legacyclient "github.com/micro-community/micro/v3/service/client"
 	"github.com/micro-community/micro/v3/service/context"
 	"github.com/urfave/cli/v2"
 )
 
 func listAccounts(ctx *cli.Context) error {
-	cli := pb.NewAccountsService("auth", client.DefaultClient)
+	cli := pb.NewAccountsService("auth", compatv3.WrapClient(legacyclient.DefaultClient))
 
 	env, err := util.GetEnv(ctx)
 	if err != nil {
@@ -30,7 +32,7 @@ func listAccounts(ctx *cli.Context) error {
 
 	rsp, err := cli.List(context.DefaultContext, &pb.ListAccountsRequest{
 		Options: &pb.Options{Namespace: ns},
-	}, client.WithAuthToken())
+	}, publicclient.WithServiceToken())
 	if err != nil {
 		return fmt.Errorf("Error listing accounts: %v", err)
 	}
@@ -97,7 +99,7 @@ func deleteAccount(ctx *cli.Context) error {
 	if ctx.Args().Len() == 0 {
 		return fmt.Errorf("Missing argument: ID")
 	}
-	cli := pb.NewAccountsService("auth", client.DefaultClient)
+	cli := pb.NewAccountsService("auth", compatv3.WrapClient(legacyclient.DefaultClient))
 
 	env, err := util.GetEnv(ctx)
 	if err != nil {
@@ -111,7 +113,7 @@ func deleteAccount(ctx *cli.Context) error {
 	_, err = cli.Delete(context.DefaultContext, &pb.DeleteAccountRequest{
 		Id:      ctx.Args().First(),
 		Options: &pb.Options{Namespace: ns},
-	}, client.WithAuthToken())
+	}, publicclient.WithServiceToken())
 	if err != nil {
 		return fmt.Errorf("Error deleting account: %v", err)
 	}
@@ -136,14 +138,14 @@ func updateAccount(ctx *cli.Context) error {
 		ns = ctx.String("namespace")
 	}
 
-	cli := pb.NewAccountsService("auth", client.DefaultClient)
+	cli := pb.NewAccountsService("auth", compatv3.WrapClient(legacyclient.DefaultClient))
 
 	_, err = cli.ChangeSecret(context.DefaultContext, &pb.ChangeSecretRequest{
 		Id:        ctx.Args().First(),
 		OldSecret: ctx.String("old_secret"),
 		NewSecret: ctx.String("new_secret"),
 		Options:   &pb.Options{Namespace: ns},
-	}, client.WithAuthToken())
+	}, publicclient.WithServiceToken())
 
 	if err != nil {
 		return fmt.Errorf("Error updating accounts: %v", err)

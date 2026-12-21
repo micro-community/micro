@@ -4,15 +4,17 @@ package user
 import (
 	"errors"
 	"fmt"
+	compatv3 "github.com/micro-community/micro/v3/compat/v3"
 	"strings"
 	"syscall"
 
+	publicclient "github.com/micro-community/micro/v3/client"
 	"github.com/micro-community/micro/v3/client/cli/token"
 	"github.com/micro-community/micro/v3/client/cli/util"
 	"github.com/micro-community/micro/v3/cmd"
 	pb "github.com/micro-community/micro/v3/proto/auth"
 	"github.com/micro-community/micro/v3/service/auth"
-	"github.com/micro-community/micro/v3/service/client"
+	legacyclient "github.com/micro-community/micro/v3/service/client"
 	"github.com/micro-community/micro/v3/service/context"
 	"github.com/micro-community/micro/v3/util/config"
 
@@ -139,13 +141,13 @@ func changePassword(ctx *cli.Context) error {
 		return err
 	}
 
-	accountService := pb.NewAccountsService("auth", client.DefaultClient)
+	accountService := pb.NewAccountsService("auth", compatv3.WrapClient(legacyclient.DefaultClient))
 	_, err = accountService.ChangeSecret(context.DefaultContext, &pb.ChangeSecretRequest{
 		Id:        email,
 		OldSecret: oldPassword,
 		NewSecret: newPassword,
 		Options:   &pb.Options{Namespace: ns},
-	}, client.WithAuthToken())
+	}, publicclient.WithServiceToken())
 	return err
 }
 
