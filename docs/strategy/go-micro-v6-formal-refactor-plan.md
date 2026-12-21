@@ -78,6 +78,12 @@ spike/v6-slice/                     # 正式验收前保留作对照；验收后
    - 回滚方式：删除新增 internal 目录并回退 `go.mod/go.sum`、`proto/errors/errors.proto`、`errors.pb.go`、`methods.go` 即可，不影响现有服务。
    - 规模建议控制在：新增目录 + `go.mod/go.sum` + 少量适配/测试文件；不改公开 API。
 
+## 4.1 调用方迁移顺序约束（实测补充）
+
+- 公开 `client` 会间接引入上游 `codec/protorpc` 等生成代码；与旧 `util/codec/protorpc` 混用时会触发全局 proto 重复注册（如 `protorpc.Request is already registered`）。因此调用方迁移不能只替换 import，必须按“proto/codec 先统一，再 client/server，再上层调用方”的顺序推进。
+- 过渡期优先用最小接口隔离差异。例如 `util/cache` 的 Get/Set 只依赖 `Service/Endpoint/Method/Body` 四个方法，因此可同时接受旧 v3 和新 v6 请求；其旧 `CallOption` 辅助函数在旧 proto 退出前仍保留旧 client 依赖。
+- 任何调用方迁移都必须跑根模块全量测试；只跑当前包无法发现跨包 proto 注册冲突。
+
 ## 5. Web 与 AI 能力层的解耦设计
 
 - 问题：上游 `web` 的 `options.go`、`service.go` 直接 import 根包 `go-micro.dev/v6`（默认 `micro.NewService`），导致 web 闭包连带 root micro + agent + 12 个 model provider。
