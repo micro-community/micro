@@ -19,6 +19,7 @@
 - 兼容层只覆盖明确列入支持矩阵的 v3 公开 API，不承诺内部包、实验性平台服务或未使用能力。不支持项要给出编译错误或迁移说明，不能静默改变行为。
 - 核心实现不反向依赖 `compat/v3`；`toV6Xxx` 等转换只允许留在兼容包内部或改名为 `toUpstreamXxx`，主路径无 v3/v6 双类型转换。
 - 兼容测试必须覆盖：旧 client/server 调用、旧 registry 模型、常用 options、错误与 metadata；未覆盖的 v3 行为不承诺兼容。
+- 当前已实现首个 `compat/v3.WrapServer` 切片：公开生成的 unary handler 可注册到旧 v3 `mucp` server，并由公开 v6 client 调用成功。限制：旧 `server.Stream` 流式 handler 尚未适配；旧 `grpc` server 需使用匹配协议的 client，不能用公开 HTTP client 直接调用。
 - 为避免复制两份实现，可先以公开 facade/alias 包暴露 internal 上游类型，再逐步迁移仓内调用方；最终业务代码只 import 本仓库 `/v6/...` 的公开包。
 - 模块路径迁移 `/v3` → `/v6` 是独立主版本迁移，需同时更新 `go.mod`、所有 import、proto `go_package` 与生成代码、构建注入路径、同步脚本和发布 tag。
 
