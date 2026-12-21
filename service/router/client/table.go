@@ -1,15 +1,15 @@
 package client
 
 import (
+	publicclient "github.com/micro-community/micro/v3/client"
 	pb "github.com/micro-community/micro/v3/proto/router"
-	"github.com/micro-community/micro/v3/service/client"
 	"github.com/micro-community/micro/v3/service/context"
 	"github.com/micro-community/micro/v3/service/router"
 )
 
 type table struct {
 	table    pb.TableService
-	callOpts []client.CallOption
+	callOpts []publicclient.CallOption
 }
 
 // Create new route in the routing table

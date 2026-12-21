@@ -1,11 +1,13 @@
 package client
 
 import (
+	compatv3 "github.com/micro-community/micro/v3/compat/v3"
 	"net/http"
 	"sync"
 
+	publicclient "github.com/micro-community/micro/v3/client"
 	pb "github.com/micro-community/micro/v3/proto/router"
-	"github.com/micro-community/micro/v3/service/client"
+	legacyclient "github.com/micro-community/micro/v3/service/client"
 	"github.com/micro-community/micro/v3/service/context"
 	"github.com/micro-community/micro/v3/service/errors"
 	"github.com/micro-community/micro/v3/service/router"
@@ -19,7 +21,7 @@ var (
 type svc struct {
 	sync.RWMutex
 	opts     router.Options
-	callOpts []client.CallOption
+	callOpts []publicclient.CallOption
 	router   pb.RouterService
 	table    *table
 	exit     chan bool
@@ -38,19 +40,19 @@ func NewRouter(opts ...router.Option) router.Router {
 
 	s := &svc{
 		opts:   options,
-		router: pb.NewRouterService(name, client.DefaultClient),
+		router: pb.NewRouterService(name, compatv3.WrapClient(legacyclient.DefaultClient)),
 	}
 
 	// set the router address to call
 	if len(options.Address) > 0 {
-		s.callOpts = []client.CallOption{
-			client.WithAddress(options.Address),
-			client.WithAuthToken(),
+		s.callOpts = []publicclient.CallOption{
+			publicclient.WithAddress(options.Address),
+			publicclient.WithServiceToken(),
 		}
 	}
 	// set the table
 	s.table = &table{
-		pb.NewTableService(name, client.DefaultClient),
+		pb.NewTableService(name, compatv3.WrapClient(legacyclient.DefaultClient)),
 		s.callOpts,
 	}
 
