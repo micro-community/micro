@@ -3,6 +3,7 @@ package server
 
 import (
 	"fmt"
+	compatv3 "github.com/micro-community/micro/v3/compat/v3"
 
 	"net/http"
 	"os"
@@ -377,7 +378,7 @@ func Run(ctx *cli.Context) error {
 		logger.Fatal(err)
 	}
 
-	pbAPI.RegisterApiHandler(inSrv.Server(), &inApiHandler.APIHandler{})
+	pbAPI.RegisterApiHandler(compatv3.WrapServer(inSrv.Server()), &inApiHandler.APIHandler{})
 
 	// Run internal server
 	if err := inSrv.Run(); err != nil {
