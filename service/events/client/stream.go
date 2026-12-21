@@ -2,11 +2,13 @@ package client
 
 import (
 	gocontext "context"
+	compatv3 "github.com/micro-community/micro/v3/compat/v3"
 	"time"
 
 	"github.com/bytedance/sonic"
+	publicclient "github.com/micro-community/micro/v3/client"
 	pb "github.com/micro-community/micro/v3/proto/events"
-	"github.com/micro-community/micro/v3/service/client"
+	legacyclient "github.com/micro-community/micro/v3/service/client"
 	"github.com/micro-community/micro/v3/service/context"
 	"github.com/micro-community/micro/v3/service/events"
 	"github.com/micro-community/micro/v3/service/events/util"
@@ -49,7 +51,7 @@ func (s *stream) Publish(topic string, msg interface{}, opts ...events.PublishOp
 		Payload:   payload,
 		Metadata:  options.Metadata,
 		Timestamp: options.Timestamp.Unix(),
-	}, client.WithAuthToken())
+	}, publicclient.WithServiceToken())
 
 	return err
 }
@@ -76,7 +78,7 @@ func (s *stream) Consume(topic string, opts ...events.ConsumeOption) (<-chan eve
 
 	// start the stream
 	// TODO: potentially pass in the context defined by the user
-	stream, err := s.client().Consume(context.DefaultContext, subReq, client.WithAuthToken())
+	stream, err := s.client().Consume(context.DefaultContext, subReq, publicclient.WithServiceToken())
 	if err != nil {
 		return nil, err
 	}
@@ -122,7 +124,7 @@ func (s *stream) Consume(topic string, opts ...events.ConsumeOption) (<-chan eve
 // fix in the works in another PR.
 func (s *stream) client() pb.StreamService {
 	if s.Client == nil {
-		s.Client = pb.NewStreamService("events", client.DefaultClient)
+		s.Client = pb.NewStreamService("events", compatv3.WrapClient(legacyclient.DefaultClient))
 	}
 	return s.Client
 }

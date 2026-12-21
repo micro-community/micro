@@ -1,6 +1,7 @@
 package server
 
 import (
+	compatv3 "github.com/micro-community/micro/v3/compat/v3"
 	pb "github.com/micro-community/micro/v3/proto/events"
 	"github.com/micro-community/micro/v3/service"
 	"github.com/micro-community/micro/v3/service/events/handler"
@@ -16,8 +17,8 @@ func Run(ctx *cli.Context) error {
 	)
 
 	// register the handlers
-	pb.RegisterStreamHandler(srv.Server(), new(handler.Stream))
-	pb.RegisterStoreHandler(srv.Server(), new(handler.Store))
+	compatv3.RegisterStreamHandler(srv.Server(), new(handler.Stream))
+	pb.RegisterStoreHandler(compatv3.WrapServer(srv.Server()), new(handler.Store))
 
 	// run the service
 	if err := srv.Run(); err != nil {

@@ -1,8 +1,10 @@
 package client
 
 import (
+	publicclient "github.com/micro-community/micro/v3/client"
+	compatv3 "github.com/micro-community/micro/v3/compat/v3"
 	pb "github.com/micro-community/micro/v3/proto/events"
-	"github.com/micro-community/micro/v3/service/client"
+	legacyclient "github.com/micro-community/micro/v3/service/client"
 	"github.com/micro-community/micro/v3/service/context"
 	"github.com/micro-community/micro/v3/service/events"
 	"github.com/micro-community/micro/v3/service/events/util"
@@ -37,7 +39,7 @@ func (s *store) Read(topic string, opts ...events.ReadOption) ([]*events.Event, 
 	}
 
 	// execute the RPC
-	rsp, err := s.client().Read(context.DefaultContext, req, client.WithAuthToken())
+	rsp, err := s.client().Read(context.DefaultContext, req, publicclient.WithServiceToken())
 	if err != nil {
 		return nil, err
 	}
@@ -68,7 +70,7 @@ func (s *store) Write(ev *events.Event, opts ...events.WriteOption) error {
 			Payload:   ev.Payload,
 			Timestamp: ev.Timestamp.Unix(),
 		},
-	}, client.WithAuthToken())
+	}, publicclient.WithServiceToken())
 
 	return err
 }
@@ -77,7 +79,7 @@ func (s *store) Write(ev *events.Event, opts ...events.WriteOption) error {
 // fix in the works in another PR.
 func (s *store) client() pb.StoreService {
 	if s.Client == nil {
-		s.Client = pb.NewStoreService("events", client.DefaultClient)
+		s.Client = pb.NewStoreService("events", compatv3.WrapClient(legacyclient.DefaultClient))
 	}
 	return s.Client
 }
