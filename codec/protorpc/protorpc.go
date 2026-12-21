@@ -22,7 +22,7 @@ import (
 	"strconv"
 	"sync"
 
-	"github.com/micro-community/micro/v3/util/codec"
+	"github.com/micro-community/micro/v3/codec"
 	"google.golang.org/protobuf/proto"
 )
 

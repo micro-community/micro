@@ -2,7 +2,7 @@ syntax = "proto3";
 
 package protorpc;
 
-option go_package = "github.com/micro-community/micro/v3/util/codec/protorpc;protorpc";
+option go_package = "github.com/micro-community/micro/v3/codec/protorpc;protorpc";
 
 message Request {
   string service_method = 1;

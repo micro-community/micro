@@ -134,7 +134,7 @@ def provenance_text(packages, files, lines, root_module=None, reuse_root_errors=
     patch = ""
     if reuse_root_protorpc:
         patch += f"""5. With `--reuse-root-protorpc`, `codec/protorpc/envelope.pb.go` is replaced
-   by `codec/protorpc/alias.go`, aliasing the root `{root_module}/util/codec/protorpc`
+   by `codec/protorpc/alias.go`, aliasing the root `{root_module}/codec/protorpc`
    model to avoid duplicate proto message registration.
 
 """
@@ -249,7 +249,7 @@ func (e *MultiError) Error() string {
             lines = sum(v.decode().count("\n") + 1 for k, v in generated.items() if k.endswith(".go"))
         if args.reuse_root_protorpc:
             generated.pop("codec/protorpc/envelope.pb.go", None)
-            alias = "package protorpc\n\nimport legacy \"" + args.root_module + "/util/codec/protorpc\"\n\n// Request and Response reuse the repository-owned protorpc model to avoid\n// registering the same proto messages twice during the v6 migration.\ntype Request = legacy.Request\ntype Response = legacy.Response\n"
+            alias = "package protorpc\n\nimport public \"" + args.root_module + "/codec/protorpc\"\n\n// Request and Response reuse the public protorpc model to avoid\n// registering the same proto messages twice during the v6 migration.\ntype Request = public.Request\ntype Response = public.Response\n"
             generated["codec/protorpc/alias.go"] = alias.encode()
             files = sum(1 for k in generated if k.endswith(".go"))
             lines = sum(v.decode().count("\n") + 1 for k, v in generated.items() if k.endswith(".go"))
