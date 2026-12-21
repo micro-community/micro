@@ -32,6 +32,10 @@ import (
 	"github.com/micro-community/micro/v3/service/store/memory"
 )
 
+func newTestFileStore(t *testing.T, opts ...store.Option) store.Store {
+	return file.NewStore(append([]store.Option{file.WithDir(t.TempDir())}, opts...)...)
+}
+
 func fileStoreCleanup(db string, s store.Store) {
 	s.Close()
 	dir := filepath.Join(file.DefaultDir, db+"/")
@@ -60,7 +64,7 @@ func TestStoreReInit(t *testing.T) {
 		s       store.Store
 		cleanup func(db string, s store.Store)
 	}{
-		{name: "file", s: file.NewStore(store.Table("aaa")), cleanup: fileStoreCleanup},
+		{name: "file", s: newTestFileStore(t, store.Table("aaa")), cleanup: fileStoreCleanup},
 		{name: "memory", s: memory.NewStore(store.Table("aaa")), cleanup: memoryCleanup},
 		{name: "cache", s: cache.NewStore(memory.NewStore(store.Table("aaa"))), cleanup: cacheCleanup},
 	}
@@ -81,7 +85,7 @@ func TestStoreBasic(t *testing.T) {
 		s       store.Store
 		cleanup func(db string, s store.Store)
 	}{
-		{name: "file", s: file.NewStore(), cleanup: fileStoreCleanup},
+		{name: "file", s: newTestFileStore(t), cleanup: fileStoreCleanup},
 		{name: "memory", s: memory.NewStore(), cleanup: memoryCleanup},
 		{name: "cache", s: cache.NewStore(memory.NewStore()), cleanup: cacheCleanup},
 	}
@@ -100,7 +104,7 @@ func TestStoreTable(t *testing.T) {
 		s       store.Store
 		cleanup func(db string, s store.Store)
 	}{
-		{name: "file", s: file.NewStore(store.Table("testTable")), cleanup: fileStoreCleanup},
+		{name: "file", s: newTestFileStore(t, store.Table("testTable")), cleanup: fileStoreCleanup},
 		{name: "memory", s: memory.NewStore(store.Table("testTable")), cleanup: memoryCleanup},
 		{name: "cache", s: cache.NewStore(memory.NewStore(store.Table("testTable"))), cleanup: cacheCleanup},
 	}
@@ -118,7 +122,7 @@ func TestStoreDatabase(t *testing.T) {
 		s       store.Store
 		cleanup func(db string, s store.Store)
 	}{
-		{name: "file", s: file.NewStore(store.Database("testdb")), cleanup: fileStoreCleanup},
+		{name: "file", s: newTestFileStore(t, store.Database("testdb")), cleanup: fileStoreCleanup},
 		{name: "memory", s: memory.NewStore(store.Database("testdb")), cleanup: memoryCleanup},
 		{name: "cache", s: cache.NewStore(memory.NewStore(store.Database("testdb"))), cleanup: cacheCleanup},
 	}
@@ -136,7 +140,7 @@ func TestStoreDatabaseTable(t *testing.T) {
 		s       store.Store
 		cleanup func(db string, s store.Store)
 	}{
-		{name: "file", s: file.NewStore(store.Database("testdb"), store.Table("testTable")), cleanup: fileStoreCleanup},
+		{name: "file", s: newTestFileStore(t, store.Database("testdb"), store.Table("testTable")), cleanup: fileStoreCleanup},
 		{name: "memory", s: memory.NewStore(store.Database("testdb"), store.Table("testTable")), cleanup: memoryCleanup},
 		{name: "cache", s: cache.NewStore(memory.NewStore(store.Database("testdb"), store.Table("testTable"))), cleanup: cacheCleanup},
 	}

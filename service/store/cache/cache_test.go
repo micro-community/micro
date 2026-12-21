@@ -30,8 +30,12 @@ func cleanup(db string, s store.Store) {
 	os.RemoveAll(dir)
 }
 
+func newTestCacheStore(t *testing.T) store.Store {
+	return NewStore(file.NewStore(file.WithDir(t.TempDir())))
+}
+
 func TestRead(t *testing.T) {
-	cf := NewStore(file.NewStore())
+	cf := newTestCacheStore(t)
 	cf.Init()
 	cfInt := cf.(*cache)
 	defer cleanup(file.DefaultDatabase, cf)
@@ -52,7 +56,7 @@ func TestRead(t *testing.T) {
 }
 
 func TestWrite(t *testing.T) {
-	cf := NewStore(file.NewStore())
+	cf := newTestCacheStore(t)
 	cf.Init()
 	cfInt := cf.(*cache)
 	defer cleanup(file.DefaultDatabase, cf)
@@ -69,7 +73,7 @@ func TestWrite(t *testing.T) {
 }
 
 func TestDelete(t *testing.T) {
-	cf := NewStore(file.NewStore())
+	cf := newTestCacheStore(t)
 	cf.Init()
 	cfInt := cf.(*cache)
 	defer cleanup(file.DefaultDatabase, cf)
@@ -92,7 +96,7 @@ func TestDelete(t *testing.T) {
 }
 
 func TestList(t *testing.T) {
-	cf := NewStore(file.NewStore())
+	cf := newTestCacheStore(t)
 	cf.Init()
 	cfInt := cf.(*cache)
 	defer cleanup(file.DefaultDatabase, cf)
