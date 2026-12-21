@@ -3,12 +3,14 @@ package client
 import (
 	goctx "context"
 	"fmt"
+	compatv3 "github.com/micro-community/micro/v3/compat/v3"
 	"io"
 	"reflect"
 	"time"
 
+	publicclient "github.com/micro-community/micro/v3/client"
 	pb "github.com/micro-community/micro/v3/proto/store"
-	"github.com/micro-community/micro/v3/service/client"
+	legacyclient "github.com/micro-community/micro/v3/service/client"
 	"github.com/micro-community/micro/v3/service/context"
 	"github.com/micro-community/micro/v3/service/context/metadata"
 	"github.com/micro-community/micro/v3/service/errors"
@@ -42,7 +44,7 @@ func (s *srv) Init(opts ...store.Option) error {
 	s.Database = s.options.Database
 	s.Table = s.options.Table
 	s.Nodes = s.options.Nodes
-	s.Client = pb.NewStoreService("store", client.DefaultClient)
+	s.Client = pb.NewStoreService("store", compatv3.WrapClient(legacyclient.DefaultClient))
 	return nil
 }
 
@@ -80,7 +82,7 @@ func (s *srv) List(opts ...store.ListOption) ([]string, error) {
 		Order:    string(options.Order),
 	}
 
-	stream, err := s.Client.List(s.Context(), &pb.ListRequest{Options: listOpts}, client.WithAddress(s.Nodes...), client.WithAuthToken())
+	stream, err := s.Client.List(s.Context(), &pb.ListRequest{Options: listOpts}, publicclient.WithAddress(s.Nodes...), publicclient.WithServiceToken())
 	if err != nil && errors.Equal(err, errors.NotFound("", "")) {
 		return nil, store.ErrNotFound
 	} else if err != nil {
@@ -131,7 +133,7 @@ func (s *srv) Read(key string, opts ...store.ReadOption) ([]*store.Record, error
 	rsp, err := s.Client.Read(s.Context(), &pb.ReadRequest{
 		Key:     key,
 		Options: readOpts,
-	}, client.WithAddress(s.Nodes...), client.WithAuthToken())
+	}, publicclient.WithAddress(s.Nodes...), publicclient.WithServiceToken())
 	if err != nil && errors.Equal(err, errors.NotFound("", "")) {
 		return nil, store.ErrNotFound
 	} else if err != nil {
@@ -194,7 +196,7 @@ func (s *srv) Write(record *store.Record, opts ...store.WriteOption) error {
 			Expiry:   int64(record.Expiry.Seconds()),
 			Metadata: metadata,
 		},
-		Options: writeOpts}, client.WithAddress(s.Nodes...), client.WithAuthToken())
+		Options: writeOpts}, publicclient.WithAddress(s.Nodes...), publicclient.WithServiceToken())
 	if err != nil && errors.Equal(err, errors.NotFound("", "")) {
 		return store.ErrNotFound
 	}
@@ -221,7 +223,7 @@ func (s *srv) Delete(key string, opts ...store.DeleteOption) error {
 	_, err := s.Client.Delete(s.Context(), &pb.DeleteRequest{
 		Key:     key,
 		Options: deleteOpts,
-	}, client.WithAddress(s.Nodes...), client.WithAuthToken())
+	}, publicclient.WithAddress(s.Nodes...), publicclient.WithServiceToken())
 	if err != nil && errors.Equal(err, errors.NotFound("", "")) {
 		return store.ErrNotFound
 	}
@@ -249,6 +251,6 @@ func NewStore(opts ...store.Option) store.Store {
 		Database: options.Database,
 		Table:    options.Table,
 		Nodes:    options.Nodes,
-		Client:   pb.NewStoreService("store", client.DefaultClient),
+		Client:   pb.NewStoreService("store", compatv3.WrapClient(legacyclient.DefaultClient)),
 	}
 }

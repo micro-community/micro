@@ -13,9 +13,9 @@ import (
 
 import (
 	context "context"
-	api "github.com/micro-community/micro/v3/service/api"
-	client "github.com/micro-community/micro/v3/service/client"
-	server "github.com/micro-community/micro/v3/service/server"
+	api "github.com/micro-community/micro/v3/api"
+	client "github.com/micro-community/micro/v3/client"
+	server "github.com/micro-community/micro/v3/server"
 )
 
 // Reference imports to suppress errors if they are not otherwise used.
@@ -346,7 +346,7 @@ type blobStoreServiceWrite struct {
 }
 
 func (x *blobStoreServiceWrite) CloseAndRecv() (*BlobWriteResponse, error) {
-	if err := x.stream.Close(); err != nil {
+	if err := x.stream.CloseSend(); err != nil {
 		return nil, err
 	}
 	r := new(BlobWriteResponse)

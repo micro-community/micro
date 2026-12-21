@@ -1,9 +1,9 @@
 package server
 
 import (
+	compatv3 "github.com/micro-community/micro/v3/compat/v3"
 	"log"
 
-	pb "github.com/micro-community/micro/v3/proto/store"
 	"github.com/micro-community/micro/v3/service"
 	"github.com/micro-community/micro/v3/service/store/handler"
 	"github.com/urfave/cli/v2"
@@ -32,12 +32,12 @@ func Run(ctx *cli.Context) error {
 	)
 
 	// the store handler
-	pb.RegisterStoreHandler(service.Server(), &handler.Store{
+	compatv3.RegisterStoreHandler(service.Server(), &handler.Store{
 		Stores: make(map[string]bool),
 	})
 
 	// the blob store handler
-	pb.RegisterBlobStoreHandler(service.Server(), new(handler.BlobStore))
+	compatv3.RegisterBlobStoreHandler(service.Server(), new(handler.BlobStore))
 
 	// start the service
 	if err := service.Run(); err != nil {

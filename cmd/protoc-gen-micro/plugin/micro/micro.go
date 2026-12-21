@@ -406,7 +406,7 @@ func (g *micro) generateClientMethod(reqServ, servName, serviceDescVar string, m
 	if genSend && !genRecv {
 		// client streaming, the server will send a response upon close
 		g.P("func (x *", streamType, ") CloseAndRecv() (*", outType, ", error) {")
-		g.P("if err := x.stream.Close(); err != nil {")
+		g.P("if err := x.stream.CloseSend(); err != nil {")
 		g.P("return nil, err")
 		g.P("}")
 		g.P("r := new(", outType, ")")

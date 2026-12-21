@@ -146,6 +146,26 @@ func (r *rpcStream) Error() error {
 	return r.err
 }
 
+// CloseSend sends the end-of-stream marker without closing the receive side.
+func (r *rpcStream) CloseSend() error {
+	r.Lock()
+	defer r.Unlock()
+	if r.isClosed() {
+		return nil
+	}
+	if r.sendEOS {
+		return r.codec.Write(&codec.Message{
+			Id:       r.id,
+			Target:   r.request.Service(),
+			Method:   r.request.Method(),
+			Endpoint: r.request.Endpoint(),
+			Type:     codec.Error,
+			Error:    lastStreamResponseError,
+		}, nil)
+	}
+	return nil
+}
+
 func (r *rpcStream) Close() error {
 	r.Lock()
 

@@ -3,11 +3,13 @@ package client
 import (
 	"bytes"
 	"context"
+	compatv3 "github.com/micro-community/micro/v3/compat/v3"
 	"io"
 	"net/http"
 
+	publicclient "github.com/micro-community/micro/v3/client"
 	pb "github.com/micro-community/micro/v3/proto/store"
-	"github.com/micro-community/micro/v3/service/client"
+	legacyclient "github.com/micro-community/micro/v3/service/client"
 	"github.com/micro-community/micro/v3/service/errors"
 	"github.com/micro-community/micro/v3/service/store"
 )
@@ -41,7 +43,7 @@ func (b *blob) Read(key string, opts ...store.BlobOption) (io.Reader, error) {
 		Options: &pb.BlobOptions{
 			Namespace: options.Namespace,
 		},
-	}, client.WithAuthToken())
+	}, publicclient.WithServiceToken())
 
 	// handle the error
 	if verr := errors.FromError(err); verr != nil && verr.Code == http.StatusNotFound {
@@ -88,7 +90,7 @@ func (b *blob) Write(key string, blob io.Reader, opts ...store.BlobOption) error
 	defer cancel()
 
 	// open the stream
-	stream, err := b.cli().Write(ctx, client.WithAuthToken())
+	stream, err := b.cli().Write(ctx, publicclient.WithServiceToken())
 	if verr := errors.FromError(err); verr != nil {
 		return verr
 	} else if err != nil {
@@ -143,7 +145,7 @@ func (b *blob) Delete(key string, opts ...store.BlobOption) error {
 		Options: &pb.BlobOptions{
 			Namespace: options.Namespace,
 		},
-	}, client.WithAuthToken())
+	}, publicclient.WithServiceToken())
 
 	// handle the error
 	if verr := errors.FromError(err); verr != nil && verr.Code == http.StatusNotFound {
@@ -157,7 +159,7 @@ func (b *blob) Delete(key string, opts ...store.BlobOption) error {
 
 func (b *blob) cli() pb.BlobStoreService {
 	if b.client == nil {
-		b.client = pb.NewBlobStoreService("store", client.DefaultClient)
+		b.client = pb.NewBlobStoreService("store", compatv3.WrapClient(legacyclient.DefaultClient))
 	}
 	return b.client
 }
@@ -176,7 +178,7 @@ func (b *blob) List(opts ...store.BlobListOption) ([]string, error) {
 			Namespace: options.Namespace,
 			Prefix:    options.Prefix,
 		},
-	}, client.WithAuthToken())
+	}, publicclient.WithServiceToken())
 
 	// handle the error
 	if verr := errors.FromError(err); verr != nil && verr.Code == http.StatusNotFound {
