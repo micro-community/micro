@@ -114,13 +114,17 @@ def compute_closure(src_root, seeds):
     return sorted(seen)
 
 
-def rewrite_imports(text, module_path):
-    return text.replace('"go-micro.dev/v6/', '"' + module_path + '/').replace(
+def rewrite_imports(text, module_path, root_module=None, use_public_codec=False):
+    out = text.replace('"go-micro.dev/v6/', '"' + module_path + '/').replace(
         '"go-micro.dev/v6"', '"' + module_path + '"'
     )
+    if use_public_codec:
+        for sub in ("bytes", "grpc", "json", "jsonrpc", "proto"):
+            out = out.replace('"' + module_path + '/codec/' + sub + '"', '"' + root_module + '/codec/' + sub + '"')
+    return out
 
 
-def provenance_text(packages, files, lines, root_module=None, reuse_root_errors=False, reuse_root_protorpc=False):
+def provenance_text(packages, files, lines, root_module=None, reuse_root_errors=False, reuse_root_protorpc=False, use_public_codec=False):
     pkg_lines = []
     current = "Packages: "
     for p in packages:
@@ -132,6 +136,11 @@ def provenance_text(packages, files, lines, root_module=None, reuse_root_errors=
             current += piece
     pkg_lines.append(current)
     patch = ""
+    if use_public_codec:
+        patch += """6. With `--use-public-codec`, bytes/grpc/json/jsonrpc/proto codec imports
+   point at the repository's public codec implementations.
+
+"""
     if reuse_root_protorpc:
         patch += f"""5. With `--reuse-root-protorpc`, `codec/protorpc/envelope.pb.go` is replaced
    by `codec/protorpc/alias.go`, aliasing the root `{root_module}/codec/protorpc`
@@ -186,7 +195,8 @@ def main():
     ap.add_argument("--allow-unknown-sha", action="store_true", help="skip pinned zip SHA-256 check")
     ap.add_argument("--reuse-root-errors", action="store_true", help="replace upstream generated errors with aliases to root proto/errors")
     ap.add_argument("--root-module", default="github.com/micro-community/micro/v3", help="root module path used by compatibility aliases")
-    ap.add_argument("--reuse-root-protorpc", action="store_true", help="replace upstream generated protorpc envelope with aliases to root util/codec/protorpc")
+    ap.add_argument("--reuse-root-protorpc", action="store_true", help="replace upstream generated protorpc envelope with aliases to the public protorpc model")
+    ap.add_argument("--use-public-codec", action="store_true", help="route bytes/grpc/json/jsonrpc/proto codec imports through public packages")
     args = ap.parse_args()
 
     actual_sha = sha256_file(args.zip)
@@ -205,7 +215,7 @@ def main():
                 continue
             for fn in go_files(sd, root_pkg=(pkg == ".")):
                 rel = os.path.join("" if pkg == "." else pkg, fn)
-                text = rewrite_imports(open(os.path.join(sd, fn), encoding="utf-8", errors="ignore").read(), module_path)
+                text = rewrite_imports(open(os.path.join(sd, fn), encoding="utf-8", errors="ignore").read(), module_path, args.root_module, args.use_public_codec)
                 generated[rel] = text.encode()
                 files += 1
                 lines += text.count("\n") + 1
@@ -255,7 +265,7 @@ func (e *MultiError) Error() string {
             lines = sum(v.decode().count("\n") + 1 for k, v in generated.items() if k.endswith(".go"))
         license_path = os.path.join(src_root, "LICENSE")
         generated["LICENSE"] = open(license_path, "rb").read()
-        generated["PROVENANCE.md"] = provenance_text(packages, files, lines, args.root_module, args.reuse_root_errors, args.reuse_root_protorpc).encode()
+        generated["PROVENANCE.md"] = provenance_text(packages, files, lines, args.root_module, args.reuse_root_errors, args.reuse_root_protorpc, args.use_public_codec).encode()
 
         if args.check:
             problems = []

@@ -9,7 +9,7 @@ import (
 	"time"
 
 	"github.com/micro-community/micro/v3/internal/upstream/gmicro/auth"
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/codec/bytes"
+	"github.com/micro-community/micro/v3/codec/bytes"
 	"github.com/micro-community/micro/v3/internal/upstream/gmicro/metadata"
 
 	"github.com/google/uuid"

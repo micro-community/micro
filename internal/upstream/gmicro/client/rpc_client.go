@@ -12,7 +12,7 @@ import (
 
 	"github.com/micro-community/micro/v3/internal/upstream/gmicro/broker"
 	"github.com/micro-community/micro/v3/internal/upstream/gmicro/codec"
-	raw "github.com/micro-community/micro/v3/internal/upstream/gmicro/codec/bytes"
+	raw "github.com/micro-community/micro/v3/codec/bytes"
 	merrors "github.com/micro-community/micro/v3/internal/upstream/gmicro/errors"
 	"github.com/micro-community/micro/v3/internal/upstream/gmicro/internal/util/buf"
 	"github.com/micro-community/micro/v3/internal/upstream/gmicro/internal/util/net"

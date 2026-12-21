@@ -3,7 +3,7 @@ package client
 import (
 	"context"
 
-	raw "github.com/micro-community/micro/v3/internal/upstream/gmicro/codec/bytes"
+	raw "github.com/micro-community/micro/v3/codec/bytes"
 	"github.com/micro-community/micro/v3/internal/upstream/gmicro/internal/network"
 	"github.com/micro-community/micro/v3/internal/upstream/gmicro/metadata"
 	"github.com/micro-community/micro/v3/internal/upstream/gmicro/transport"

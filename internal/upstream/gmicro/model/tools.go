@@ -9,7 +9,7 @@ import (
 	"sync"
 
 	"github.com/micro-community/micro/v3/internal/upstream/gmicro/client"
-	codecBytes "github.com/micro-community/micro/v3/internal/upstream/gmicro/codec/bytes"
+	codecBytes "github.com/micro-community/micro/v3/codec/bytes"
 	"github.com/micro-community/micro/v3/internal/upstream/gmicro/registry"
 )
 

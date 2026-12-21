@@ -15,7 +15,7 @@ import (
 	"time"
 
 	"github.com/google/uuid"
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/codec/json"
+	"github.com/micro-community/micro/v3/codec/json"
 	merr "github.com/micro-community/micro/v3/internal/upstream/gmicro/errors"
 	maddr "github.com/micro-community/micro/v3/internal/upstream/gmicro/internal/util/addr"
 	mnet "github.com/micro-community/micro/v3/internal/upstream/gmicro/internal/util/net"

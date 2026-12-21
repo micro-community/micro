@@ -30,7 +30,7 @@ import (
 	"github.com/micro-community/micro/v3/internal/upstream/gmicro/auth"
 	"github.com/micro-community/micro/v3/internal/upstream/gmicro/broker"
 	"github.com/micro-community/micro/v3/internal/upstream/gmicro/client"
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/codec/bytes"
+	"github.com/micro-community/micro/v3/codec/bytes"
 	"github.com/micro-community/micro/v3/internal/upstream/gmicro/gateway/schema"
 	"github.com/micro-community/micro/v3/internal/upstream/gmicro/metadata"
 	"github.com/micro-community/micro/v3/internal/upstream/gmicro/registry"

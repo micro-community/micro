@@ -5,7 +5,7 @@ import (
 	"fmt"
 
 	"github.com/micro-community/micro/v3/internal/upstream/gmicro/broker"
-	raw "github.com/micro-community/micro/v3/internal/upstream/gmicro/codec/bytes"
+	raw "github.com/micro-community/micro/v3/codec/bytes"
 	log "github.com/micro-community/micro/v3/internal/upstream/gmicro/logger"
 	"github.com/micro-community/micro/v3/internal/upstream/gmicro/metadata"
 	"github.com/micro-community/micro/v3/internal/upstream/gmicro/transport/headers"

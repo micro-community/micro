@@ -11,7 +11,7 @@ import (
 	"strings"
 	"time"
 
-	codecBytes "github.com/micro-community/micro/v3/internal/upstream/gmicro/codec/bytes"
+	codecBytes "github.com/micro-community/micro/v3/codec/bytes"
 	"github.com/micro-community/micro/v3/internal/upstream/gmicro/gateway/a2a"
 	"github.com/micro-community/micro/v3/internal/upstream/gmicro/model"
 	"github.com/micro-community/micro/v3/internal/upstream/gmicro/store"
