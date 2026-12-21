@@ -7,8 +7,8 @@ import (
 	"time"
 
 	"github.com/bytedance/sonic"
+	"github.com/micro-community/micro/v3/metadata"
 	"github.com/micro-community/micro/v3/service/client"
-	"github.com/micro-community/micro/v3/service/context/metadata"
 	cache "github.com/patrickmn/go-cache"
 )
 
@@ -35,13 +35,22 @@ type Options struct {
 // used to store the options in context
 type optionsKey struct{}
 
+// Request is the minimal request shape needed to build a cache key. Both the
+// legacy and public v6 client request types satisfy it.
+type Request interface {
+	Service() string
+	Endpoint() string
+	Method() string
+	Body() interface{}
+}
+
 // Get a response from the cache
-func (c *Cache) Get(ctx context.Context, req client.Request) (interface{}, bool) {
+func (c *Cache) Get(ctx context.Context, req Request) (interface{}, bool) {
 	return c.cache.Get(key(ctx, req))
 }
 
 // Set a response in the cache
-func (c *Cache) Set(ctx context.Context, req client.Request, rsp interface{}, expiry time.Duration) {
+func (c *Cache) Set(ctx context.Context, req Request, rsp interface{}, expiry time.Duration) {
 	c.cache.Set(key(ctx, req), rsp, expiry)
 }
 
@@ -59,7 +68,7 @@ func (c *Cache) List() map[string]string {
 }
 
 // key returns a hash for the context and request
-func key(ctx context.Context, req client.Request) string {
+func key(ctx context.Context, req Request) string {
 	ns, _ := metadata.Get(ctx, "Micro-Namespace")
 
 	bytes, _ := jsonCodec.Marshal(map[string]interface{}{
