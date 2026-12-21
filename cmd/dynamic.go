@@ -385,23 +385,24 @@ func flagsToRequest(flags map[string][]string, req *registry.Value) (map[string]
 
 	result := objx.MustFromJSON("{}")
 
-	var flagType func(key string, values []*registry.Value, path ...string) (string, bool)
-	flagType = func(key string, values []*registry.Value, path ...string) (string, bool) {
+	var flagType func(key string, values []*registry.Value, path ...string) (string, []string, bool)
+	flagType = func(key string, values []*registry.Value, path ...string) (string, []string, bool) {
 		for _, attr := range values {
-			if strings.Join(append(path, attr.Name), "_") == key {
-				return attr.Type, true
+			attrPath := append(append([]string(nil), path...), attr.Name)
+			if strings.Join(attrPath, "_") == key {
+				return attr.Type, attrPath, true
 			}
 			if attr.Values != nil {
-				typ, found := flagType(key, attr.Values, append(path, attr.Name)...)
+				typ, nestedPath, found := flagType(key, attr.Values, attrPath...)
 				if found {
-					return typ, found
+					return typ, nestedPath, true
 				}
 			}
 		}
-		return "", false
+		return "", nil, false
 	}
 	for key, value := range flags {
-		ty, found := flagType(key, req.Values)
+		ty, path, found := flagType(key, req.Values)
 		if !found {
 			return nil, fmt.Errorf("Unknown flag: %v", key)
 		}
@@ -411,19 +412,15 @@ func flagsToRequest(flags map[string][]string, req *registry.Value) (map[string]
 		}
 		// objx.Set does not create the path,
 		// so we do that here
-		if strings.Contains(key, "_") {
-			parts := strings.Split(key, "_")
-			for i := range parts {
-				pToCreate := strings.Join(parts[0:i], ".")
-				if i > 0 && i < len(parts) && !result.Has(pToCreate) {
-					result.Set(pToCreate, map[string]interface{}{})
-				}
+		for i := 1; i < len(path); i++ {
+			p := strings.Join(path[:i], ".")
+			if !result.Has(p) {
+				result.Set(p, map[string]interface{}{})
 			}
 		}
-		path := strings.Replace(key, "_", ".", -1)
-		result.Set(path, parsed)
-
+		result.Set(strings.Join(path, "."), parsed)
 	}
+
 	return result, nil
 }
 
