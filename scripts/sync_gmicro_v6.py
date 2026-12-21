@@ -120,7 +120,7 @@ def rewrite_imports(text, module_path):
     )
 
 
-def provenance_text(packages, files, lines, root_module=None, reuse_root_errors=False):
+def provenance_text(packages, files, lines, root_module=None, reuse_root_errors=False, reuse_root_protorpc=False):
     pkg_lines = []
     current = "Packages: "
     for p in packages:
@@ -132,6 +132,12 @@ def provenance_text(packages, files, lines, root_module=None, reuse_root_errors=
             current += piece
     pkg_lines.append(current)
     patch = ""
+    if reuse_root_protorpc:
+        patch += f"""5. With `--reuse-root-protorpc`, `codec/protorpc/envelope.pb.go` is replaced
+   by `codec/protorpc/alias.go`, aliasing the root `{root_module}/util/codec/protorpc`
+   model to avoid duplicate proto message registration.
+
+"""
     if reuse_root_errors:
         patch = f"""4. With `--reuse-root-errors`, `errors/errors.pb.go` and
    `errors/errors.pb.micro.go` are replaced by `errors/alias.go`, aliasing the
@@ -179,7 +185,8 @@ def main():
     ap.add_argument("--check", action="store_true", help="compare generated files with existing --dest instead of writing")
     ap.add_argument("--allow-unknown-sha", action="store_true", help="skip pinned zip SHA-256 check")
     ap.add_argument("--reuse-root-errors", action="store_true", help="replace upstream generated errors with aliases to root proto/errors")
-    ap.add_argument("--root-module", default="github.com/micro-community/micro/v3", help="root module path used by --reuse-root-errors")
+    ap.add_argument("--root-module", default="github.com/micro-community/micro/v3", help="root module path used by compatibility aliases")
+    ap.add_argument("--reuse-root-protorpc", action="store_true", help="replace upstream generated protorpc envelope with aliases to root util/codec/protorpc")
     args = ap.parse_args()
 
     actual_sha = sha256_file(args.zip)
@@ -240,9 +247,15 @@ func (e *MultiError) Error() string {
             generated["errors/alias.go"] = alias.encode()
             files = sum(1 for k in generated if k.endswith(".go"))
             lines = sum(v.decode().count("\n") + 1 for k, v in generated.items() if k.endswith(".go"))
+        if args.reuse_root_protorpc:
+            generated.pop("codec/protorpc/envelope.pb.go", None)
+            alias = "package protorpc\n\nimport legacy \"" + args.root_module + "/util/codec/protorpc\"\n\n// Request and Response reuse the repository-owned protorpc model to avoid\n// registering the same proto messages twice during the v6 migration.\ntype Request = legacy.Request\ntype Response = legacy.Response\n"
+            generated["codec/protorpc/alias.go"] = alias.encode()
+            files = sum(1 for k in generated if k.endswith(".go"))
+            lines = sum(v.decode().count("\n") + 1 for k, v in generated.items() if k.endswith(".go"))
         license_path = os.path.join(src_root, "LICENSE")
         generated["LICENSE"] = open(license_path, "rb").read()
-        generated["PROVENANCE.md"] = provenance_text(packages, files, lines, args.root_module, args.reuse_root_errors).encode()
+        generated["PROVENANCE.md"] = provenance_text(packages, files, lines, args.root_module, args.reuse_root_errors, args.reuse_root_protorpc).encode()
 
         if args.check:
             problems = []
