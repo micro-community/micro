@@ -18,7 +18,7 @@ import (
 	"net/http"
 	"testing"
 
-	"github.com/micro-community/micro/v3/service/context/metadata"
+	"github.com/micro-community/micro/v3/metadata"
 )
 
 func TestRequestToContext(t *testing.T) {

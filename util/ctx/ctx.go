@@ -20,10 +20,10 @@ import (
 	"net/textproto"
 	"strings"
 
-	"github.com/micro-community/micro/v3/service/context/metadata"
+	"github.com/micro-community/micro/v3/metadata"
 )
 
-//FromRequest decode metadata from ctx
+// FromRequest decode metadata from ctx
 func FromRequest(r *http.Request) context.Context {
 	ctx := r.Context()
 	md, ok := metadata.FromContext(ctx)
