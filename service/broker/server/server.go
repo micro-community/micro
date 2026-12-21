@@ -1,9 +1,9 @@
 package server
 
 import (
+	compatv3 "github.com/micro-community/micro/v3/compat/v3"
 	"time"
 
-	pb "github.com/micro-community/micro/v3/proto/broker"
 	"github.com/micro-community/micro/v3/service"
 	"github.com/micro-community/micro/v3/service/broker"
 	"github.com/micro-community/micro/v3/service/broker/handler"
@@ -37,7 +37,7 @@ func Run(ctx *cli.Context) error {
 	broker.DefaultBroker.Connect()
 
 	// register the broker Broker
-	pb.RegisterBrokerHandler(srv.Server(), new(handler.Broker))
+	compatv3.RegisterBrokerHandler(srv.Server(), new(handler.Broker))
 
 	// run the service
 	if err := srv.Run(); err != nil {

@@ -1,11 +1,13 @@
 package client
 
 import (
+	compatv3 "github.com/micro-community/micro/v3/compat/v3"
 	"time"
 
+	publicclient "github.com/micro-community/micro/v3/client"
 	pb "github.com/micro-community/micro/v3/proto/broker"
 	"github.com/micro-community/micro/v3/service/broker"
-	"github.com/micro-community/micro/v3/service/client"
+	legacyclient "github.com/micro-community/micro/v3/service/client"
 	"github.com/micro-community/micro/v3/service/context"
 	"github.com/micro-community/micro/v3/service/logger"
 )
@@ -37,7 +39,7 @@ func (b *serviceBroker) Init(opts ...broker.Option) error {
 	for _, o := range opts {
 		o(&b.options)
 	}
-	b.Client = pb.NewBrokerService(name, client.DefaultClient)
+	b.Client = pb.NewBrokerService(name, compatv3.WrapClient(legacyclient.DefaultClient))
 	return nil
 }
 
@@ -55,7 +57,7 @@ func (b *serviceBroker) Publish(topic string, msg *broker.Message, opts ...broke
 			Header: msg.Header,
 			Body:   msg.Body,
 		},
-	}, client.WithAuthToken(), client.WithAddress(b.Addrs...))
+	}, publicclient.WithServiceToken(), publicclient.WithAddress(b.Addrs...))
 	return err
 }
 
@@ -70,7 +72,7 @@ func (b *serviceBroker) Subscribe(topic string, handler broker.Handler, opts ...
 	stream, err := b.Client.Subscribe(context.DefaultContext, &pb.SubscribeRequest{
 		Topic: topic,
 		Queue: options.Queue,
-	}, client.WithAuthToken(), client.WithAddress(b.Addrs...), client.WithRequestTimeout(time.Hour))
+	}, publicclient.WithServiceToken(), publicclient.WithAddress(b.Addrs...), publicclient.WithRequestTimeout(time.Hour))
 	if err != nil {
 		return nil, err
 	}
@@ -104,7 +106,7 @@ func (b *serviceBroker) Subscribe(topic string, handler broker.Handler, opts ...
 					stream, err := b.Client.Subscribe(context.DefaultContext, &pb.SubscribeRequest{
 						Topic: topic,
 						Queue: options.Queue,
-					}, client.WithAuthToken(), client.WithAddress(b.Addrs...), client.WithRequestTimeout(time.Hour))
+					}, publicclient.WithServiceToken(), publicclient.WithAddress(b.Addrs...), publicclient.WithRequestTimeout(time.Hour))
 					if err != nil {
 						if logger.V(logger.DebugLevel, logger.DefaultLogger) {
 							logger.Debugf("Failed to resubscribe to topic %s: %v", topic, err)
@@ -139,7 +141,7 @@ func NewBroker(opts ...broker.Option) broker.Broker {
 
 	return &serviceBroker{
 		Addrs:   addrs,
-		Client:  pb.NewBrokerService(name, client.DefaultClient),
+		Client:  pb.NewBrokerService(name, compatv3.WrapClient(legacyclient.DefaultClient)),
 		options: options,
 	}
 }
