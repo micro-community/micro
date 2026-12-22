@@ -7,7 +7,7 @@ import (
 
 	dep "dep-test-service/proto/dep"
 
-	"dependency"
+	dependency "dependency"
 
 	"github.com/micro-community/micro/v3/service"
 	log "github.com/micro-community/micro/v3/service/logger"

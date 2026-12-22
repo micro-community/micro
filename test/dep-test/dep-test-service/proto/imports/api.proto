@@ -2,6 +2,8 @@ syntax = "proto3";
 
 package go.api;
 
+option go_package = "dep-test-service/proto/imports;imports";
+
 message Pair {
 	string key = 1;
 	repeated string values = 2;

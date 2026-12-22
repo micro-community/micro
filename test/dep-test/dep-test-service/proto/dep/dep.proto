@@ -2,6 +2,8 @@ syntax = "proto3";
 
 package service.dep;
 
+option go_package = "dep-test-service/proto/dep;dep";
+
 service Dep {
 	rpc Call(Request) returns (Response) {}
 	rpc Stream(StreamingRequest) returns (stream StreamingResponse) {}
