@@ -61,11 +61,11 @@
 
 ## 当前状态
 
-- 标准全量测试：`go build ./...`、`go vet ./...`、`go test -count=1 ./...` 全部通过（**86 个测试包**）。
-- 模块路径仍为 `github.com/micro-community/micro/v3`，最终 `/v6` 主版本迁移未开始。
+- 标准全量测试：`go build ./...`、`go vet ./...`、`go test -count=1 ./...` 全部通过；Batch 4.4 删除旧适配测试包后为 **86 个测试包**。
+- 根模块路径已切换为 `github.com/micro-community/micro/v6`；根模块预检 `/v3` 残留为 0。
 - 根目录旧 `service` 包仍在，公开 upstream `service` facade 未建立。
 - 根 `micro` 便捷入口未建立（仓库根 `main.go` 为 package main，需单独包结构调整）。
-- Batch 2、Batch 3 已完成；Batch 4.1 已提交。Batch 4.2 配置修改完成但验收阻塞：11 个旧插件模块已移除指向根目录的 micro/v3 local replace，插件依赖下载与编译验证因网络不可用未完成。
+- Batch 2、Batch 3 已完成；Batch 4.1、4.3 已提交，Batch 4.4 核心旧适配已删除。Batch 4.2 旧插件编译补验仍未完成。
 - 遗留旧 import 主要是旧实现内部与未迁移 CLI/测试辅助代码，按计划留给 compat/v3 与 Batch 4 清理。
 
 ## 剩余旧 import 规模（非测试+测试文件，排除 spike/internal/upstream/mu）
@@ -105,8 +105,8 @@ Batch 3 可以进入完成状态，但“真实模型网络调用”和“完整
 
 Batch 4 预检与实施顺序见 `go-micro-v6-batch4-plan.md`。
 
-1. **Batch 4.2**：冻结旧嵌套插件的依赖边界，避免根模块重命名后继续使用指向根目录的 local replace。
-2. **Batch 4.3+**：根模块原子重命名、compat 收敛与旧平台服务清理：模块路径 `/v3` → `/v6`、全量 proto 重生成、核心删除 `toV6Xxx`/旧适配、`compat/v3` 单一入口包（import 即补全兼容能力、幂等、不覆盖显式配置）、旧平台服务冻结/清理。
+1. **Batch 4.5**：收敛 compat/v3 单一入口与支持矩阵。
+2. **后续**：旧平台服务清理、旧插件补验与发布版本号决策。
 
 ## 验收命令
 
@@ -118,3 +118,13 @@ python3 scripts/sync_gmicro_v6.py --help
 ```
 
 所有本地提交前需先 review 文件清单与 diff。
+
+## Batch 4.3/4.4 验证补充
+
+- 根模块 `go build ./...`、`go vet ./...`、`go test -count=1 ./...` 通过。
+- `scripts/check_v6_module_migration.py --enforce-v6` 通过，根模块 `/v3` 残留 0。
+- 上游 `/v6` 同步 `--check` 通过：272 文件、76 包。
+- 二进制 `go version -m` 的 module path 为 `/v6`，CLI help 正常。
+- `internal/adapters/gmicro` 已删除，Go 代码中无 toV6Xxx/fromV6Xxx；删除迁移期适配测试包后全量为 86 包。
+- dep-test 为独立 legacy 夹具；旧插件和 dep-test 的独立构建仍待补验。
+- 发布版本号仍由 `cmd/version.go` 保持 `v3.10.0`，需在发布前单独决定。

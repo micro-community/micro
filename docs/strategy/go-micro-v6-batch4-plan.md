@@ -69,7 +69,7 @@ Batch 3 后的机械扫描结果：
 
 实际落地：已移除 11 个插件模块中指向根目录的 micro/v3 local replace：cockroach、etcd、minio、nats/broker、nats/stream、postgres、prometheus、redis/blocklist、redis/broker、redis/stream、s3。require 的已发布 v3 版本和插件代码保持不变。
 
-验证状态：配置修改完成，插件编译验证被网络阻塞。默认 goproxy.cn、proxy.golang.org、direct GitHub 和 sum.golang.org 均出现超时或旧版本不可用；移除 replace 后需要的 micro/v3 go.sum 项未能从可信来源取得。没有手写校验项，也没有把 setup/network failure 当作插件代码不兼容。cockroach 目录只有 go.mod、没有 Go package，其余模块均未完成有效编译。待网络恢复后必须补 go.sum 并逐模块重跑。
+验证状态：配置修改完成，插件编译验证仍未完成。初次外网代理、direct GitHub 和 sumdb 均不可用；重试时阿里云镜像可用，但 v3.2.1 当前 tag 的 go.mod/zip 与 sum.golang.org 原始校验不一致，Go 拒绝下载。v3.3.1 可验证下载，但旧插件还需要补间接依赖校验和 tidy，且 sonic 历史版本无法解析。没有关闭 sumdb、手写校验项或采用未通过验证的模块内容。cockroach 目录只有 go.mod、没有 Go package，其余模块未完成有效编译。插件依赖修复与升级需单独评审。
 
 验收：根目录不再承担旧插件的隐式本地替换目标；插件保持独立 legacy 状态。
 
@@ -85,6 +85,8 @@ Batch 3 后的机械扫描结果：
 - `internal/upstream/gmicro` 的 import rewrite 与 PROVENANCE 说明。
 
 历史技术纪实保留 `/v3` 事实描述，并新增“路径已切换”的当前说明，不能篡改历史记录。
+
+实际落地：根模块及当前发布面完成原子替换；dep-test 恢复为独立 legacy 夹具并移除根目录 replace，未把旧 genproto 依赖问题混入根迁移。根构建/vet/87 包测试通过、预检 `/v3` 残留 0、上游 `/v6` 同步 check 通过。发布版本号 `cmd/version.go` 暂未改动，需发布前单独决策。
 
 验收：
 
@@ -103,6 +105,8 @@ python3 scripts/sync_gmicro_v6.py ... --check
 - 新代码只依赖公开 v6 类型。
 - `compat/v3` 保留明确的 legacy 适配与支持矩阵。
 - 对仍调用旧适配的位置先迁移，不通过保留空壳让检查假绿。
+
+实际落地：删除 `internal/adapters/gmicro` 整目录及其迁移期测试；生产引用已提前清零，Go 代码中不再存在 toV6Xxx/fromV6Xxx 或该 internal adapter import。根构建/vet/86 包测试通过。
 
 验收：核心无 toV6Xxx；compat 测试与 AI gateway legacy 集成测试继续通过。
 

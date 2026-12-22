@@ -32,7 +32,7 @@
 
 当前事实：
 
-- module 路径仍为 `/v3`。
+- 根 module 路径已切换为 `/v6`；冻结的嵌套 legacy 模块仍可使用 `/v3`。
 - 公开 v6 facade 已可用，但旧 `service/*` 实现仍存在。
 - `compat/v3` 当前提供显式 `WrapClient/WrapServer/WrapRegistry` 与各服务注册函数；“仅 import 一个包即自动补全全部兼容能力”仍是 Batch 4 目标，不能当作已实现能力。
 - 所有提交目前只在本地，未推送。
