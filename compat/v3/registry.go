@@ -2,6 +2,7 @@ package v3
 
 import (
 	"context"
+	"strings"
 
 	pb "github.com/micro-community/micro/v3/proto/registry"
 	publicregistry "github.com/micro-community/micro/v3/registry"
@@ -93,10 +94,20 @@ func publicService(s *legacyregistry.Service) *publicregistry.Service {
 	}
 	for _, endpoint := range s.Endpoints {
 		out.Endpoints = append(out.Endpoints, &publicregistry.Endpoint{
-			Name: endpoint.Name, Request: publicValue(endpoint.Request), Response: publicValue(endpoint.Response), Metadata: endpoint.Metadata,
+			Name: publicEndpointName(endpoint.Name), Request: publicValue(endpoint.Request), Response: publicValue(endpoint.Response), Metadata: endpoint.Metadata,
 		})
 	}
 	return out
+}
+
+func publicEndpointName(name string) string {
+	if strings.Contains(name, ".") {
+		return name
+	}
+	if index := strings.Index(name, "_"); index > 0 {
+		return name[:index] + "." + name[index+1:]
+	}
+	return name
 }
 
 func legacyService(s *publicregistry.Service) *legacyregistry.Service {

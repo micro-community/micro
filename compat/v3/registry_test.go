@@ -12,7 +12,8 @@ import (
 	legacyclient "github.com/micro-community/micro/v3/service/client"
 	legacymucpclient "github.com/micro-community/micro/v3/service/client/mucp"
 	legacytransport "github.com/micro-community/micro/v3/service/network/transport/http"
-	legacyregistry "github.com/micro-community/micro/v3/service/registry/memory"
+	legacyregistry "github.com/micro-community/micro/v3/service/registry"
+	legacyregistrymemory "github.com/micro-community/micro/v3/service/registry/memory"
 	legacyserver "github.com/micro-community/micro/v3/service/server"
 	legacymucp "github.com/micro-community/micro/v3/service/server/mucp"
 )
@@ -79,7 +80,7 @@ func TestRegistryWatchThroughCompat(t *testing.T) {
 }
 
 func TestRegistryAdapterRoundTripAndWatch(t *testing.T) {
-	legacy := legacyregistry.NewRegistry()
+	legacy := legacyregistrymemory.NewRegistry()
 	wrapped := compatv3.WrapRegistry(legacy)
 	watcher, err := wrapped.Watch()
 	if err != nil {
@@ -141,5 +142,23 @@ func TestRegistryAdapterRoundTripAndWatch(t *testing.T) {
 	}
 	if err := wrapped.Deregister(service); err != nil {
 		t.Fatal(err)
+	}
+}
+
+func TestRegistryAdapterCanonicalEndpoint(t *testing.T) {
+	legacy := legacyregistrymemory.NewRegistry()
+	if err := legacy.Register(&legacyregistry.Service{
+		Name:      "legacy-endpoint",
+		Endpoints: []*legacyregistry.Endpoint{{Name: "Alert_ReportEvent"}},
+	}); err != nil {
+		t.Fatal(err)
+	}
+	wrapped := compatv3.WrapRegistry(legacy)
+	services, err := wrapped.GetService("legacy-endpoint")
+	if err != nil || len(services) != 1 || len(services[0].Endpoints) != 1 {
+		t.Fatalf("get service = %+v, %v", services, err)
+	}
+	if got := services[0].Endpoints[0].Name; got != "Alert.ReportEvent" {
+		t.Fatalf("endpoint name = %q", got)
 	}
 }
