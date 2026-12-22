@@ -1,0 +1,194 @@
+# go-micro v6 核心迁移技术纪实
+
+> 记录生成器、streaming、codec、legacy registry、CLI 接线、测试证据和工程问题。架构决策见 `go-micro-v6-architecture-decisions.md`；AI 协议专题见 `go-micro-v6-ai-capabilities.md`。
+
+## 1. 公开 API 与生成器迁移
+
+### 1.1 facade 不是另一套运行时
+
+`scripts/gen_v6_public_api.go` 为公开包生成 type alias、常量和函数变量。公开包指向上游固定树，避免复制第二套核心逻辑。
+
+已建立核心、AI 和支撑 facade，包括 client/server/registry/codec/transport/broker、agent/model/store、gateway/api/mcp/a2a、web 等。
+
+### 1.2 protoc-gen-micro 是关键路径
+
+生成器已改为生成公开：
+
+- `github.com/micro-community/micro/v3/client`
+- `github.com/micro-community/micro/v3/server`
+- `github.com/micro-community/micro/v3/api`
+
+`proto/` 下 15 个正式服务包已重新生成公开绑定。迁移时每个服务同时检查：
+
+1. 生成 client 的调用方。
+2. 生成 handler 的注册点。
+3. streaming 方法。
+4. ServiceToken/AuthToken 与 metadata。
+5. 对应端到端测试。
+
+### 1.3 CloseSend 与流式语义
+
+client-streaming 的 `CloseAndRecv` 不能直接用完整 `Close()`：完整关闭会破坏后续接收响应。实现改为底层 stream 的 `CloseSend()`，legacy mucp stream 增加 half-close：
+
+- 发送 EOS。
+- 不关闭接收侧。
+- 不立即释放整个连接。
+
+这是 Store Blob Write、Runtime Source Upload 等 client-streaming 能经兼容层工作的前提。
+
+server-streaming 和 bidi 则采用显式适配，而不是通用反射。Registry Watch、Router Watch、Broker Subscribe、Events Consume、Store List/Blob、Runtime Logs/Build/Source、Build 双向流都分别有测试。
+
+## 2. codec 与 proto 模型唯一化
+
+### 2.1 errors/protorpc 重复注册问题
+
+同一个 protobuf 模型被复制到两个 Go 包后，进程初始化可能出现重复注册。解决方向不是关闭检查，而是让 canonical 模型只有一个：
+
+- errors 复用根模型并补齐 v6 reason/domain/MultiError 能力。
+- protorpc canonical proto 与实现迁到公开 `codec/protorpc`。
+- 旧 `util/codec/protorpc` 保留兼容 wrapper。
+- 上游树通过同步脚本补丁复用公开/根模型。
+
+### 2.2 公开 codec 是最终交接点
+
+上游 client/server/AI 路径通过 `--use-public-codec` 接到公开 codec。这样最终 module 主版本迁移时，不需要再维护一套上游私有 codec 与公开 codec 的映射。
+
+## 3. MCP/A2A 接入 CLI 的关键发现
+
+这是后续文章最值得单独展开的一节。
+
+### 3.1 不能只使用上游默认 mDNS
+
+MCP/A2A 要暴露的是“当前 micro server 中已注册的服务和 agent”，不是另一套独立网络里的服务。若直接使用上游默认 registry，gateway 可能正常启动，却看不到当前平台服务。
+
+实现选择：
+
+```text
+micro mcp / micro a2a
+  ↓
+compatv3.WrapRegistry(legacy registry.DefaultRegistry)
+compatv3.WrapClient(legacy client.DefaultClient)
+  ↓
+公开 gateway/mcp、gateway/a2a
+```
+
+这样 CLI 复用现有 profile、registry、proxy 和认证配置，公开 AI API 不需要知道 legacy 平台细节。
+
+### 3.2 AI gateway 的 RPC 内容格式
+
+MCP/A2A 通过 `bytes.Frame` 传 JSON。legacy gRPC client 的默认 content-type 面向 protobuf，如果直接包装默认 client，请求可能使用错误格式。
+
+CLI 边界增加很薄的 `jsonGatewayClient` 装饰器，只在 `NewRequest` 上追加 `WithContentType("application/json")`，其余调用仍委托原 client。没有修改全局默认 client，也没有把 JSON 假设扩散到生成的 protobuf client。
+
+### 3.3 ListServices 不足以识别 agent
+
+实际集成测试发现：legacy registry 的 `ListServices` 返回摘要，识别 agent 必须再次 `GetService` 获取完整记录。
+
+此外，legacy server 的 `type=agent`、`services=...` 可能位于 Node metadata，而公开实现可能放在 Service metadata。`micro agent list` 因此与 A2A gateway 使用同一发现语义：
+
+- 先 ListServices，再 GetService。
+- 同时检查 Service 与 Node metadata。
+- 支持 `type=agent` 和 `agent=v1`。
+
+如果只验证公开 memory registry，这个问题不会暴露；必须使用 legacy registry 做集成测试。
+
+### 3.4 当前 CLI
+
+```sh
+micro mcp --address :3000
+micro mcp --auth-token <token> --allowed-origin https://example.com --tool <name>
+micro a2a --address :4000 --base-url https://agents.example.com
+micro agent list
+micro agent ask assistant "hello"
+micro agent ask assistant "hello" --output raw
+```
+
+验证不仅是 `--help`：测试实际启动 legacy 服务，经兼容 registry/client 完成 MCP 服务发现与 tools/call，以及 Agent.Chat RPC。
+
+## 4. 测试基线与问题修复
+
+迁移前先把不稳定的基线变成可判断的基线：
+
+- 修复动态 CLI flag 按 schema 路径映射的问题。
+- 修复 converter 过时 OpenAPI 快照。
+- 文件存储测试使用 `t.TempDir()` 隔离。
+- mdns 等网络测试显式标记 integration。
+- map 遍历相关输出排序，避免非确定性。
+- `go vet` 问题清零后作为持续检查。
+
+全量测试中曾出现既有 `TestStoreRegex` 偶发 nil pointer；单包与全量重跑通过。此类现象应记录为 flake，不能包装成“首次即全部稳定”，也不能在未定位时顺手修改无关代码。
+
+## 5. 验证证据索引
+
+| 能力 | 主要测试位置 |
+|---|---|
+| 公开 core RPC | `client/public_api_test.go` |
+| 生成代码 streaming | `cmd/protoc-gen-micro/examples/greeter` |
+| compat client/server/registry | `compat/v3/*_test.go` |
+| MCP 基础协议 | `gateway/mcp/public_api_test.go` |
+| MCP 传输与治理 | `gateway/mcp/transports_public_api_test.go` |
+| A2A 基础协议 | `gateway/a2a/public_api_test.go` |
+| A2A stream/task/push | `gateway/a2a/stream_public_api_test.go` |
+| Web 基础与 SSE | `web/public_api_test.go` |
+| Web 静态目录与 TLS | `web/static_tls_public_api_test.go` |
+| Agent 基础工具 | `agent/public_api_test.go` |
+| Agent checkpoint/审批/会话 | `agent/lifecycle_public_api_test.go` |
+| CLI legacy 服务集成 | `client/cli/ai/*_test.go` |
+
+标准验收：
+
+```sh
+go build ./...
+go vet ./...
+go test -count=1 ./...
+```
+
+最近一次全量结果为 86 个测试包通过。真实 provider、完整 `micro server` 多进程部署和发布流程仍需单独验证。
+
+## 6. 代表性提交索引
+
+| 主题 | 提交 |
+|---|---|
+| 构建链与依赖现代化 | `6f3dda7d`、`d8122509` |
+| v6 边界与切片验证 | `ffea6c4f`、`c41a655c` |
+| 固定上游同步与合规 | `a9ad00de`、`6feb0758` |
+| 公开 v6 目标与 compat 决策 | `df55bd0a` |
+| 公开核心 facade | `29244ab1` |
+| 公开 AI facade | `f69fabfb` |
+| 生成器切公开 API | `0aaff275` |
+| 公开 codec 交接 | `e05845aa`、`182b5162` |
+| proto 服务迁移完成 | `f73f10a5` |
+| MCP/A2A/Web/Agent 行为验证 | `9d962289`、`20dc0dd8`、`54185926`、`6d332df9` |
+| CLI registry 兼容与 MCP/A2A 命令 | `cbc2efd2`、`65fad71b` |
+
+## 7. 持续记录规范
+
+每个后续切片至少记录：
+
+```text
+问题/背景：
+决策与备选方案：
+实际实现：
+关键代码路径：
+验证命令与结果：
+未验证范围/限制：
+对应提交：
+可衍生文章主题：
+```
+
+原则：先记录事实，再提炼经验；模拟数据与真实网络验证分开；发现偏差时更新本文，不只更新完成状态。
+
+## 8. 可衍生系列文章主题
+
+1. 为什么我们选择“参考 v6 重构”，而不是直接依赖或全局重命名。
+2. 固定上游快照 + Apache-2.0 PROVENANCE 的可维护复制模式。
+3. 从双向适配器到公开 v6 facade：如何逐步淘汰转换层。
+4. protoc-gen-micro 迁移中的 streaming、CloseSend 与 half-close。
+5. proto 模型唯一化：errors/protorpc 重复注册的真正解法。
+6. 设计一个类似 Windows 兼容模式的 Go `compat/v3` 包。
+7. MCP/A2A 接入现有 micro server：为什么不能只用 mDNS。
+8. legacy registry 的摘要、完整记录与 Node metadata 陷阱。
+9. A2A SSE 的 `final:true`、任务恢复和推送 SSRF 防护。
+10. Agent checkpoint 与人工审批：如何保证恢复时不重放副作用。
+11. mock provider 能证明什么，真实 provider 还必须验证什么。
+12. 从 `/v3` 到 `/v6`：Go module 主版本迁移的发布前检查清单。

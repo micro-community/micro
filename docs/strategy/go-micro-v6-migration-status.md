@@ -1,4 +1,9 @@
-# go-micro v6 迁移状态清单（2026-12-21）
+# go-micro v6 迁移状态清单（2026-12-22）
+
+> 专题文档：
+> - 架构决策与边界：`go-micro-v6-architecture-decisions.md`
+> - 核心工程技术纪实：`go-micro-v6-engineering-journal.md`
+> - AI 能力与协议实践：`go-micro-v6-ai-capabilities.md`
 
 ## 已完成
 
@@ -14,10 +19,10 @@
 
 - 公开 core RPC、metadata、默认 DefaultClient/DefaultRegistry（`client/public_api_test.go`）。
 - 生成的 unary + streaming client/server（Greeter）。
-- Agent mock provider + 自定义工具。
-- MCP tools/list + tools/call。
-- A2A Agent Card + message/send → Agent.Chat RPC。
-- Web HTTP 服务 + SSE。
+- Agent mock provider + 自定义工具；checkpoint 跨实例恢复、审批暂停/恢复、StreamAsk 工具事件、会话历史与搜索。
+- MCP tools/list + tools/call；streamable HTTP 会话、WebSocket、Auth/Scope/Audit、限流与熔断。
+- A2A Agent Card + message/send → Agent.Chat RPC；增量 message/stream、tasks/get/resubscribe、推送通知与 SSRF 策略。
+- Web HTTP 服务 + SSE；静态目录与自签名 TLS。
 - gateway/api 公开路由端到端。
 
 ### 调用方与 proto
@@ -36,18 +41,27 @@
 
 ### compat/v3 兼容层
 
-- `WrapServer` / `WrapClient`（unary 通用；streaming 显式适配）。
+- `WrapServer` / `WrapClient` / `WrapRegistry`（unary 通用；streaming 显式适配）。
 - 显式流式适配：Registry.Watch、Router.Watch、Broker.Publish/Subscribe、Events.Stream (Publish/Consume)、Store.List / BlobStore.Read/Write。
 - Runtime：Logs、Build.Read、Source.Upload、proto/build Build（`RegisterBuildServiceHandler`）。
 - 所有适配均有对应测试。
 
+### CLI 薄封装
+
+- `micro mcp`：公开 MCP gateway，支持地址、Bearer token、Origin 白名单和工具白名单。
+- `micro a2a`：公开 A2A gateway，支持地址和公开 Base URL。
+- `micro agent list`：发现 registry 中的 agent（含 legacy node metadata）。
+- `micro agent ask`：公开 `Agent.Chat` 调用，支持指定节点、超时和 raw/json 输出。
+- 网关与 agent 命令均通过 `compat/v3` 接入现有 legacy registry/client；已有真实 legacy 服务发现与 RPC 集成测试。
+
 ## 当前状态
 
-- 标准全量测试：`go build ./...`、`go vet ./...`、`go test -count=1 ./...` 全部通过（**85 个测试包**）。
+- 标准全量测试：`go build ./...`、`go vet ./...`、`go test -count=1 ./...` 全部通过（**86 个测试包**）。
 - 模块路径仍为 `github.com/micro-community/micro/v3`，最终 `/v6` 主版本迁移未开始。
 - 根目录旧 `service` 包仍在，公开 upstream `service` facade 未建立。
 - 根 `micro` 便捷入口未建立（仓库根 `main.go` 为 package main，需单独包结构调整）。
-- Batch 2 处于收尾：新代码已走公开 API；遗留旧 import 主要是旧实现内部与未迁移 CLI/测试辅助代码，按计划留给 compat/v3 与 Batch 4 清理。
+- Batch 2 已完成；Batch 3 正在收尾：公开 AI API、行为验证与 MCP/A2A/Agent CLI 已落地。
+- 遗留旧 import 主要是旧实现内部与未迁移 CLI/测试辅助代码，按计划留给 compat/v3 与 Batch 4 清理。
 
 ## 剩余旧 import 规模（非测试+测试文件，排除 spike/internal/upstream/mu）
 
@@ -69,9 +83,8 @@
 
 ## 下一步顺序
 
-1. **Batch 2 收尾提交**：proto/build + proto/transport + build client + compat build 适配，提交前 review。
-2. **Batch 3 AI 能力适配**：MCP/A2A/API/Agent/Web 的 CLI 与配置接入（薄封装）、MCP/CLI 服务化。
-3. **Batch 4 兼容收敛与清理**：模块路径 `/v3` → `/v6`、全量 proto 重生成、核心删除 `toV6Xxx`/旧适配、`compat/v3` 单一入口包（import 即补全兼容能力、幂等、不覆盖显式配置）、旧平台服务冻结/清理。
+1. **Batch 3 收尾**：补 gateway/api CLI、MCP stdio 可注入 IO、Agent StreamChat 兼容边界与真实 provider 环境变量门控验证。
+2. **Batch 4 兼容收敛与清理**：模块路径 `/v3` → `/v6`、全量 proto 重生成、核心删除 `toV6Xxx`/旧适配、`compat/v3` 单一入口包（import 即补全兼容能力、幂等、不覆盖显式配置）、旧平台服务冻结/清理。
 
 ## 验收命令
 

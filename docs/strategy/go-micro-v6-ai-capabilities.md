@@ -1,0 +1,46 @@
+# go-micro v6 AI 能力与协议实践
+
+> 记录 MCP、A2A、Agent、Web 的协议语义、安全边界、验证证据与未验证范围。CLI legacy 服务发现的完整技术背景见 `go-micro-v6-engineering-journal.md`。
+
+## 1. AI 协议实现与验证要点
+
+### 8.1 MCP
+
+除基础 tools/list、tools/call 外，公开 API 已验证：
+
+- Streamable HTTP：initialize、`Mcp-Session-Id`、notification 202、DELETE 会话。
+- WebSocket `/mcp/ws`。
+- Bearer/Auth provider、Scope、Audit。
+- 每工具限流与熔断。
+
+限制：stdio transport 当前直接绑定 `os.Stdin/os.Stdout`，进程内测试困难；后续应提供可注入 IO 或子进程测试，而不是宣称 stdio 已完成端到端验证。
+
+### 8.2 A2A
+
+流式响应不是简单把完整 Task 重复发送。已验证事件序列：
+
+1. working Task 快照，提供 task/context id。
+2. 多个 `artifact-update`，使用 `append:true` 传增量文本。
+3. `status-update`，使用 `final:true` 表示结束。
+
+严格客户端依赖 `final:true` 终止读取。还验证了 tasks/get、tasks/resubscribe、`ErrStreamingUnsupported` 降级和推送通知。
+
+Push URL 默认执行 SSRF 防护，loopback/private/link-local 等目标会被拒绝；测试通过显式策略放行受信任的 httptest receiver。不能为了让测试通过而默认放开 loopback。
+
+### 8.3 Agent
+
+已验证的不是单一 mock Ask，而是生命周期：
+
+- checkpoint 跨实例 Resume 不重复调用模型。
+- 审批暂停时工具执行次数为 0；批准恢复后只执行一次。
+- 已完成运行再次 Resume 不重放副作用。
+- StreamAsk 发出 tool_start/tool_end/token/done。
+- Session 历史、搜索与列表。
+
+所有测试使用 mock provider，无外部模型请求。真实 provider 仍需环境变量门控验证，不能用 mock 结果替代真实网络验证。
+
+### 8.4 Web
+
+公开 Web 已验证 HTTP handler、SSE、静态目录和自签名 TLS。
+
+需要保留的事实：当前上游 Web Options 仍保留对 upstream `micro.Service` 的依赖。通过显式 Registry 注入可以满足当前使用，但不能据此宣称“Web 已完全去除 root micro.Service 耦合”。该耦合仍是后续裁剪项。
