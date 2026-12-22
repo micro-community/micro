@@ -11,7 +11,7 @@ import (
 	"encoding/pem"
 	"os"
 
-	"github.com/micro-community/micro/v3/service/logger"
+	"github.com/micro-community/micro/v6/service/logger"
 )
 
 //export current Dir for user

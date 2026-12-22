@@ -13,7 +13,7 @@ import (
 	"context"
 	"sync"
 
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/transport"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/transport"
 )
 
 // Handler dispatches one request against a process-local server's handler

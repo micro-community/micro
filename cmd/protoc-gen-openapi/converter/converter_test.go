@@ -13,7 +13,7 @@ import (
 	descriptor "google.golang.org/protobuf/types/descriptorpb"
 	plugin "google.golang.org/protobuf/types/pluginpb"
 
-	"github.com/micro-community/micro/v3/cmd/protoc-gen-openapi/converter/testdata"
+	"github.com/micro-community/micro/v6/cmd/protoc-gen-openapi/converter/testdata"
 )
 
 const (

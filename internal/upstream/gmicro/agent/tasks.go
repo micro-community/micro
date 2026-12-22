@@ -8,9 +8,9 @@ import (
 	"time"
 
 	"github.com/google/uuid"
-	pb "github.com/micro-community/micro/v3/internal/upstream/gmicro/agent/proto"
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/metadata"
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/store"
+	pb "github.com/micro-community/micro/v6/internal/upstream/gmicro/agent/proto"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/metadata"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/store"
 )
 
 // Task is work owned by a running agent host, independently of a chat client.

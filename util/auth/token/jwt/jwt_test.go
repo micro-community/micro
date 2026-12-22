@@ -21,8 +21,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/micro-community/micro/v3/service/auth"
-	"github.com/micro-community/micro/v3/util/auth/token"
+	"github.com/micro-community/micro/v6/service/auth"
+	"github.com/micro-community/micro/v6/util/auth/token"
 )
 
 func TestGenerate(t *testing.T) {

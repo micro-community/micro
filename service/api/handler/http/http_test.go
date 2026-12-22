@@ -22,13 +22,13 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"github.com/micro-community/micro/v3/service/api/handler"
-	"github.com/micro-community/micro/v3/service/api/resolver"
-	"github.com/micro-community/micro/v3/service/api/resolver/vpath"
-	"github.com/micro-community/micro/v3/service/api/router"
-	regRouter "github.com/micro-community/micro/v3/service/api/router/registry"
-	"github.com/micro-community/micro/v3/service/registry"
-	"github.com/micro-community/micro/v3/service/registry/memory"
+	"github.com/micro-community/micro/v6/service/api/handler"
+	"github.com/micro-community/micro/v6/service/api/resolver"
+	"github.com/micro-community/micro/v6/service/api/resolver/vpath"
+	"github.com/micro-community/micro/v6/service/api/router"
+	regRouter "github.com/micro-community/micro/v6/service/api/router/registry"
+	"github.com/micro-community/micro/v6/service/registry"
+	"github.com/micro-community/micro/v6/service/registry/memory"
 )
 
 func testHttp(t *testing.T, path, service, ns string) {

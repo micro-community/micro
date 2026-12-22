@@ -18,7 +18,7 @@ import (
 	"os"
 	"testing"
 
-	"github.com/micro-community/micro/v3/service/network/transport"
+	"github.com/micro-community/micro/v6/service/network/transport"
 )
 
 func TestMemoryTransport(t *testing.T) {

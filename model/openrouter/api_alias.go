@@ -3,7 +3,7 @@
 
 package openrouter
 
-import upstream "github.com/micro-community/micro/v3/internal/upstream/gmicro/model/openrouter"
+import upstream "github.com/micro-community/micro/v6/internal/upstream/gmicro/model/openrouter"
 
 type Provider = upstream.Provider
 

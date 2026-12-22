@@ -23,13 +23,13 @@ import (
 	"net/http"
 	"testing"
 
-	"github.com/micro-community/micro/v3/service/client"
-	cmucp "github.com/micro-community/micro/v3/service/client/mucp"
-	"github.com/micro-community/micro/v3/service/registry/memory"
-	"github.com/micro-community/micro/v3/service/router"
-	"github.com/micro-community/micro/v3/service/router/registry"
-	"github.com/micro-community/micro/v3/service/server"
-	"github.com/micro-community/micro/v3/service/server/mucp"
+	"github.com/micro-community/micro/v6/service/client"
+	cmucp "github.com/micro-community/micro/v6/service/client/mucp"
+	"github.com/micro-community/micro/v6/service/registry/memory"
+	"github.com/micro-community/micro/v6/service/router"
+	"github.com/micro-community/micro/v6/service/router/registry"
+	"github.com/micro-community/micro/v6/service/server"
+	"github.com/micro-community/micro/v6/service/server/mucp"
 )
 
 type testHandler struct{}

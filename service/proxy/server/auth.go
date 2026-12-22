@@ -4,13 +4,13 @@ import (
 	"context"
 	"strings"
 
-	inAuth "github.com/micro-community/micro/v3/util/auth"
-	inAuthNamespace "github.com/micro-community/micro/v3/util/auth/namespace"
+	inAuth "github.com/micro-community/micro/v6/util/auth"
+	inAuthNamespace "github.com/micro-community/micro/v6/util/auth/namespace"
 
-	"github.com/micro-community/micro/v3/service/auth"
-	"github.com/micro-community/micro/v3/service/context/metadata"
-	"github.com/micro-community/micro/v3/service/errors"
-	"github.com/micro-community/micro/v3/service/server"
+	"github.com/micro-community/micro/v6/service/auth"
+	"github.com/micro-community/micro/v6/service/context/metadata"
+	"github.com/micro-community/micro/v6/service/errors"
+	"github.com/micro-community/micro/v6/service/server"
 )
 
 // authHandler wraps a server handler to perform auth

@@ -1,8 +1,8 @@
 package gmicro
 
 import (
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/broker"
-	mybroker "github.com/micro-community/micro/v3/service/broker"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/broker"
+	mybroker "github.com/micro-community/micro/v6/service/broker"
 )
 
 // brokerAdapter adapts the public broker to the upstream v6 broker interface.

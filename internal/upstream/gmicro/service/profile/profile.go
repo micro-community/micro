@@ -5,11 +5,11 @@ import (
 	"fmt"
 	"sync"
 
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/broker"
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/events"
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/registry"
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/store"
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/transport"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/broker"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/events"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/registry"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/store"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/transport"
 )
 
 type Profile struct {

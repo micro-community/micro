@@ -1,8 +1,8 @@
 package agent
 
 import (
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/agent/run"
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/store"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/agent/run"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/store"
 )
 
 // Run records one agent execution and its progress.

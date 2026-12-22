@@ -7,7 +7,7 @@ the upstream Apache-2.0 LICENSE and writes a PROVENANCE.md manifest.
 
 Usage:
   scripts/sync_gmicro_v6.py --zip /tmp/v6.zip --dest spike/v6-slice/upstream \
-      --module-path github.com/micro-community/micro/v3/spike/v6-slice
+      --module-path github.com/micro-community/micro/v6/spike/v6-slice
 
 Use --check to compare generated output against an existing directory.
 """
@@ -190,11 +190,11 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--zip", required=True, help="path to go-micro.dev/v6@VERSION.zip")
     ap.add_argument("--dest", required=True, help="target directory for copied packages")
-    ap.add_argument("--module-path", required=True, help="target Go import prefix, e.g. github.com/micro-community/micro/v3/internal/upstream/gmicro")
+    ap.add_argument("--module-path", required=True, help="target Go import prefix, e.g. github.com/micro-community/micro/v6/internal/upstream/gmicro")
     ap.add_argument("--check", action="store_true", help="compare generated files with existing --dest instead of writing")
     ap.add_argument("--allow-unknown-sha", action="store_true", help="skip pinned zip SHA-256 check")
     ap.add_argument("--reuse-root-errors", action="store_true", help="replace upstream generated errors with aliases to root proto/errors")
-    ap.add_argument("--root-module", default="github.com/micro-community/micro/v3", help="root module path used by compatibility aliases")
+    ap.add_argument("--root-module", default="github.com/micro-community/micro/v6", help="root module path used by compatibility aliases")
     ap.add_argument("--reuse-root-protorpc", action="store_true", help="replace upstream generated protorpc envelope with aliases to the public protorpc model")
     ap.add_argument("--use-public-codec", action="store_true", help="route bytes/grpc/json/jsonrpc/proto codec imports through public packages")
     args = ap.parse_args()

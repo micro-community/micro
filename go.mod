@@ -1,4 +1,4 @@
-module github.com/micro-community/micro/v3
+module github.com/micro-community/micro/v6
 
 go 1.26.0
 

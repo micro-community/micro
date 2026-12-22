@@ -11,9 +11,9 @@ import (
 	"encoding/json"
 
 	"github.com/dustin/go-humanize"
-	"github.com/micro-community/micro/v3/client/cli/namespace"
-	"github.com/micro-community/micro/v3/client/cli/util"
-	"github.com/micro-community/micro/v3/service/store"
+	"github.com/micro-community/micro/v6/client/cli/namespace"
+	"github.com/micro-community/micro/v6/client/cli/util"
+	"github.com/micro-community/micro/v6/service/store"
 
 	"github.com/pkg/errors"
 	"github.com/urfave/cli/v2"

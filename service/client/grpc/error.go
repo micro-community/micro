@@ -17,7 +17,7 @@
 package grpc
 
 import (
-	"github.com/micro-community/micro/v3/service/errors"
+	"github.com/micro-community/micro/v6/service/errors"
 	"google.golang.org/grpc/status"
 )
 

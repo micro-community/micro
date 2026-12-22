@@ -9,7 +9,7 @@ import (
 	"sync"
 
 	"github.com/golang/protobuf/proto"
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/codec"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/codec"
 )
 
 type flusher interface {

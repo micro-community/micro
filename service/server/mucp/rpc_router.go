@@ -34,9 +34,9 @@ import (
 	"unicode"
 	"unicode/utf8"
 
-	merrors "github.com/micro-community/micro/v3/service/errors"
-	"github.com/micro-community/micro/v3/service/server"
-	"github.com/micro-community/micro/v3/util/codec"
+	merrors "github.com/micro-community/micro/v6/service/errors"
+	"github.com/micro-community/micro/v6/service/server"
+	"github.com/micro-community/micro/v6/util/codec"
 )
 
 var (

@@ -15,14 +15,14 @@ import (
 	"time"
 
 	"github.com/google/uuid"
-	"github.com/micro-community/micro/v3/codec/json"
-	merr "github.com/micro-community/micro/v3/internal/upstream/gmicro/errors"
-	maddr "github.com/micro-community/micro/v3/internal/upstream/gmicro/internal/util/addr"
-	mnet "github.com/micro-community/micro/v3/internal/upstream/gmicro/internal/util/net"
-	mls "github.com/micro-community/micro/v3/internal/upstream/gmicro/internal/util/tls"
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/registry"
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/registry/cache"
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/transport/headers"
+	"github.com/micro-community/micro/v6/codec/json"
+	merr "github.com/micro-community/micro/v6/internal/upstream/gmicro/errors"
+	maddr "github.com/micro-community/micro/v6/internal/upstream/gmicro/internal/util/addr"
+	mnet "github.com/micro-community/micro/v6/internal/upstream/gmicro/internal/util/net"
+	mls "github.com/micro-community/micro/v6/internal/upstream/gmicro/internal/util/tls"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/registry"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/registry/cache"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/transport/headers"
 	"golang.org/x/net/http2"
 )
 

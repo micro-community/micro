@@ -1,7 +1,7 @@
 package mcp
 
 import (
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/service"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/service"
 )
 
 // WithMCP returns a service option that starts an MCP gateway alongside the
@@ -10,7 +10,7 @@ import (
 //
 // Usage:
 //
-//	import "github.com/micro-community/micro/v3/internal/upstream/gmicro/gateway/mcp"
+//	import "github.com/micro-community/micro/v6/internal/upstream/gmicro/gateway/mcp"
 //
 //	service := micro.NewService("users",
 //	    mcp.WithMCP(":3000"),

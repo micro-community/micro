@@ -3,9 +3,9 @@ package source
 import (
 	"context"
 
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/client"
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/config/encoder"
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/config/encoder/json"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/client"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/config/encoder"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/config/encoder/json"
 )
 
 type Options struct {

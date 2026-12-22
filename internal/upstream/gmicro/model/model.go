@@ -7,7 +7,7 @@ import (
 	"errors"
 	"strings"
 
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/metadata"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/metadata"
 )
 
 // Model provides an interface for interacting with AI model providers

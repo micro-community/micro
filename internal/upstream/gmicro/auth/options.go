@@ -4,7 +4,7 @@ import (
 	"context"
 	"time"
 
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/logger"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/logger"
 )
 
 func NewOptions(opts ...Option) Options {

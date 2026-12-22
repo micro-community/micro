@@ -9,7 +9,7 @@ import (
 	"encoding/json"
 
 	"github.com/getkin/kin-openapi/openapi3"
-	"github.com/micro-community/micro/v3/service/logger"
+	"github.com/micro-community/micro/v6/service/logger"
 	prot "google.golang.org/protobuf/compiler/protogen"
 	"google.golang.org/protobuf/proto"
 	descriptor "google.golang.org/protobuf/types/descriptorpb"

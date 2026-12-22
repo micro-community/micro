@@ -20,13 +20,13 @@ package api
 import (
 	"net/http"
 
-	api "github.com/micro-community/micro/v3/proto/api"
-	goapi "github.com/micro-community/micro/v3/service/api"
-	"github.com/micro-community/micro/v3/service/api/handler"
-	"github.com/micro-community/micro/v3/service/client"
-	"github.com/micro-community/micro/v3/service/errors"
-	"github.com/micro-community/micro/v3/util/ctx"
-	"github.com/micro-community/micro/v3/util/router"
+	api "github.com/micro-community/micro/v6/proto/api"
+	goapi "github.com/micro-community/micro/v6/service/api"
+	"github.com/micro-community/micro/v6/service/api/handler"
+	"github.com/micro-community/micro/v6/service/client"
+	"github.com/micro-community/micro/v6/service/errors"
+	"github.com/micro-community/micro/v6/util/ctx"
+	"github.com/micro-community/micro/v6/util/router"
 )
 
 type apiHandler struct {

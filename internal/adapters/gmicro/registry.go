@@ -1,8 +1,8 @@
 package gmicro
 
 import (
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/registry"
-	myregistry "github.com/micro-community/micro/v3/service/registry"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/registry"
+	myregistry "github.com/micro-community/micro/v6/service/registry"
 )
 
 // registryAdapter adapts the public micro registry to the upstream v6 registry.

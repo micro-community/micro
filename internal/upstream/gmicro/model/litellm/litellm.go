@@ -12,7 +12,7 @@
 //
 // Usage:
 //
-//	import _ "github.com/micro-community/micro/v3/internal/upstream/gmicro/model/litellm"
+//	import _ "github.com/micro-community/micro/v6/internal/upstream/gmicro/model/litellm"
 //
 //	m := model.New("litellm",
 //	    model.WithBaseURL("http://localhost:4000"),
@@ -29,9 +29,9 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/model"
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/model/internal/catalog"
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/model/internal/openaiapi"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/model"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/model/internal/catalog"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/model/internal/openaiapi"
 )
 
 const (

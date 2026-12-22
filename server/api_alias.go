@@ -3,7 +3,7 @@
 
 package server
 
-import upstream "github.com/micro-community/micro/v3/internal/upstream/gmicro/server"
+import upstream "github.com/micro-community/micro/v6/internal/upstream/gmicro/server"
 
 type EndpointDoc = upstream.EndpointDoc
 type Handler = upstream.Handler

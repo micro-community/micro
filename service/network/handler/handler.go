@@ -3,16 +3,16 @@ package handler
 import (
 	"context"
 
-	pb "github.com/micro-community/micro/v3/proto/network"
-	pbRtr "github.com/micro-community/micro/v3/proto/router"
-	"github.com/micro-community/micro/v3/service/errors"
-	"github.com/micro-community/micro/v3/service/logger"
-	"github.com/micro-community/micro/v3/service/network"
-	"github.com/micro-community/micro/v3/service/network/mucp"
-	"github.com/micro-community/micro/v3/service/network/util"
-	"github.com/micro-community/micro/v3/service/router"
-	authns "github.com/micro-community/micro/v3/util/auth/namespace"
-	"github.com/micro-community/micro/v3/util/namespace"
+	pb "github.com/micro-community/micro/v6/proto/network"
+	pbRtr "github.com/micro-community/micro/v6/proto/router"
+	"github.com/micro-community/micro/v6/service/errors"
+	"github.com/micro-community/micro/v6/service/logger"
+	"github.com/micro-community/micro/v6/service/network"
+	"github.com/micro-community/micro/v6/service/network/mucp"
+	"github.com/micro-community/micro/v6/service/network/util"
+	"github.com/micro-community/micro/v6/service/router"
+	authns "github.com/micro-community/micro/v6/util/auth/namespace"
+	"github.com/micro-community/micro/v6/util/namespace"
 )
 
 // Network implements network handler

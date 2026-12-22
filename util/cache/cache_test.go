@@ -5,7 +5,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/micro-community/micro/v3/metadata"
+	"github.com/micro-community/micro/v6/metadata"
 )
 
 func TestCache(t *testing.T) {

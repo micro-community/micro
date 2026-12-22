@@ -1,16 +1,16 @@
 package client
 
 import (
-	compatv3 "github.com/micro-community/micro/v3/compat/v3"
+	compatv3 "github.com/micro-community/micro/v6/compat/v3"
 	"net/http"
 
 	"github.com/bytedance/sonic"
-	publicclient "github.com/micro-community/micro/v3/client"
-	proto "github.com/micro-community/micro/v3/proto/config"
-	legacyclient "github.com/micro-community/micro/v3/service/client"
-	"github.com/micro-community/micro/v3/service/config"
-	"github.com/micro-community/micro/v3/service/context"
-	"github.com/micro-community/micro/v3/service/errors"
+	publicclient "github.com/micro-community/micro/v6/client"
+	proto "github.com/micro-community/micro/v6/proto/config"
+	legacyclient "github.com/micro-community/micro/v6/service/client"
+	"github.com/micro-community/micro/v6/service/config"
+	"github.com/micro-community/micro/v6/service/context"
+	"github.com/micro-community/micro/v6/service/errors"
 )
 
 var (

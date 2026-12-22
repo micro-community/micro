@@ -19,8 +19,8 @@ package grpc
 import (
 	"reflect"
 
-	"github.com/micro-community/micro/v3/service/registry"
-	"github.com/micro-community/micro/v3/service/server"
+	"github.com/micro-community/micro/v6/service/registry"
+	"github.com/micro-community/micro/v6/service/server"
 )
 
 type rpcHandler struct {

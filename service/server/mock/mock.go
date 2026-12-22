@@ -21,7 +21,7 @@ import (
 	"sync"
 
 	"github.com/google/uuid"
-	"github.com/micro-community/micro/v3/service/server"
+	"github.com/micro-community/micro/v6/service/server"
 )
 
 type MockServer struct {

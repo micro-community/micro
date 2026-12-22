@@ -18,7 +18,7 @@ package noop
 import (
 	"errors"
 
-	"github.com/micro-community/micro/v3/service/registry"
+	"github.com/micro-community/micro/v6/service/registry"
 )
 
 type noopRegistry struct{}

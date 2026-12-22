@@ -58,8 +58,8 @@ import (
 	"io"
 	"os"
 
-	"github.com/micro-community/micro/v3/cmd/protoc-gen-micro/generator"
-	_ "github.com/micro-community/micro/v3/cmd/protoc-gen-micro/plugin/micro"
+	"github.com/micro-community/micro/v6/cmd/protoc-gen-micro/generator"
+	_ "github.com/micro-community/micro/v6/cmd/protoc-gen-micro/plugin/micro"
 	"google.golang.org/protobuf/proto"
 )
 

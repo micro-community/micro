@@ -25,9 +25,9 @@ import (
 	"net/http/httputil"
 	"net/url"
 
-	"github.com/micro-community/micro/v3/service/api"
-	"github.com/micro-community/micro/v3/service/api/handler"
-	"github.com/micro-community/micro/v3/service/registry"
+	"github.com/micro-community/micro/v6/service/api"
+	"github.com/micro-community/micro/v6/service/api/handler"
+	"github.com/micro-community/micro/v6/service/registry"
 )
 
 const (

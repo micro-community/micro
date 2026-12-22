@@ -2,7 +2,7 @@
 package runtime
 
 import (
-	"github.com/micro-community/micro/v3/cmd"
+	"github.com/micro-community/micro/v6/cmd"
 	"github.com/urfave/cli/v2"
 )
 

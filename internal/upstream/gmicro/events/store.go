@@ -5,8 +5,8 @@ import (
 	"time"
 
 	"github.com/pkg/errors"
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/logger"
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/store"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/logger"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/store"
 )
 
 const joinKey = "/"

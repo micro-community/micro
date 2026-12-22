@@ -9,16 +9,16 @@ import (
 	"time"
 
 	"github.com/bytedance/sonic"
-	"github.com/micro-community/micro/v3/service/auth"
-	"github.com/micro-community/micro/v3/service/build"
-	"github.com/micro-community/micro/v3/service/build/util/tar"
-	"github.com/micro-community/micro/v3/service/client"
-	"github.com/micro-community/micro/v3/service/logger"
-	"github.com/micro-community/micro/v3/service/runtime"
-	kclient "github.com/micro-community/micro/v3/service/runtime/kubernetes/client"
-	"github.com/micro-community/micro/v3/service/runtime/source/git"
-	"github.com/micro-community/micro/v3/service/store"
-	"github.com/micro-community/micro/v3/util/namespace"
+	"github.com/micro-community/micro/v6/service/auth"
+	"github.com/micro-community/micro/v6/service/build"
+	"github.com/micro-community/micro/v6/service/build/util/tar"
+	"github.com/micro-community/micro/v6/service/client"
+	"github.com/micro-community/micro/v6/service/logger"
+	"github.com/micro-community/micro/v6/service/runtime"
+	kclient "github.com/micro-community/micro/v6/service/runtime/kubernetes/client"
+	"github.com/micro-community/micro/v6/service/runtime/source/git"
+	"github.com/micro-community/micro/v6/service/store"
+	"github.com/micro-community/micro/v6/util/namespace"
 )
 
 const (

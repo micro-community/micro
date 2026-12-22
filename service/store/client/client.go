@@ -3,18 +3,18 @@ package client
 import (
 	goctx "context"
 	"fmt"
-	compatv3 "github.com/micro-community/micro/v3/compat/v3"
+	compatv3 "github.com/micro-community/micro/v6/compat/v3"
 	"io"
 	"reflect"
 	"time"
 
-	publicclient "github.com/micro-community/micro/v3/client"
-	pb "github.com/micro-community/micro/v3/proto/store"
-	legacyclient "github.com/micro-community/micro/v3/service/client"
-	"github.com/micro-community/micro/v3/service/context"
-	"github.com/micro-community/micro/v3/service/context/metadata"
-	"github.com/micro-community/micro/v3/service/errors"
-	"github.com/micro-community/micro/v3/service/store"
+	publicclient "github.com/micro-community/micro/v6/client"
+	pb "github.com/micro-community/micro/v6/proto/store"
+	legacyclient "github.com/micro-community/micro/v6/service/client"
+	"github.com/micro-community/micro/v6/service/context"
+	"github.com/micro-community/micro/v6/service/context/metadata"
+	"github.com/micro-community/micro/v6/service/errors"
+	"github.com/micro-community/micro/v6/service/store"
 )
 
 type srv struct {

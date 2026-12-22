@@ -30,7 +30,7 @@ You will need protoc-gen-micro for code generation
 # Download latest proto releaes
 # https://github.com/protocolbuffers/protobuf/releases
 go get google.golang.org/protobuf/protoc-gen-go
-go get github.com/micro-community/micro/v3/cmd/protoc-gen-micro
+go get github.com/micro-community/micro/v6/cmd/protoc-gen-micro
 ```
 
 ## Install
@@ -41,7 +41,7 @@ Using Go:
 
 ```sh
 
-go install github.com/micro-community/micro/v3@latest
+go install github.com/micro-community/micro/v6@latest
 
 ```
 
@@ -210,7 +210,7 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/micro-community/micro/v3/service"
+	"github.com/micro-community/micro/v6/service"
 	proto "github.com/micro/services/helloworld/proto"
 )
 
@@ -297,7 +297,7 @@ download protobuf for micro:
 
 go get -u google.golang.org/protobuf/proto
 go get -u google.golang.org/protobuf/protoc-gen-go
-go get github.com/micro-community/micro/v3/cmd/protoc-gen-micro
+go get github.com/micro-community/micro/v6/cmd/protoc-gen-micro
 
 compile the proto file helloworld.proto:
 
@@ -391,8 +391,8 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/micro-community/micro/v3/service"
-	"github.com/micro-community/micro/v3/service/store"
+	"github.com/micro-community/micro/v6/service"
+	"github.com/micro-community/micro/v6/service/store"
 )
 
 func main() {
@@ -501,8 +501,8 @@ package main
 import (
 	"fmt"
 
-	"github.com/micro-community/micro/v3/service"
-	"github.com/micro-community/micro/v3/service/config"
+	"github.com/micro-community/micro/v6/service"
+	"github.com/micro-community/micro/v6/service/config"
 )
 
 func main() {

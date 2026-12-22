@@ -7,8 +7,8 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/micro-community/micro/v3/client"
-	"github.com/micro-community/micro/v3/codec/bytes"
+	"github.com/micro-community/micro/v6/client"
+	"github.com/micro-community/micro/v6/codec/bytes"
 )
 
 // RPCRequest describes one JSON RPC call accepted by NewRPCHandler.

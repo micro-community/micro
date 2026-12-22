@@ -4,11 +4,11 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/broker"
-	raw "github.com/micro-community/micro/v3/codec/bytes"
-	log "github.com/micro-community/micro/v3/internal/upstream/gmicro/logger"
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/metadata"
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/transport/headers"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/broker"
+	raw "github.com/micro-community/micro/v6/codec/bytes"
+	log "github.com/micro-community/micro/v6/internal/upstream/gmicro/logger"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/metadata"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/transport/headers"
 )
 
 // HandleEvent handles inbound messages to the service directly.

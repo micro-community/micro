@@ -24,21 +24,21 @@ import (
 	"testing"
 	"time"
 
-	"github.com/micro-community/micro/v3/service/api/handler"
-	"github.com/micro-community/micro/v3/service/api/handler/rpc"
-	"github.com/micro-community/micro/v3/service/api/router"
-	rregistry "github.com/micro-community/micro/v3/service/api/router/registry"
+	"github.com/micro-community/micro/v6/service/api/handler"
+	"github.com/micro-community/micro/v6/service/api/handler/rpc"
+	"github.com/micro-community/micro/v6/service/api/router"
+	rregistry "github.com/micro-community/micro/v6/service/api/router/registry"
 
-	//	rstatic "github.com/micro-community/micro/v3/server/api/router/static"
+	//	rstatic "github.com/micro-community/micro/v6/server/api/router/static"
 
-	"github.com/micro-community/micro/v3/service/client"
-	gcli "github.com/micro-community/micro/v3/service/client/grpc"
-	rmemory "github.com/micro-community/micro/v3/service/registry/memory"
-	rt "github.com/micro-community/micro/v3/service/router"
-	regRouter "github.com/micro-community/micro/v3/service/router/registry"
-	"github.com/micro-community/micro/v3/service/server"
-	gsrv "github.com/micro-community/micro/v3/service/server/grpc"
-	pb "github.com/micro-community/micro/v3/service/server/grpc/proto"
+	"github.com/micro-community/micro/v6/service/client"
+	gcli "github.com/micro-community/micro/v6/service/client/grpc"
+	rmemory "github.com/micro-community/micro/v6/service/registry/memory"
+	rt "github.com/micro-community/micro/v6/service/router"
+	regRouter "github.com/micro-community/micro/v6/service/router/registry"
+	"github.com/micro-community/micro/v6/service/server"
+	gsrv "github.com/micro-community/micro/v6/service/server/grpc"
+	pb "github.com/micro-community/micro/v6/service/server/grpc/proto"
 )
 
 // server is used to implement helloworld.GreeterServer.

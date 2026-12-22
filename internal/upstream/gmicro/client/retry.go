@@ -3,7 +3,7 @@ package client
 import (
 	"context"
 
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/errors"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/errors"
 )
 
 // note that returning either false or a non-nil error will result in the call not being retried.

@@ -3,13 +3,13 @@ package handler
 import (
 	"context"
 
-	pbBroker "github.com/micro-community/micro/v3/proto/broker"
-	"github.com/micro-community/micro/v3/service/auth"
-	"github.com/micro-community/micro/v3/service/broker"
-	"github.com/micro-community/micro/v3/service/context/metadata"
-	"github.com/micro-community/micro/v3/service/errors"
-	"github.com/micro-community/micro/v3/service/logger"
-	inAuthNamespace "github.com/micro-community/micro/v3/util/auth/namespace"
+	pbBroker "github.com/micro-community/micro/v6/proto/broker"
+	"github.com/micro-community/micro/v6/service/auth"
+	"github.com/micro-community/micro/v6/service/broker"
+	"github.com/micro-community/micro/v6/service/context/metadata"
+	"github.com/micro-community/micro/v6/service/errors"
+	"github.com/micro-community/micro/v6/service/logger"
+	inAuthNamespace "github.com/micro-community/micro/v6/util/auth/namespace"
 )
 
 type Broker struct{}

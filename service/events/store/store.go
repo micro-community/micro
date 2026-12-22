@@ -18,10 +18,10 @@ import (
 	"time"
 
 	"github.com/bytedance/sonic"
-	"github.com/micro-community/micro/v3/service/events"
-	"github.com/micro-community/micro/v3/service/logger"
-	"github.com/micro-community/micro/v3/service/store"
-	"github.com/micro-community/micro/v3/service/store/memory"
+	"github.com/micro-community/micro/v6/service/events"
+	"github.com/micro-community/micro/v6/service/logger"
+	"github.com/micro-community/micro/v6/service/store"
+	"github.com/micro-community/micro/v6/service/store/memory"
 	"github.com/pkg/errors"
 )
 

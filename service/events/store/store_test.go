@@ -18,7 +18,7 @@ import (
 	"testing"
 
 	"github.com/google/uuid"
-	"github.com/micro-community/micro/v3/service/events"
+	"github.com/micro-community/micro/v6/service/events"
 	"github.com/stretchr/testify/assert"
 )
 

@@ -3,7 +3,7 @@
 
 package mcp
 
-import upstream "github.com/micro-community/micro/v3/internal/upstream/gmicro/gateway/mcp"
+import upstream "github.com/micro-community/micro/v6/internal/upstream/gmicro/gateway/mcp"
 
 type AuditFunc = upstream.AuditFunc
 type AuditRecord = upstream.AuditRecord

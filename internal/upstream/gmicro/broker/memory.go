@@ -7,9 +7,9 @@ import (
 	"sync"
 
 	"github.com/google/uuid"
-	maddr "github.com/micro-community/micro/v3/internal/upstream/gmicro/internal/util/addr"
-	mnet "github.com/micro-community/micro/v3/internal/upstream/gmicro/internal/util/net"
-	log "github.com/micro-community/micro/v3/internal/upstream/gmicro/logger"
+	maddr "github.com/micro-community/micro/v6/internal/upstream/gmicro/internal/util/addr"
+	mnet "github.com/micro-community/micro/v6/internal/upstream/gmicro/internal/util/net"
+	log "github.com/micro-community/micro/v6/internal/upstream/gmicro/logger"
 )
 
 type memoryBroker struct {

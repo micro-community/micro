@@ -4,12 +4,12 @@ import (
 	"bytes"
 	"io"
 
-	publicclient "github.com/micro-community/micro/v3/client"
-	compatv3 "github.com/micro-community/micro/v3/compat/v3"
-	pb "github.com/micro-community/micro/v3/proto/build"
-	"github.com/micro-community/micro/v3/service/build"
-	legacyclient "github.com/micro-community/micro/v3/service/client"
-	"github.com/micro-community/micro/v3/service/context"
+	publicclient "github.com/micro-community/micro/v6/client"
+	compatv3 "github.com/micro-community/micro/v6/compat/v3"
+	pb "github.com/micro-community/micro/v6/proto/build"
+	"github.com/micro-community/micro/v6/service/build"
+	legacyclient "github.com/micro-community/micro/v6/service/client"
+	"github.com/micro-community/micro/v6/service/context"
 )
 
 const bufferSize = 1024

@@ -5,7 +5,7 @@ import (
 	"encoding/json"
 	"io"
 
-	"github.com/micro-community/micro/v3/codec"
+	"github.com/micro-community/micro/v6/codec"
 	"google.golang.org/protobuf/proto"
 )
 

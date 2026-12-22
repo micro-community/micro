@@ -20,8 +20,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/micro-community/micro/v3/service/client"
-	"github.com/micro-community/micro/v3/service/network/transport"
+	"github.com/micro-community/micro/v6/service/client"
+	"github.com/micro-community/micro/v6/service/network/transport"
 )
 
 func TestCallOptions(t *testing.T) {

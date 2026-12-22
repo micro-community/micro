@@ -24,9 +24,9 @@ import (
 	"sync"
 	"time"
 
-	"github.com/micro-community/micro/v3/service/network/transport"
-	maddr "github.com/micro-community/micro/v3/util/addr"
-	mnet "github.com/micro-community/micro/v3/util/net"
+	"github.com/micro-community/micro/v6/service/network/transport"
+	maddr "github.com/micro-community/micro/v6/util/addr"
+	mnet "github.com/micro-community/micro/v6/util/net"
 )
 
 type memorySocket struct {

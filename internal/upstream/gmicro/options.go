@@ -1,7 +1,7 @@
 package micro
 
 import (
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/service"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/service"
 )
 
 var Broker = service.Broker

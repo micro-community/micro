@@ -10,14 +10,14 @@ import (
 	"strings"
 	"time"
 
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/model"
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/store"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/model"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/store"
 	"go.opentelemetry.io/otel/attribute"
 	"go.opentelemetry.io/otel/codes"
 	"go.opentelemetry.io/otel/trace"
 )
 
-const agentInstrumentationName = "github.com/micro-community/micro/v3/internal/upstream/gmicro/agent"
+const agentInstrumentationName = "github.com/micro-community/micro/v6/internal/upstream/gmicro/agent"
 
 const (
 	spanNameRun         = "agent.run"

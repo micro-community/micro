@@ -9,7 +9,7 @@ import (
 	"time"
 
 	"github.com/miekg/dns"
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/logger"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/logger"
 	"golang.org/x/net/ipv4"
 	"golang.org/x/net/ipv6"
 )

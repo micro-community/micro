@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"io"
 
-	"github.com/micro-community/micro/v3/codec"
+	"github.com/micro-community/micro/v6/codec"
 )
 
 type Codec struct {

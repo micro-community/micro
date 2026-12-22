@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.26.0
 // 	protoc        v3.19.4
-// source: github.com/micro-community/micro/v3/service/network/mucp/proto/network.proto
+// source: github.com/micro-community/micro/v6/service/network/mucp/proto/network.proto
 
 package go_micro_network_mucp
 

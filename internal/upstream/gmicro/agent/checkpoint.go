@@ -8,7 +8,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/model"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/model"
 )
 
 const (

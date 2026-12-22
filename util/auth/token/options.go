@@ -19,7 +19,7 @@ package token
 import (
 	"time"
 
-	"github.com/micro-community/micro/v3/service/store"
+	"github.com/micro-community/micro/v6/service/store"
 )
 
 //Options for auth

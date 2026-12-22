@@ -4,7 +4,7 @@ import (
 	"context"
 	"time"
 
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/internal/util/backoff"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/internal/util/backoff"
 )
 
 type BackoffFunc func(ctx context.Context, req Request, attempts int) (time.Duration, error)

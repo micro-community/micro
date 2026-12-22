@@ -7,12 +7,12 @@ import (
 	rtime "runtime"
 	"sync"
 
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/client"
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/cmd"
-	signalutil "github.com/micro-community/micro/v3/internal/upstream/gmicro/internal/util/signal"
-	log "github.com/micro-community/micro/v3/internal/upstream/gmicro/logger"
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/server"
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/store"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/client"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/cmd"
+	signalutil "github.com/micro-community/micro/v6/internal/upstream/gmicro/internal/util/signal"
+	log "github.com/micro-community/micro/v6/internal/upstream/gmicro/logger"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/server"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/store"
 )
 
 // Service is the interface for a go-micro service.

@@ -26,8 +26,8 @@ import (
 	"github.com/caddyserver/certmagic"
 	"github.com/libdns/cloudflare"
 	"github.com/mholt/acmez"
-	"github.com/micro-community/micro/v3/service/logger"
-	"github.com/micro-community/micro/v3/util/acme"
+	"github.com/micro-community/micro/v6/service/logger"
+	"github.com/micro-community/micro/v6/util/acme"
 )
 
 type certmagicProvider struct {

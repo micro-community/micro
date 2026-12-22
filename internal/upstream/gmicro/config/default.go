@@ -3,11 +3,11 @@ package config
 import (
 	"bytes"
 	"fmt"
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/config/loader"
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/config/loader/memory"
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/config/reader"
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/config/reader/json"
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/config/source"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/config/loader"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/config/loader/memory"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/config/reader"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/config/reader/json"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/config/source"
 	"sync"
 	"time"
 )

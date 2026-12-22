@@ -6,7 +6,7 @@ import (
 	"testing"
 
 	"github.com/davecgh/go-spew/spew"
-	"github.com/micro-community/micro/v3/service/registry"
+	"github.com/micro-community/micro/v6/service/registry"
 )
 
 type parseCase struct {

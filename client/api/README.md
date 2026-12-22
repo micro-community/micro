@@ -1,4 +1,4 @@
-# Micro API Client [![godoc](https://godoc.org/github.com/micro-community/micro/v3/client?status.svg)](https://godoc.org/github.com/micro-community/micro/v3/client)
+# Micro API Client [![godoc](https://godoc.org/github.com/micro-community/micro/v6/client?status.svg)](https://godoc.org/github.com/micro-community/micro/v6/client)
 
 This is the Go client to access APIs on the Micro Platform
 
@@ -11,7 +11,7 @@ import (
     "fmt"
     "os"
 
-    "github.com/micro-community/micro/v3/client/api"
+    "github.com/micro-community/micro/v6/client/api"
 )
 
 type Request struct {
@@ -58,7 +58,7 @@ package main
 import (
  "fmt"
 
- "github.com/micro-community/micro/v3/client/api"
+ "github.com/micro-community/micro/v6/client/api"
 )
 
 type Request struct {

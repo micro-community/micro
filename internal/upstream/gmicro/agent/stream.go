@@ -11,7 +11,7 @@ import (
 
 	"github.com/google/uuid"
 
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/model"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/model"
 )
 
 // StreamEventType identifies an event emitted by a tool-aware agent stream.

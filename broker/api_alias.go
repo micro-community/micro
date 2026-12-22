@@ -3,7 +3,7 @@
 
 package broker
 
-import upstream "github.com/micro-community/micro/v3/internal/upstream/gmicro/broker"
+import upstream "github.com/micro-community/micro/v6/internal/upstream/gmicro/broker"
 
 type Broker = upstream.Broker
 type Event = upstream.Event

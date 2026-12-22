@@ -3,7 +3,7 @@
 
 package log
 
-import upstream "github.com/micro-community/micro/v3/internal/upstream/gmicro/debug/log"
+import upstream "github.com/micro-community/micro/v6/internal/upstream/gmicro/debug/log"
 
 type FormatFunc = upstream.FormatFunc
 type Log = upstream.Log

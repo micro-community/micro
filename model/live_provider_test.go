@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/micro-community/micro/v3/model"
+	"github.com/micro-community/micro/v6/model"
 )
 
 func TestLiveProviderGenerate(t *testing.T) {

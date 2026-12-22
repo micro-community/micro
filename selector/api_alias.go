@@ -3,7 +3,7 @@
 
 package selector
 
-import upstream "github.com/micro-community/micro/v3/internal/upstream/gmicro/selector"
+import upstream "github.com/micro-community/micro/v6/internal/upstream/gmicro/selector"
 
 type Filter = upstream.Filter
 type Next = upstream.Next

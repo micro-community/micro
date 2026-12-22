@@ -18,10 +18,10 @@ package broker
 import (
 	"context"
 
-	"github.com/micro-community/micro/v3/service/broker"
-	"github.com/micro-community/micro/v3/service/network/transport"
-	"github.com/micro-community/micro/v3/service/network/tunnel"
-	"github.com/micro-community/micro/v3/service/network/tunnel/mucp"
+	"github.com/micro-community/micro/v6/service/broker"
+	"github.com/micro-community/micro/v6/service/network/transport"
+	"github.com/micro-community/micro/v6/service/network/tunnel"
+	"github.com/micro-community/micro/v6/service/network/tunnel/mucp"
 )
 
 type tunBroker struct {

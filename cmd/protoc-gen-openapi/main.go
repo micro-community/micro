@@ -4,8 +4,8 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/micro-community/micro/v3/cmd/protoc-gen-openapi/converter"
-	"github.com/micro-community/micro/v3/service/logger"
+	"github.com/micro-community/micro/v6/cmd/protoc-gen-openapi/converter"
+	"github.com/micro-community/micro/v6/service/logger"
 	"google.golang.org/protobuf/proto"
 	plugin "google.golang.org/protobuf/types/pluginpb"
 )

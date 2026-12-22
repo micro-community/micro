@@ -2,19 +2,19 @@ package config
 
 import (
 	"fmt"
-	compatv3 "github.com/micro-community/micro/v3/compat/v3"
+	compatv3 "github.com/micro-community/micro/v6/compat/v3"
 	"strings"
 
 	"github.com/bytedance/sonic"
-	publicclient "github.com/micro-community/micro/v3/client"
-	"github.com/micro-community/micro/v3/client/cli/namespace"
-	"github.com/micro-community/micro/v3/client/cli/util"
-	"github.com/micro-community/micro/v3/cmd"
-	proto "github.com/micro-community/micro/v3/proto/config"
-	legacyclient "github.com/micro-community/micro/v3/service/client"
-	"github.com/micro-community/micro/v3/service/context"
-	log "github.com/micro-community/micro/v3/service/logger"
-	"github.com/micro-community/micro/v3/util/helper"
+	publicclient "github.com/micro-community/micro/v6/client"
+	"github.com/micro-community/micro/v6/client/cli/namespace"
+	"github.com/micro-community/micro/v6/client/cli/util"
+	"github.com/micro-community/micro/v6/cmd"
+	proto "github.com/micro-community/micro/v6/proto/config"
+	legacyclient "github.com/micro-community/micro/v6/service/client"
+	"github.com/micro-community/micro/v6/service/context"
+	log "github.com/micro-community/micro/v6/service/logger"
+	"github.com/micro-community/micro/v6/util/helper"
 
 	"github.com/urfave/cli/v2"
 )

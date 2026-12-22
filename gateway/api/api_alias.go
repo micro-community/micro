@@ -3,7 +3,7 @@
 
 package api
 
-import upstream "github.com/micro-community/micro/v3/internal/upstream/gmicro/gateway/api"
+import upstream "github.com/micro-community/micro/v6/internal/upstream/gmicro/gateway/api"
 
 type Gateway = upstream.Gateway
 type Options = upstream.Options

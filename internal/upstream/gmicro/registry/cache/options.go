@@ -3,7 +3,7 @@ package cache
 import (
 	"time"
 
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/logger"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/logger"
 )
 
 // WithTTL sets the cache TTL.

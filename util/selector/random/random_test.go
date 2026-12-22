@@ -17,7 +17,7 @@ package random
 import (
 	"testing"
 
-	"github.com/micro-community/micro/v3/util/selector"
+	"github.com/micro-community/micro/v6/util/selector"
 )
 
 func TestRandom(t *testing.T) {

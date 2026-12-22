@@ -6,8 +6,8 @@ import (
 
 	"github.com/pkg/errors"
 
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/registry"
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/registry/cache"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/registry"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/registry/cache"
 )
 
 type registrySelector struct {

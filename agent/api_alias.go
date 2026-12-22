@@ -3,7 +3,7 @@
 
 package agent
 
-import upstream "github.com/micro-community/micro/v3/internal/upstream/gmicro/agent"
+import upstream "github.com/micro-community/micro/v6/internal/upstream/gmicro/agent"
 
 type Agent = upstream.Agent
 type AgentStream = upstream.AgentStream

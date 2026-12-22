@@ -24,8 +24,8 @@ import (
 	"time"
 
 	"github.com/bytedance/sonic"
-	"github.com/micro-community/micro/v3/service/debug/log"
-	"github.com/micro-community/micro/v3/service/runtime/kubernetes/client"
+	"github.com/micro-community/micro/v6/service/debug/log"
+	"github.com/micro-community/micro/v6/service/runtime/kubernetes/client"
 )
 
 type klog struct {

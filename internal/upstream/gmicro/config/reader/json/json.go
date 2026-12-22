@@ -5,10 +5,10 @@ import (
 	"time"
 
 	"dario.cat/mergo"
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/config/encoder"
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/config/encoder/json"
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/config/reader"
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/config/source"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/config/encoder"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/config/encoder/json"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/config/reader"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/config/source"
 )
 
 type jsonReader struct {

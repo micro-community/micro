@@ -3,7 +3,7 @@
 
 package metadata
 
-import upstream "github.com/micro-community/micro/v3/internal/upstream/gmicro/metadata"
+import upstream "github.com/micro-community/micro/v6/internal/upstream/gmicro/metadata"
 
 type Metadata = upstream.Metadata
 

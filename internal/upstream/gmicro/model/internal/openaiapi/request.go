@@ -1,6 +1,6 @@
 package openaiapi
 
-import "github.com/micro-community/micro/v3/internal/upstream/gmicro/model"
+import "github.com/micro-community/micro/v6/internal/upstream/gmicro/model"
 
 // Messages builds the shared chat history for Generate and Stream requests.
 func Messages(req *model.Request) []map[string]any {

@@ -2,7 +2,7 @@ syntax = "proto3";
 
 package debug;
 
-option go_package = "github.com/micro-community/micro/v3/proto/debug;debug";
+option go_package = "github.com/micro-community/micro/v6/proto/debug;debug";
 
 service Debug {
   rpc Log(LogRequest) returns (LogResponse) {};

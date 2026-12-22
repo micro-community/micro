@@ -8,9 +8,9 @@ import (
 	"io"
 	"sync"
 
-	pb "github.com/micro-community/micro/v3/internal/upstream/gmicro/agent/proto"
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/client"
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/model"
+	pb "github.com/micro-community/micro/v6/internal/upstream/gmicro/agent/proto"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/client"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/model"
 )
 
 // Client calls a registered agent. Use WithSession to select a conversation.

@@ -17,7 +17,7 @@ import (
 	"net"
 	"testing"
 
-	"github.com/micro-community/micro/v3/service/network/transport"
+	"github.com/micro-community/micro/v6/service/network/transport"
 )
 
 func expectedPort(t *testing.T, expected string, lsn transport.Listener) {

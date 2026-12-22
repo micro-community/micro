@@ -3,7 +3,7 @@ package client
 import (
 	"context"
 
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/registry"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/registry"
 )
 
 // CallFunc represents the individual call func.

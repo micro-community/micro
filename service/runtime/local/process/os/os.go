@@ -26,7 +26,7 @@ import (
 	"strings"
 	"syscall"
 
-	"github.com/micro-community/micro/v3/service/runtime/local/process"
+	"github.com/micro-community/micro/v6/service/runtime/local/process"
 )
 
 func (p *Process) Exec(exe *process.Binary) error {

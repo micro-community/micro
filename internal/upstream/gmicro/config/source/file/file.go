@@ -6,7 +6,7 @@ import (
 	"io/fs"
 	"os"
 
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/config/source"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/config/source"
 )
 
 type file struct {

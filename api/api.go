@@ -2,8 +2,8 @@
 package api
 
 import (
-	"github.com/micro-community/micro/v3/server"
-	legacy "github.com/micro-community/micro/v3/service/api"
+	"github.com/micro-community/micro/v6/server"
+	legacy "github.com/micro-community/micro/v6/service/api"
 )
 
 // Endpoint describes an HTTP mapping for an RPC endpoint.

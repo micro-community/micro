@@ -11,7 +11,7 @@
 //
 // Usage (local):
 //
-//	import _ "github.com/micro-community/micro/v3/internal/upstream/gmicro/model/ollama"
+//	import _ "github.com/micro-community/micro/v6/internal/upstream/gmicro/model/ollama"
 //
 //	m := model.New("ollama",
 //	    model.WithBaseURL("http://localhost:11434"),
@@ -37,7 +37,7 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/model"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/model"
 )
 
 func init() {

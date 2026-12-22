@@ -1,15 +1,15 @@
 package client
 
 import (
-	compatv3 "github.com/micro-community/micro/v3/compat/v3"
+	compatv3 "github.com/micro-community/micro/v6/compat/v3"
 	"io"
 	"sync"
 
-	publicclient "github.com/micro-community/micro/v3/client"
-	pb "github.com/micro-community/micro/v3/proto/runtime"
-	legacyclient "github.com/micro-community/micro/v3/service/client"
-	"github.com/micro-community/micro/v3/service/context"
-	"github.com/micro-community/micro/v3/service/runtime"
+	publicclient "github.com/micro-community/micro/v6/client"
+	pb "github.com/micro-community/micro/v6/proto/runtime"
+	legacyclient "github.com/micro-community/micro/v6/service/client"
+	"github.com/micro-community/micro/v6/service/context"
+	"github.com/micro-community/micro/v6/service/runtime"
 )
 
 type svc struct {

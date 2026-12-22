@@ -3,7 +3,7 @@
 
 package events
 
-import upstream "github.com/micro-community/micro/v3/internal/upstream/gmicro/events"
+import upstream "github.com/micro-community/micro/v6/internal/upstream/gmicro/events"
 
 type AckFunc = upstream.AckFunc
 type Backup = upstream.Backup

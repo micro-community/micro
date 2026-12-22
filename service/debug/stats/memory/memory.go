@@ -19,8 +19,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/micro-community/micro/v3/service/debug/stats"
-	"github.com/micro-community/micro/v3/util/ring"
+	"github.com/micro-community/micro/v6/service/debug/stats"
+	"github.com/micro-community/micro/v6/util/ring"
 )
 
 type memoryStats struct {

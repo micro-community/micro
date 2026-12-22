@@ -23,8 +23,8 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/micro-community/micro/v3/service/api/resolver"
-	"github.com/micro-community/micro/v3/service/logger"
+	"github.com/micro-community/micro/v6/service/api/resolver"
+	"github.com/micro-community/micro/v6/service/logger"
 	"golang.org/x/net/publicsuffix"
 )
 

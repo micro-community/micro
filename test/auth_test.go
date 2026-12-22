@@ -11,8 +11,8 @@ import (
 	"time"
 
 	"github.com/bytedance/sonic"
-	"github.com/micro-community/micro/v3/client/cli/namespace"
-	"github.com/micro-community/micro/v3/util/config"
+	"github.com/micro-community/micro/v6/client/cli/namespace"
+	"github.com/micro-community/micro/v6/util/config"
 )
 
 // Test no default account generation in non-default namespaces

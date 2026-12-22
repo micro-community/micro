@@ -19,7 +19,7 @@ import (
 	"crypto/tls"
 	"time"
 
-	"github.com/micro-community/micro/v3/util/codec"
+	"github.com/micro-community/micro/v6/util/codec"
 )
 
 type Options struct {

@@ -6,7 +6,7 @@ empty :=
 space := $(empty) $(empty)
 GIT_COMMIT=$(shell git rev-parse --short HEAD 2>/dev/null || echo unknown)
 GIT_TAG=$(shell git describe --abbrev=0 --tags --always --match "v*" 2>/dev/null || echo dev)
-GIT_IMPORT=github.com/micro-community/micro/v3/cmd
+GIT_IMPORT=github.com/micro-community/micro/v6/cmd
 export CGO_ENABLED=0
 BUILD_DATE=$(shell date +%s)
 LDFLAGS=-X $(GIT_IMPORT).BuildDate=$(BUILD_DATE) -X $(GIT_IMPORT).GitCommit=$(GIT_COMMIT) -X $(GIT_IMPORT).GitTag=$(GIT_TAG)

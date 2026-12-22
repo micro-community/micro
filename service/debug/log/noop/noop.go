@@ -15,7 +15,7 @@
 package noop
 
 import (
-	"github.com/micro-community/micro/v3/service/debug/log"
+	"github.com/micro-community/micro/v6/service/debug/log"
 )
 
 type noop struct{}

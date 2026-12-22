@@ -5,7 +5,7 @@ import (
 	"reflect"
 	"strings"
 
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/registry"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/registry"
 )
 
 func extractValue(v reflect.Type, d int) *registry.Value {

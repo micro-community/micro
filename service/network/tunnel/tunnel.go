@@ -19,7 +19,7 @@ import (
 	"errors"
 	"time"
 
-	"github.com/micro-community/micro/v3/service/network/transport"
+	"github.com/micro-community/micro/v6/service/network/transport"
 )
 
 const (

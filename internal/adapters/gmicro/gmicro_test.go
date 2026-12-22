@@ -7,17 +7,17 @@ import (
 	"testing"
 	"time"
 
-	"github.com/micro-community/micro/v3/internal/adapters/gmicro"
-	v6registry "github.com/micro-community/micro/v3/internal/upstream/gmicro/registry"
-	myclient "github.com/micro-community/micro/v3/service/client"
-	legacyclient "github.com/micro-community/micro/v3/service/client/grpc"
-	mymetadata "github.com/micro-community/micro/v3/service/context/metadata"
-	mytransport "github.com/micro-community/micro/v3/service/network/transport/http"
-	myregmem "github.com/micro-community/micro/v3/service/registry/memory"
-	myrouter "github.com/micro-community/micro/v3/service/router"
-	regRouter "github.com/micro-community/micro/v3/service/router/registry"
-	myserver "github.com/micro-community/micro/v3/service/server"
-	legacyserver "github.com/micro-community/micro/v3/service/server/grpc"
+	"github.com/micro-community/micro/v6/internal/adapters/gmicro"
+	v6registry "github.com/micro-community/micro/v6/internal/upstream/gmicro/registry"
+	myclient "github.com/micro-community/micro/v6/service/client"
+	legacyclient "github.com/micro-community/micro/v6/service/client/grpc"
+	mymetadata "github.com/micro-community/micro/v6/service/context/metadata"
+	mytransport "github.com/micro-community/micro/v6/service/network/transport/http"
+	myregmem "github.com/micro-community/micro/v6/service/registry/memory"
+	myrouter "github.com/micro-community/micro/v6/service/router"
+	regRouter "github.com/micro-community/micro/v6/service/router/registry"
+	myserver "github.com/micro-community/micro/v6/service/server"
+	legacyserver "github.com/micro-community/micro/v6/service/server/grpc"
 )
 
 type HelloReq struct {

@@ -16,8 +16,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/micro-community/micro/v3/client/cli/namespace"
-	"github.com/micro-community/micro/v3/util/user"
+	"github.com/micro-community/micro/v6/client/cli/namespace"
+	"github.com/micro-community/micro/v6/util/user"
 )
 
 const (

@@ -3,12 +3,12 @@ package v3
 import (
 	"context"
 
-	publicclient "github.com/micro-community/micro/v3/client"
-	publiccodec "github.com/micro-community/micro/v3/codec"
-	publicbytes "github.com/micro-community/micro/v3/codec/bytes"
-	legacyclient "github.com/micro-community/micro/v3/service/client"
-	legacycodec "github.com/micro-community/micro/v3/util/codec"
-	legacybytes "github.com/micro-community/micro/v3/util/codec/bytes"
+	publicclient "github.com/micro-community/micro/v6/client"
+	publiccodec "github.com/micro-community/micro/v6/codec"
+	publicbytes "github.com/micro-community/micro/v6/codec/bytes"
+	legacyclient "github.com/micro-community/micro/v6/service/client"
+	legacycodec "github.com/micro-community/micro/v6/util/codec"
+	legacybytes "github.com/micro-community/micro/v6/util/codec/bytes"
 )
 
 // WrapClient exposes a legacy v3 client through the public v6 client interface.

@@ -3,7 +3,7 @@
 
 package groq
 
-import upstream "github.com/micro-community/micro/v3/internal/upstream/gmicro/model/groq"
+import upstream "github.com/micro-community/micro/v6/internal/upstream/gmicro/model/groq"
 
 type Provider = upstream.Provider
 

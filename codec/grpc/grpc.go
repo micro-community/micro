@@ -9,8 +9,8 @@ import (
 	"strings"
 
 	"github.com/golang/protobuf/proto"
-	"github.com/micro-community/micro/v3/codec"
-	"github.com/micro-community/micro/v3/transport/headers"
+	"github.com/micro-community/micro/v6/codec"
+	"github.com/micro-community/micro/v6/transport/headers"
 )
 
 type Codec struct {

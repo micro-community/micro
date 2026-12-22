@@ -19,7 +19,7 @@ import (
 	gosync "sync"
 	"time"
 
-	"github.com/micro-community/micro/v3/util/sync"
+	"github.com/micro-community/micro/v6/util/sync"
 )
 
 type memorySync struct {

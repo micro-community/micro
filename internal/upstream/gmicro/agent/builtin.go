@@ -11,11 +11,11 @@ import (
 	"strings"
 	"time"
 
-	codecBytes "github.com/micro-community/micro/v3/codec/bytes"
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/gateway/a2a"
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/model"
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/store"
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/wrapper/x402"
+	codecBytes "github.com/micro-community/micro/v6/codec/bytes"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/gateway/a2a"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/model"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/store"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/wrapper/x402"
 )
 
 // Built-in agent tools. These are not service endpoints — they are

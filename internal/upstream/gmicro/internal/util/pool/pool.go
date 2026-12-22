@@ -4,7 +4,7 @@ package pool
 import (
 	"time"
 
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/transport"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/transport"
 )
 
 // Pool is an interface for connection pooling.

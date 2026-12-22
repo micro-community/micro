@@ -8,8 +8,8 @@ import (
 	"testing"
 
 	"github.com/gofrs/uuid"
-	"github.com/micro-community/micro/v3/service/store"
-	"github.com/micro-community/micro/v3/service/store/file"
+	"github.com/micro-community/micro/v6/service/store"
+	"github.com/micro-community/micro/v6/service/store/file"
 )
 
 func newTestStore(t *testing.T) store.Store {

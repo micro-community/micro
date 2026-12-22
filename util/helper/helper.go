@@ -10,7 +10,7 @@ import (
 	"os"
 	"strings"
 
-	"github.com/micro-community/micro/v3/metadata"
+	"github.com/micro-community/micro/v6/metadata"
 	"github.com/urfave/cli/v2"
 )
 

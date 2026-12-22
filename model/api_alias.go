@@ -3,7 +3,7 @@
 
 package model
 
-import upstream "github.com/micro-community/micro/v3/internal/upstream/gmicro/model"
+import upstream "github.com/micro-community/micro/v6/internal/upstream/gmicro/model"
 
 type Answer = upstream.Answer
 type Capabilities = upstream.Capabilities

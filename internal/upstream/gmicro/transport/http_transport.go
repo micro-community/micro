@@ -6,10 +6,10 @@ import (
 	"net"
 	"net/http"
 
-	maddr "github.com/micro-community/micro/v3/internal/upstream/gmicro/internal/util/addr"
-	mnet "github.com/micro-community/micro/v3/internal/upstream/gmicro/internal/util/net"
-	mls "github.com/micro-community/micro/v3/internal/upstream/gmicro/internal/util/tls"
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/logger"
+	maddr "github.com/micro-community/micro/v6/internal/upstream/gmicro/internal/util/addr"
+	mnet "github.com/micro-community/micro/v6/internal/upstream/gmicro/internal/util/net"
+	mls "github.com/micro-community/micro/v6/internal/upstream/gmicro/internal/util/tls"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/logger"
 )
 
 type httpTransport struct {

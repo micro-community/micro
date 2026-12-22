@@ -22,7 +22,7 @@ import (
 	"net/url"
 
 	"github.com/bytedance/sonic"
-	"github.com/micro-community/micro/v3/service/network/resolver"
+	"github.com/micro-community/micro/v6/service/network/resolver"
 )
 
 // Resolver is a HTTP network resolver

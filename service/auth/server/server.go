@@ -1,15 +1,15 @@
 package server
 
 import (
-	compatv3 "github.com/micro-community/micro/v3/compat/v3"
-	pb "github.com/micro-community/micro/v3/proto/auth"
-	"github.com/micro-community/micro/v3/service"
-	"github.com/micro-community/micro/v3/service/auth"
-	"github.com/micro-community/micro/v3/service/auth/handler"
-	"github.com/micro-community/micro/v3/service/logger"
-	"github.com/micro-community/micro/v3/service/store"
-	"github.com/micro-community/micro/v3/util/auth/token"
-	"github.com/micro-community/micro/v3/util/auth/token/jwt"
+	compatv3 "github.com/micro-community/micro/v6/compat/v3"
+	pb "github.com/micro-community/micro/v6/proto/auth"
+	"github.com/micro-community/micro/v6/service"
+	"github.com/micro-community/micro/v6/service/auth"
+	"github.com/micro-community/micro/v6/service/auth/handler"
+	"github.com/micro-community/micro/v6/service/logger"
+	"github.com/micro-community/micro/v6/service/store"
+	"github.com/micro-community/micro/v6/util/auth/token"
+	"github.com/micro-community/micro/v6/util/auth/token/jwt"
 	"github.com/urfave/cli/v2"
 )
 

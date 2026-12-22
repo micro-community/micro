@@ -13,7 +13,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/registry"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/registry"
 )
 
 // Field describes one request or response field of an endpoint.

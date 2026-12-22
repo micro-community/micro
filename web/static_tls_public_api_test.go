@@ -11,8 +11,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/micro-community/micro/v3/registry"
-	"github.com/micro-community/micro/v3/web"
+	"github.com/micro-community/micro/v6/registry"
+	"github.com/micro-community/micro/v6/web"
 )
 
 func webServiceAddress(t *testing.T, reg registry.Registry, name string) string {

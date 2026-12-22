@@ -25,7 +25,7 @@ import (
 
 	"encoding/json"
 
-	"github.com/micro-community/micro/v3/service/logger"
+	"github.com/micro-community/micro/v6/service/logger"
 )
 
 // Request is used to construct a http request for the k8s API.

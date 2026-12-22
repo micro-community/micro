@@ -1,9 +1,9 @@
 package server
 
 import (
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/broker"
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/transport"
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/transport/headers"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/broker"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/transport"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/transport/headers"
 )
 
 // event is a broker event we handle on the server transport.

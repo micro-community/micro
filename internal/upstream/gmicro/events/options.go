@@ -3,7 +3,7 @@ package events
 import (
 	"time"
 
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/store"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/store"
 )
 
 type Options struct {

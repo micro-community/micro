@@ -4,8 +4,8 @@ import (
 	"context"
 	"fmt"
 
-	agentpb "github.com/micro-community/micro/v3/agent/proto"
-	legacyserver "github.com/micro-community/micro/v3/service/server"
+	agentpb "github.com/micro-community/micro/v6/agent/proto"
+	legacyserver "github.com/micro-community/micro/v6/service/server"
 )
 
 // RegisterAgentHandler registers a public AgentHandler on a legacy server,

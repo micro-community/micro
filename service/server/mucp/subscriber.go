@@ -20,10 +20,10 @@ import (
 	"fmt"
 	"reflect"
 
-	"github.com/micro-community/micro/v3/service/broker"
-	"github.com/micro-community/micro/v3/service/network/transport"
-	"github.com/micro-community/micro/v3/service/registry"
-	"github.com/micro-community/micro/v3/service/server"
+	"github.com/micro-community/micro/v6/service/broker"
+	"github.com/micro-community/micro/v6/service/network/transport"
+	"github.com/micro-community/micro/v6/service/registry"
+	"github.com/micro-community/micro/v6/service/server"
 )
 
 const (

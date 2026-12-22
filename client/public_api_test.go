@@ -5,12 +5,12 @@ import (
 	"testing"
 	"time"
 
-	"github.com/micro-community/micro/v3/broker"
-	"github.com/micro-community/micro/v3/client"
-	"github.com/micro-community/micro/v3/metadata"
-	"github.com/micro-community/micro/v3/registry"
-	"github.com/micro-community/micro/v3/selector"
-	"github.com/micro-community/micro/v3/server"
+	"github.com/micro-community/micro/v6/broker"
+	"github.com/micro-community/micro/v6/client"
+	"github.com/micro-community/micro/v6/metadata"
+	"github.com/micro-community/micro/v6/registry"
+	"github.com/micro-community/micro/v6/selector"
+	"github.com/micro-community/micro/v6/server"
 )
 
 type PublicHelloRequest struct {

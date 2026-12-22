@@ -5,14 +5,14 @@ import (
 	"testing"
 	"time"
 
-	agentpb "github.com/micro-community/micro/v3/agent/proto"
-	"github.com/micro-community/micro/v3/client"
-	compatv3 "github.com/micro-community/micro/v3/compat/v3"
-	legacyclient "github.com/micro-community/micro/v3/service/client"
-	legacymucpclient "github.com/micro-community/micro/v3/service/client/mucp"
-	legacytransport "github.com/micro-community/micro/v3/service/network/transport/http"
-	legacyserver "github.com/micro-community/micro/v3/service/server"
-	legacymucp "github.com/micro-community/micro/v3/service/server/mucp"
+	agentpb "github.com/micro-community/micro/v6/agent/proto"
+	"github.com/micro-community/micro/v6/client"
+	compatv3 "github.com/micro-community/micro/v6/compat/v3"
+	legacyclient "github.com/micro-community/micro/v6/service/client"
+	legacymucpclient "github.com/micro-community/micro/v6/service/client/mucp"
+	legacytransport "github.com/micro-community/micro/v6/service/network/transport/http"
+	legacyserver "github.com/micro-community/micro/v6/service/server"
+	legacymucp "github.com/micro-community/micro/v6/service/server/mucp"
 )
 
 type compatAgentStreamHandler struct{}

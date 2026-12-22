@@ -10,7 +10,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 //
-// Original source: github.com/micro-community/micro/v3/router/watcher.go
+// Original source: github.com/micro-community/micro/v6/router/watcher.go
 
 package router
 

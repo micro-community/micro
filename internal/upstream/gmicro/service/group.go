@@ -6,8 +6,8 @@ import (
 	"os/signal"
 	"sync"
 
-	signalutil "github.com/micro-community/micro/v3/internal/upstream/gmicro/internal/util/signal"
-	log "github.com/micro-community/micro/v3/internal/upstream/gmicro/logger"
+	signalutil "github.com/micro-community/micro/v6/internal/upstream/gmicro/internal/util/signal"
+	log "github.com/micro-community/micro/v6/internal/upstream/gmicro/logger"
 )
 
 // Group runs multiple services in a single binary with shared

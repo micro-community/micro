@@ -15,7 +15,7 @@ import (
 
 	"github.com/bytedance/sonic"
 	"github.com/gorilla/handlers"
-	pb "github.com/micro-community/micro/v3/cmd/usage/proto"
+	pb "github.com/micro-community/micro/v6/cmd/usage/proto"
 	bolt "go.etcd.io/bbolt"
 	"google.golang.org/protobuf/proto"
 )

@@ -4,7 +4,7 @@ import (
 	"errors"
 	"net/http"
 
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/selector"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/selector"
 )
 
 type roundTripper struct {

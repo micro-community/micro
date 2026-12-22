@@ -25,9 +25,9 @@ import (
 	"time"
 
 	"github.com/google/uuid"
-	"github.com/micro-community/micro/v3/service/broker"
-	maddr "github.com/micro-community/micro/v3/util/addr"
-	mnet "github.com/micro-community/micro/v3/util/net"
+	"github.com/micro-community/micro/v6/service/broker"
+	maddr "github.com/micro-community/micro/v6/util/addr"
+	mnet "github.com/micro-community/micro/v6/util/net"
 )
 
 type memoryBroker struct {

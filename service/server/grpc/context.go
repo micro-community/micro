@@ -19,7 +19,7 @@ package grpc
 import (
 	"context"
 
-	"github.com/micro-community/micro/v3/service/server"
+	"github.com/micro-community/micro/v6/service/server"
 )
 
 func setServerOption(k, v interface{}) server.Option {

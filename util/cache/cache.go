@@ -7,8 +7,8 @@ import (
 	"time"
 
 	"github.com/bytedance/sonic"
-	"github.com/micro-community/micro/v3/client"
-	"github.com/micro-community/micro/v3/metadata"
+	"github.com/micro-community/micro/v6/client"
+	"github.com/micro-community/micro/v6/metadata"
 	cache "github.com/patrickmn/go-cache"
 )
 

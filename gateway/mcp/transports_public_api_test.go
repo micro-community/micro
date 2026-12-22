@@ -16,13 +16,13 @@ import (
 	"time"
 
 	"github.com/gorilla/websocket"
-	"github.com/micro-community/micro/v3/auth"
-	"github.com/micro-community/micro/v3/broker"
-	"github.com/micro-community/micro/v3/client"
-	"github.com/micro-community/micro/v3/gateway/mcp"
-	"github.com/micro-community/micro/v3/registry"
-	"github.com/micro-community/micro/v3/selector"
-	"github.com/micro-community/micro/v3/server"
+	"github.com/micro-community/micro/v6/auth"
+	"github.com/micro-community/micro/v6/broker"
+	"github.com/micro-community/micro/v6/client"
+	"github.com/micro-community/micro/v6/gateway/mcp"
+	"github.com/micro-community/micro/v6/registry"
+	"github.com/micro-community/micro/v6/selector"
+	"github.com/micro-community/micro/v6/server"
 )
 
 type MCPControlGreeter struct{}

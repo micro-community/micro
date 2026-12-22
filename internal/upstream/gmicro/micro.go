@@ -5,13 +5,13 @@ import (
 	"context"
 	"time"
 
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/agent"
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/client"
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/model"
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/server"
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/service"
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/store"
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/wrapper/x402"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/agent"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/client"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/model"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/server"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/service"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/store"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/wrapper/x402"
 	"go.opentelemetry.io/otel/trace"
 )
 

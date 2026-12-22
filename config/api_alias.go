@@ -3,7 +3,7 @@
 
 package config
 
-import upstream "github.com/micro-community/micro/v3/internal/upstream/gmicro/config"
+import upstream "github.com/micro-community/micro/v6/internal/upstream/gmicro/config"
 
 type Config = upstream.Config
 type Option = upstream.Option

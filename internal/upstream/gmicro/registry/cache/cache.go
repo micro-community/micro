@@ -9,9 +9,9 @@ import (
 
 	"golang.org/x/sync/singleflight"
 
-	util "github.com/micro-community/micro/v3/internal/upstream/gmicro/internal/util/registry"
-	log "github.com/micro-community/micro/v3/internal/upstream/gmicro/logger"
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/registry"
+	util "github.com/micro-community/micro/v6/internal/upstream/gmicro/internal/util/registry"
+	log "github.com/micro-community/micro/v6/internal/upstream/gmicro/logger"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/registry"
 )
 
 // Cache is the registry cache interface.

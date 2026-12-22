@@ -5,7 +5,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/micro-community/micro/v3/util/user"
+	"github.com/micro-community/micro/v6/util/user"
 	"github.com/nightlyone/lockfile"
 )
 

@@ -19,9 +19,9 @@ package mucp
 import (
 	"bytes"
 
-	"github.com/micro-community/micro/v3/service/network/transport"
-	"github.com/micro-community/micro/v3/util/buf"
-	"github.com/micro-community/micro/v3/util/codec"
+	"github.com/micro-community/micro/v6/service/network/transport"
+	"github.com/micro-community/micro/v6/util/buf"
+	"github.com/micro-community/micro/v6/util/codec"
 )
 
 type rpcRequest struct {

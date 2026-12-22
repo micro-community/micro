@@ -10,10 +10,10 @@ import (
 
 	"encoding/json"
 
-	"github.com/micro-community/micro/v3/client/cli/util"
-	"github.com/micro-community/micro/v3/cmd"
-	"github.com/micro-community/micro/v3/service/client"
-	"github.com/micro-community/micro/v3/service/context"
+	"github.com/micro-community/micro/v6/client/cli/util"
+	"github.com/micro-community/micro/v6/cmd"
+	"github.com/micro-community/micro/v6/service/client"
+	"github.com/micro-community/micro/v6/service/context"
 	"github.com/olekukonko/tablewriter"
 	"github.com/urfave/cli/v2"
 )

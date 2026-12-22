@@ -1,10 +1,10 @@
 package client
 
 import (
-	publicclient "github.com/micro-community/micro/v3/client"
-	pb "github.com/micro-community/micro/v3/proto/router"
-	"github.com/micro-community/micro/v3/service/context"
-	"github.com/micro-community/micro/v3/service/router"
+	publicclient "github.com/micro-community/micro/v6/client"
+	pb "github.com/micro-community/micro/v6/proto/router"
+	"github.com/micro-community/micro/v6/service/context"
+	"github.com/micro-community/micro/v6/service/router"
 )
 
 type table struct {

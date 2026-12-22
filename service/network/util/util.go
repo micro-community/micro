@@ -1,10 +1,10 @@
 package util
 
 import (
-	pb "github.com/micro-community/micro/v3/proto/network"
-	rtrPb "github.com/micro-community/micro/v3/proto/router"
-	"github.com/micro-community/micro/v3/service/network"
-	"github.com/micro-community/micro/v3/service/router"
+	pb "github.com/micro-community/micro/v6/proto/network"
+	rtrPb "github.com/micro-community/micro/v6/proto/router"
+	"github.com/micro-community/micro/v6/service/network"
+	"github.com/micro-community/micro/v6/service/router"
 )
 
 // PeersToProto returns node peers graph encoded into protobuf

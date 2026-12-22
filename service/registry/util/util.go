@@ -1,8 +1,8 @@
 package util
 
 import (
-	pb "github.com/micro-community/micro/v3/proto/registry"
-	"github.com/micro-community/micro/v3/service/registry"
+	pb "github.com/micro-community/micro/v6/proto/registry"
+	"github.com/micro-community/micro/v6/service/registry"
 )
 
 func values(v []*registry.Value) []*pb.Value {

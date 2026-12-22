@@ -4,7 +4,7 @@ import (
 	"fmt"
 
 	"github.com/getkin/kin-openapi/openapi3"
-	"github.com/micro-community/micro/v3/service/logger"
+	"github.com/micro-community/micro/v6/service/logger"
 	descriptor "google.golang.org/protobuf/types/descriptorpb"
 )
 

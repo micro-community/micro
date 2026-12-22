@@ -5,15 +5,15 @@ import (
 	"testing"
 	"time"
 
-	"github.com/micro-community/micro/v3/client"
-	publicbytes "github.com/micro-community/micro/v3/codec/bytes"
-	compatv3 "github.com/micro-community/micro/v3/compat/v3"
-	pb "github.com/micro-community/micro/v3/proto/alert"
-	legacyclient "github.com/micro-community/micro/v3/service/client"
-	legacymucpclient "github.com/micro-community/micro/v3/service/client/mucp"
-	legacytransport "github.com/micro-community/micro/v3/service/network/transport/http"
-	legacyserver "github.com/micro-community/micro/v3/service/server"
-	legacymucp "github.com/micro-community/micro/v3/service/server/mucp"
+	"github.com/micro-community/micro/v6/client"
+	publicbytes "github.com/micro-community/micro/v6/codec/bytes"
+	compatv3 "github.com/micro-community/micro/v6/compat/v3"
+	pb "github.com/micro-community/micro/v6/proto/alert"
+	legacyclient "github.com/micro-community/micro/v6/service/client"
+	legacymucpclient "github.com/micro-community/micro/v6/service/client/mucp"
+	legacytransport "github.com/micro-community/micro/v6/service/network/transport/http"
+	legacyserver "github.com/micro-community/micro/v6/service/server"
+	legacymucp "github.com/micro-community/micro/v6/service/server/mucp"
 )
 
 type compatAlertHandler struct{}

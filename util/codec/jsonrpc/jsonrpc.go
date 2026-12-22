@@ -21,7 +21,7 @@ import (
 	"io"
 
 	"github.com/bytedance/sonic"
-	"github.com/micro-community/micro/v3/util/codec"
+	"github.com/micro-community/micro/v6/util/codec"
 )
 
 type jsonCodec struct {

@@ -3,7 +3,7 @@ package config
 import (
 	"time"
 
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/config/reader"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/config/reader"
 )
 
 type value struct{}

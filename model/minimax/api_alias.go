@@ -3,7 +3,7 @@
 
 package minimax
 
-import upstream "github.com/micro-community/micro/v3/internal/upstream/gmicro/model/minimax"
+import upstream "github.com/micro-community/micro/v6/internal/upstream/gmicro/model/minimax"
 
 type Provider = upstream.Provider
 

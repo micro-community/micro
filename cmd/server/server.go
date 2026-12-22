@@ -7,10 +7,10 @@ import (
 	"strings"
 	"syscall"
 
-	"github.com/micro-community/micro/v3/cmd"
-	"github.com/micro-community/micro/v3/service/auth"
-	"github.com/micro-community/micro/v3/service/logger"
-	"github.com/micro-community/micro/v3/service/runtime"
+	"github.com/micro-community/micro/v6/cmd"
+	"github.com/micro-community/micro/v6/service/auth"
+	"github.com/micro-community/micro/v6/service/logger"
+	"github.com/micro-community/micro/v6/service/runtime"
 
 	"github.com/urfave/cli/v2"
 )

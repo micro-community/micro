@@ -7,10 +7,10 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/logger"
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/metadata"
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/registry"
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/selector"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/logger"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/metadata"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/registry"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/selector"
 )
 
 // Write sets the status and body on a http ResponseWriter.

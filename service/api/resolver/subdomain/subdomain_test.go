@@ -21,7 +21,7 @@ import (
 	"net/url"
 	"testing"
 
-	"github.com/micro-community/micro/v3/service/api/resolver/vpath"
+	"github.com/micro-community/micro/v6/service/api/resolver/vpath"
 
 	"github.com/stretchr/testify/assert"
 )

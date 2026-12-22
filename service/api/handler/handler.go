@@ -21,10 +21,10 @@ import (
 	"context"
 	"net/http"
 
-	"github.com/micro-community/micro/v3/proto/api"
-	"github.com/micro-community/micro/v3/service/api/auth"
-	"github.com/micro-community/micro/v3/service/errors"
-	"github.com/micro-community/micro/v3/util/auth/namespace"
+	"github.com/micro-community/micro/v6/proto/api"
+	"github.com/micro-community/micro/v6/service/api/auth"
+	"github.com/micro-community/micro/v6/service/errors"
+	"github.com/micro-community/micro/v6/util/auth/namespace"
 )
 
 // Handler represents a HTTP handler that manages a request

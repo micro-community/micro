@@ -10,7 +10,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 //
-// Original source: github.com/micro-community/micro/v3/service/network/mucp/mucp.go
+// Original source: github.com/micro-community/micro/v6/service/network/mucp/mucp.go
 
 package mucp
 
@@ -24,22 +24,22 @@ import (
 	"sync"
 	"time"
 
-	"github.com/micro-community/micro/v3/service/client"
-	cmucp "github.com/micro-community/micro/v3/service/client/mucp"
-	"github.com/micro-community/micro/v3/service/logger"
-	"github.com/micro-community/micro/v3/service/network"
-	pb "github.com/micro-community/micro/v3/service/network/mucp/proto"
-	"github.com/micro-community/micro/v3/service/network/resolver/dns"
-	"github.com/micro-community/micro/v3/service/network/transport"
-	"github.com/micro-community/micro/v3/service/network/tunnel"
-	bun "github.com/micro-community/micro/v3/service/network/tunnel/broker"
-	tun "github.com/micro-community/micro/v3/service/network/tunnel/transport"
-	"github.com/micro-community/micro/v3/service/proxy"
-	"github.com/micro-community/micro/v3/service/registry/noop"
-	"github.com/micro-community/micro/v3/service/router"
-	"github.com/micro-community/micro/v3/service/server"
-	smucp "github.com/micro-community/micro/v3/service/server/mucp"
-	"github.com/micro-community/micro/v3/util/backoff"
+	"github.com/micro-community/micro/v6/service/client"
+	cmucp "github.com/micro-community/micro/v6/service/client/mucp"
+	"github.com/micro-community/micro/v6/service/logger"
+	"github.com/micro-community/micro/v6/service/network"
+	pb "github.com/micro-community/micro/v6/service/network/mucp/proto"
+	"github.com/micro-community/micro/v6/service/network/resolver/dns"
+	"github.com/micro-community/micro/v6/service/network/transport"
+	"github.com/micro-community/micro/v6/service/network/tunnel"
+	bun "github.com/micro-community/micro/v6/service/network/tunnel/broker"
+	tun "github.com/micro-community/micro/v6/service/network/tunnel/transport"
+	"github.com/micro-community/micro/v6/service/proxy"
+	"github.com/micro-community/micro/v6/service/registry/noop"
+	"github.com/micro-community/micro/v6/service/router"
+	"github.com/micro-community/micro/v6/service/server"
+	smucp "github.com/micro-community/micro/v6/service/server/mucp"
+	"github.com/micro-community/micro/v6/util/backoff"
 	"google.golang.org/protobuf/proto"
 )
 

@@ -18,8 +18,8 @@ package memory
 import (
 	"fmt"
 
-	"github.com/micro-community/micro/v3/service/debug/log"
-	"github.com/micro-community/micro/v3/util/ring"
+	"github.com/micro-community/micro/v6/service/debug/log"
+	"github.com/micro-community/micro/v6/util/ring"
 )
 
 // memoryLog is default micro log

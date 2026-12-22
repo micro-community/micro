@@ -163,7 +163,7 @@ const file_proto_errors_errors_proto_rawDesc = "" +
 	"\x06domain\x18\x06 \x01(\tR\x06domain\"3\n" +
 	"\n" +
 	"MultiError\x12%\n" +
-	"\x06errors\x18\x01 \x03(\v2\r.errors.ErrorR\x06errorsB9Z7github.com/micro-community/micro/v3/proto/errors;errorsb\x06proto3"
+	"\x06errors\x18\x01 \x03(\v2\r.errors.ErrorR\x06errorsB9Z7github.com/micro-community/micro/v6/proto/errors;errorsb\x06proto3"
 
 var (
 	file_proto_errors_errors_proto_rawDescOnce sync.Once

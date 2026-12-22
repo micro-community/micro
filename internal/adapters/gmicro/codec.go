@@ -3,8 +3,8 @@ package gmicro
 import (
 	"io"
 
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/codec"
-	mycodec "github.com/micro-community/micro/v3/util/codec"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/codec"
+	mycodec "github.com/micro-community/micro/v6/util/codec"
 )
 
 func toV6Message(m *mycodec.Message) *codec.Message {

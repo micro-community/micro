@@ -31,7 +31,7 @@ import (
 
 	"github.com/bytedance/sonic"
 
-	dlog "github.com/micro-community/micro/v3/service/debug/log"
+	dlog "github.com/micro-community/micro/v6/service/debug/log"
 )
 
 var DefaultLogger Logger

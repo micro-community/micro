@@ -22,7 +22,7 @@ import (
 	"time"
 
 	"github.com/bytedance/sonic"
-	"github.com/micro-community/micro/v3/service/store"
+	"github.com/micro-community/micro/v6/service/store"
 	bolt "go.etcd.io/bbolt"
 )
 

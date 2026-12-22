@@ -3,7 +3,7 @@
 
 package together
 
-import upstream "github.com/micro-community/micro/v3/internal/upstream/gmicro/model/together"
+import upstream "github.com/micro-community/micro/v6/internal/upstream/gmicro/model/together"
 
 type Provider = upstream.Provider
 

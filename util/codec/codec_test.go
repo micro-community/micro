@@ -18,14 +18,14 @@ import (
 	"io"
 	"testing"
 
-	"github.com/micro-community/micro/v3/util/codec"
-	"github.com/micro-community/micro/v3/util/codec/bytes"
-	"github.com/micro-community/micro/v3/util/codec/grpc"
-	"github.com/micro-community/micro/v3/util/codec/json"
-	"github.com/micro-community/micro/v3/util/codec/jsonrpc"
-	"github.com/micro-community/micro/v3/util/codec/proto"
-	"github.com/micro-community/micro/v3/util/codec/protorpc"
-	"github.com/micro-community/micro/v3/util/codec/text"
+	"github.com/micro-community/micro/v6/util/codec"
+	"github.com/micro-community/micro/v6/util/codec/bytes"
+	"github.com/micro-community/micro/v6/util/codec/grpc"
+	"github.com/micro-community/micro/v6/util/codec/json"
+	"github.com/micro-community/micro/v6/util/codec/jsonrpc"
+	"github.com/micro-community/micro/v6/util/codec/proto"
+	"github.com/micro-community/micro/v6/util/codec/protorpc"
+	"github.com/micro-community/micro/v6/util/codec/text"
 )
 
 type testRWC struct{}

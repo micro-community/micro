@@ -3,7 +3,7 @@
 
 package store
 
-import upstream "github.com/micro-community/micro/v3/internal/upstream/gmicro/store"
+import upstream "github.com/micro-community/micro/v6/internal/upstream/gmicro/store"
 
 type DeleteOption = upstream.DeleteOption
 type DeleteOptions = upstream.DeleteOptions

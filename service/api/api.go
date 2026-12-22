@@ -26,17 +26,17 @@ import (
 
 	"github.com/bytedance/sonic"
 	jsonpatch "github.com/evanphx/json-patch/v5"
-	"github.com/micro-community/micro/v3/service/registry"
-	"github.com/micro-community/micro/v3/service/server"
+	"github.com/micro-community/micro/v6/service/registry"
+	"github.com/micro-community/micro/v6/service/server"
 
-	"github.com/micro-community/micro/v3/service/api/resolver"
-	"github.com/micro-community/micro/v3/service/context/metadata"
-	"github.com/micro-community/micro/v3/util/acme"
-	"github.com/micro-community/micro/v3/util/codec"
-	"github.com/micro-community/micro/v3/util/codec/bytes"
-	"github.com/micro-community/micro/v3/util/codec/jsonrpc"
-	"github.com/micro-community/micro/v3/util/codec/protorpc"
-	"github.com/micro-community/micro/v3/util/qson"
+	"github.com/micro-community/micro/v6/service/api/resolver"
+	"github.com/micro-community/micro/v6/service/context/metadata"
+	"github.com/micro-community/micro/v6/util/acme"
+	"github.com/micro-community/micro/v6/util/codec"
+	"github.com/micro-community/micro/v6/util/codec/bytes"
+	"github.com/micro-community/micro/v6/util/codec/jsonrpc"
+	"github.com/micro-community/micro/v6/util/codec/protorpc"
+	"github.com/micro-community/micro/v6/util/qson"
 	"github.com/oxtoacart/bpool"
 )
 

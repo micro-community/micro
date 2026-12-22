@@ -18,7 +18,7 @@ import (
 	"bytes"
 	"testing"
 
-	"github.com/micro-community/micro/v3/service/runtime"
+	"github.com/micro-community/micro/v6/service/runtime"
 )
 
 func TestTemplates(t *testing.T) {

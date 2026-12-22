@@ -14,9 +14,9 @@ import (
 
 import (
 	context "context"
-	api "github.com/micro-community/micro/v3/api"
-	client "github.com/micro-community/micro/v3/client"
-	server "github.com/micro-community/micro/v3/server"
+	api "github.com/micro-community/micro/v6/api"
+	client "github.com/micro-community/micro/v6/client"
+	server "github.com/micro-community/micro/v6/server"
 )
 
 // Reference imports to suppress errors if they are not otherwise used.

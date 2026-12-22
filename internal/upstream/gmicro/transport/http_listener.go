@@ -8,7 +8,7 @@ import (
 	"net/http"
 	"time"
 
-	log "github.com/micro-community/micro/v3/internal/upstream/gmicro/logger"
+	log "github.com/micro-community/micro/v6/internal/upstream/gmicro/logger"
 
 	"golang.org/x/net/http2"
 	"golang.org/x/net/http2/h2c"

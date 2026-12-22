@@ -3,7 +3,7 @@ package mcp
 import (
 	"context"
 
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/metadata"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/metadata"
 	"go.opentelemetry.io/otel"
 	"go.opentelemetry.io/otel/attribute"
 	"go.opentelemetry.io/otel/codes"
@@ -11,7 +11,7 @@ import (
 	"go.opentelemetry.io/otel/trace"
 )
 
-const instrumentationName = "github.com/micro-community/micro/v3/internal/upstream/gmicro/gateway/mcp"
+const instrumentationName = "github.com/micro-community/micro/v6/internal/upstream/gmicro/gateway/mcp"
 
 // Span and attribute names for MCP OpenTelemetry integration.
 const (

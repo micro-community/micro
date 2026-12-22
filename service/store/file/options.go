@@ -17,7 +17,7 @@ package file
 import (
 	"context"
 
-	"github.com/micro-community/micro/v3/service/store"
+	"github.com/micro-community/micro/v6/service/store"
 )
 
 type dirKey struct{}

@@ -5,11 +5,11 @@ import (
 	"strings"
 
 	"github.com/bytedance/sonic"
-	pb "github.com/micro-community/micro/v3/proto/auth"
-	"github.com/micro-community/micro/v3/service/auth"
-	"github.com/micro-community/micro/v3/service/errors"
-	"github.com/micro-community/micro/v3/service/store"
-	"github.com/micro-community/micro/v3/util/auth/namespace"
+	pb "github.com/micro-community/micro/v6/proto/auth"
+	"github.com/micro-community/micro/v6/service/auth"
+	"github.com/micro-community/micro/v6/service/errors"
+	"github.com/micro-community/micro/v6/service/store"
+	"github.com/micro-community/micro/v6/util/auth/namespace"
 )
 
 // List returns all auth accounts

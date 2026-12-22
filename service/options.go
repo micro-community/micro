@@ -3,9 +3,9 @@ package service
 import (
 	"time"
 
-	"github.com/micro-community/micro/v3/cmd"
-	"github.com/micro-community/micro/v3/service/client"
-	"github.com/micro-community/micro/v3/service/server"
+	"github.com/micro-community/micro/v6/cmd"
+	"github.com/micro-community/micro/v6/service/client"
+	"github.com/micro-community/micro/v6/service/server"
 )
 
 // Options for micro service

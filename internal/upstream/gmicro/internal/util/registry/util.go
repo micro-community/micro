@@ -1,7 +1,7 @@
 package registry
 
 import (
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/registry"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/registry"
 )
 
 func addNodes(old, neu []*registry.Node) []*registry.Node {

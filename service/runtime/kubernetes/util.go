@@ -20,10 +20,10 @@ import (
 	"strings"
 
 	"github.com/bytedance/sonic"
-	"github.com/micro-community/micro/v3/service/logger"
-	"github.com/micro-community/micro/v3/service/runtime"
-	"github.com/micro-community/micro/v3/service/runtime/kubernetes/api"
-	"github.com/micro-community/micro/v3/service/runtime/kubernetes/client"
+	"github.com/micro-community/micro/v6/service/logger"
+	"github.com/micro-community/micro/v6/service/runtime"
+	"github.com/micro-community/micro/v6/service/runtime/kubernetes/api"
+	"github.com/micro-community/micro/v6/service/runtime/kubernetes/client"
 )
 
 // getServices queries kubernetes for services. It gets information from both the pods and the

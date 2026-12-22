@@ -2,7 +2,7 @@ syntax = "proto3";
 
 package testdata;
 
-option go_package = "github.com/micro-community/micro/v3/cmd/protoc-gen-openapi/convert/testdata;testdata";
+option go_package = "github.com/micro-community/micro/v6/cmd/protoc-gen-openapi/convert/testdata;testdata";
 
 service Signup {
   // Sends the verification email to the user

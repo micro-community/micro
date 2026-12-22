@@ -3,7 +3,7 @@
 
 package errors
 
-import upstream "github.com/micro-community/micro/v3/internal/upstream/gmicro/errors"
+import upstream "github.com/micro-community/micro/v6/internal/upstream/gmicro/errors"
 
 type Error = upstream.Error
 type MultiError = upstream.MultiError

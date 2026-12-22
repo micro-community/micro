@@ -71,7 +71,7 @@ and `micro user set [namespace]`.
 **From Source**
 
 ```sh
-go get github.com/micro-community/micro/v3
+go get github.com/micro-community/micro/v6
 ```
 
 **Using Docker**
@@ -203,7 +203,7 @@ Write them using Go:
 Install micro
 
 ```sh
-go install github.com/micro-community/micro/v3@latest
+go install github.com/micro-community/micro/v6@latest
 ```
 
 Run the server
@@ -286,8 +286,8 @@ package main
 import (
  "context"
   
- "github.com/micro-community/micro/v3/service"
- "github.com/micro-community/micro/v3/service/logger"
+ "github.com/micro-community/micro/v6/service"
+ "github.com/micro-community/micro/v6/service/logger"
  pb "github.com/micro-community/services/helloworld/proto"
 )
 
@@ -322,7 +322,7 @@ Call with the client:
 import (
  "context"
   
- "github.com/micro-community/micro/v3/service/client"
+ "github.com/micro-community/micro/v6/service/client"
  pb "github.com/micro-community/services/helloworld/proto"
 )
 
@@ -346,7 +346,7 @@ import (
  "fmt"
  "time"
 
- "github.com/micro-community/micro/v3/service"
+ "github.com/micro-community/micro/v6/service"
  proto "github.com/micro-community/services/helloworld/proto"
 )
 

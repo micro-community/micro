@@ -3,7 +3,7 @@
 
 package registry
 
-import upstream "github.com/micro-community/micro/v3/internal/upstream/gmicro/registry"
+import upstream "github.com/micro-community/micro/v6/internal/upstream/gmicro/registry"
 
 type DeregisterOption = upstream.DeregisterOption
 type DeregisterOptions = upstream.DeregisterOptions

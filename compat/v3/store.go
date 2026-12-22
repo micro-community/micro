@@ -3,8 +3,8 @@ package v3
 import (
 	"context"
 
-	pb "github.com/micro-community/micro/v3/proto/store"
-	legacyserver "github.com/micro-community/micro/v3/service/server"
+	pb "github.com/micro-community/micro/v6/proto/store"
+	legacyserver "github.com/micro-community/micro/v6/service/server"
 )
 
 // RegisterStoreHandler registers a public StoreHandler on a legacy server,

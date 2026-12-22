@@ -2,13 +2,13 @@ package gmicro
 
 import (
 	"context"
-	v6client "github.com/micro-community/micro/v3/internal/upstream/gmicro/client"
-	v6metadata "github.com/micro-community/micro/v3/internal/upstream/gmicro/metadata"
-	v6selector "github.com/micro-community/micro/v3/internal/upstream/gmicro/selector"
-	myclient "github.com/micro-community/micro/v3/service/client"
-	mymetadata "github.com/micro-community/micro/v3/service/context/metadata"
-	myregistry "github.com/micro-community/micro/v3/service/registry"
-	mycodec "github.com/micro-community/micro/v3/util/codec"
+	v6client "github.com/micro-community/micro/v6/internal/upstream/gmicro/client"
+	v6metadata "github.com/micro-community/micro/v6/internal/upstream/gmicro/metadata"
+	v6selector "github.com/micro-community/micro/v6/internal/upstream/gmicro/selector"
+	myclient "github.com/micro-community/micro/v6/service/client"
+	mymetadata "github.com/micro-community/micro/v6/service/context/metadata"
+	myregistry "github.com/micro-community/micro/v6/service/registry"
+	mycodec "github.com/micro-community/micro/v6/util/codec"
 )
 
 // Client adapts the upstream v6 RPC client to the existing public client.Client.

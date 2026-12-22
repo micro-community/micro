@@ -6,13 +6,13 @@ import (
 	"errors"
 	"net/http"
 
-	publicclient "github.com/micro-community/micro/v3/client"
-	"github.com/micro-community/micro/v3/cmd"
-	compatv3 "github.com/micro-community/micro/v3/compat/v3"
-	"github.com/micro-community/micro/v3/gateway/a2a"
-	"github.com/micro-community/micro/v3/gateway/mcp"
-	legacyclient "github.com/micro-community/micro/v3/service/client"
-	legacyregistry "github.com/micro-community/micro/v3/service/registry"
+	publicclient "github.com/micro-community/micro/v6/client"
+	"github.com/micro-community/micro/v6/cmd"
+	compatv3 "github.com/micro-community/micro/v6/compat/v3"
+	"github.com/micro-community/micro/v6/gateway/a2a"
+	"github.com/micro-community/micro/v6/gateway/mcp"
+	legacyclient "github.com/micro-community/micro/v6/service/client"
+	legacyregistry "github.com/micro-community/micro/v6/service/registry"
 	"github.com/urfave/cli/v2"
 )
 

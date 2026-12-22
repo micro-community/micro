@@ -22,9 +22,9 @@ import (
 
 	"github.com/bytedance/sonic"
 	"github.com/google/uuid"
-	"github.com/micro-community/micro/v3/service/auth"
-	"github.com/micro-community/micro/v3/service/store"
-	"github.com/micro-community/micro/v3/util/auth/token"
+	"github.com/micro-community/micro/v6/service/auth"
+	"github.com/micro-community/micro/v6/service/store"
+	"github.com/micro-community/micro/v6/util/auth/token"
 )
 
 // Basic implementation of token provider, backed by the store

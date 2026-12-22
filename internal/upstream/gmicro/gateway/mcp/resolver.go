@@ -4,9 +4,9 @@ import (
 	"context"
 	"sync"
 
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/client"
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/model"
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/registry"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/client"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/model"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/registry"
 )
 
 // CallResult is the outcome of a successful tool dispatch. A tool that ran but

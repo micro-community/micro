@@ -4,8 +4,8 @@ import (
 	"context"
 	"time"
 
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/client"
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/logger"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/client"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/logger"
 )
 
 // Options contains configuration for the Store.

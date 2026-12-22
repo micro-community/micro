@@ -5,17 +5,17 @@ import (
 	errs "errors"
 	"sync"
 
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/codec"
-	raw "github.com/micro-community/micro/v3/codec/bytes"
-	"github.com/micro-community/micro/v3/codec/grpc"
-	"github.com/micro-community/micro/v3/codec/json"
-	"github.com/micro-community/micro/v3/codec/jsonrpc"
-	"github.com/micro-community/micro/v3/codec/proto"
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/codec/protorpc"
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/errors"
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/registry"
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/transport"
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/transport/headers"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/codec"
+	raw "github.com/micro-community/micro/v6/codec/bytes"
+	"github.com/micro-community/micro/v6/codec/grpc"
+	"github.com/micro-community/micro/v6/codec/json"
+	"github.com/micro-community/micro/v6/codec/jsonrpc"
+	"github.com/micro-community/micro/v6/codec/proto"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/codec/protorpc"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/errors"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/registry"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/transport"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/transport/headers"
 )
 
 const (

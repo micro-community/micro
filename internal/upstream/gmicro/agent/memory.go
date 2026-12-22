@@ -7,8 +7,8 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/model"
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/store"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/model"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/store"
 )
 
 // Memory is an agent's conversation memory. Like the rest of the

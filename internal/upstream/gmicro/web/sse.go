@@ -8,8 +8,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/events"
-	log "github.com/micro-community/micro/v3/internal/upstream/gmicro/logger"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/events"
+	log "github.com/micro-community/micro/v6/internal/upstream/gmicro/logger"
 )
 
 // SSEClient represents a connected SSE client

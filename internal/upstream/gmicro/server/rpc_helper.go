@@ -4,8 +4,8 @@ import (
 	"fmt"
 	"sync"
 
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/codec"
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/registry"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/codec"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/registry"
 )
 
 // isRegistered will check if the service has already been registered.

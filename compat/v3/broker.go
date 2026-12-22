@@ -3,8 +3,8 @@ package v3
 import (
 	"context"
 
-	pb "github.com/micro-community/micro/v3/proto/broker"
-	legacyserver "github.com/micro-community/micro/v3/service/server"
+	pb "github.com/micro-community/micro/v6/proto/broker"
+	legacyserver "github.com/micro-community/micro/v6/service/server"
 )
 
 // RegisterBrokerHandler registers a public BrokerHandler on a legacy server,

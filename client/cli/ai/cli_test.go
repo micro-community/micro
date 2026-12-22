@@ -4,8 +4,8 @@ import (
 	"net/http"
 	"testing"
 
-	publicclient "github.com/micro-community/micro/v3/client"
-	"github.com/micro-community/micro/v3/cmd"
+	publicclient "github.com/micro-community/micro/v6/client"
+	"github.com/micro-community/micro/v6/cmd"
 )
 
 type captureRequestClient struct {

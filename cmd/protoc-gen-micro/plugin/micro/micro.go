@@ -6,7 +6,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/micro-community/micro/v3/cmd/protoc-gen-micro/generator"
+	"github.com/micro-community/micro/v6/cmd/protoc-gen-micro/generator"
 
 	options "google.golang.org/genproto/googleapis/api/annotations"
 	"google.golang.org/protobuf/proto"
@@ -16,10 +16,10 @@ import (
 // Paths for packages used by code generated in this file,
 // relative to the import_prefix of the generator.Generator.
 const (
-	apiPkgPath     = "github.com/micro-community/micro/v3/api"
+	apiPkgPath     = "github.com/micro-community/micro/v6/api"
 	contextPkgPath = "context"
-	clientPkgPath  = "github.com/micro-community/micro/v3/client"
-	serverPkgPath  = "github.com/micro-community/micro/v3/server"
+	clientPkgPath  = "github.com/micro-community/micro/v6/client"
+	serverPkgPath  = "github.com/micro-community/micro/v6/server"
 )
 
 func init() {

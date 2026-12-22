@@ -17,7 +17,7 @@
 package mucp
 
 import (
-	"github.com/micro-community/micro/v3/service/client"
+	"github.com/micro-community/micro/v6/service/client"
 )
 
 type message struct {

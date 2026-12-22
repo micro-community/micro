@@ -5,7 +5,7 @@ import (
 
 	"github.com/golang/protobuf/proto"
 	"github.com/oxtoacart/bpool"
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/codec"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/codec"
 )
 
 // create buffer pool with 16 instances each preallocated with 256 bytes.

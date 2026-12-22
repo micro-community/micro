@@ -22,8 +22,8 @@ import (
 	"time"
 
 	"github.com/golang-jwt/jwt/v5"
-	"github.com/micro-community/micro/v3/service/auth"
-	"github.com/micro-community/micro/v3/util/auth/token"
+	"github.com/micro-community/micro/v6/service/auth"
+	"github.com/micro-community/micro/v6/util/auth/token"
 )
 
 // authClaims to be encoded in the JWT

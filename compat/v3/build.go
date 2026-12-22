@@ -3,8 +3,8 @@ package v3
 import (
 	"context"
 
-	pb "github.com/micro-community/micro/v3/proto/build"
-	legacyserver "github.com/micro-community/micro/v3/service/server"
+	pb "github.com/micro-community/micro/v6/proto/build"
+	legacyserver "github.com/micro-community/micro/v6/service/server"
 )
 
 func RegisterBuildServiceHandler(s legacyserver.Server, hdlr pb.BuildHandler, opts ...legacyserver.HandlerOption) error {

@@ -7,9 +7,9 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/micro-community/micro/v3/plugin"
-	"github.com/micro-community/micro/v3/service/registry"
-	"github.com/micro-community/micro/v3/util/backoff"
+	"github.com/micro-community/micro/v6/plugin"
+	"github.com/micro-community/micro/v6/service/registry"
+	"github.com/micro-community/micro/v6/util/backoff"
 	"github.com/urfave/cli/v2"
 )
 

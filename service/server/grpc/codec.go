@@ -21,8 +21,8 @@ import (
 
 	"github.com/bytedance/sonic"
 	gogoproto "github.com/gogo/protobuf/proto"
-	"github.com/micro-community/micro/v3/util/codec"
-	"github.com/micro-community/micro/v3/util/codec/bytes"
+	"github.com/micro-community/micro/v6/util/codec"
+	"github.com/micro-community/micro/v6/util/codec/bytes"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/encoding"
 	"google.golang.org/grpc/metadata"

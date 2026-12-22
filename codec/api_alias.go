@@ -3,7 +3,7 @@
 
 package codec
 
-import upstream "github.com/micro-community/micro/v3/internal/upstream/gmicro/codec"
+import upstream "github.com/micro-community/micro/v6/internal/upstream/gmicro/codec"
 
 type Codec = upstream.Codec
 type Marshaler = upstream.Marshaler

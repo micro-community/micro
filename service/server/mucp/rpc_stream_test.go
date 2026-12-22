@@ -25,8 +25,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/micro-community/micro/v3/util/codec/json"
-	protoCodec "github.com/micro-community/micro/v3/util/codec/proto"
+	"github.com/micro-community/micro/v6/util/codec/json"
+	protoCodec "github.com/micro-community/micro/v6/util/codec/proto"
 	"google.golang.org/protobuf/types/known/emptypb"
 )
 

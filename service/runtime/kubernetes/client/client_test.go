@@ -6,10 +6,10 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/micro-community/micro/v3/service/runtime"
+	"github.com/micro-community/micro/v6/service/runtime"
 
-	"github.com/micro-community/micro/v3/service/runtime/kubernetes/api"
-	"github.com/micro-community/micro/v3/test/fakes"
+	"github.com/micro-community/micro/v6/service/runtime/kubernetes/api"
+	"github.com/micro-community/micro/v6/test/fakes"
 
 	. "github.com/onsi/gomega"
 )

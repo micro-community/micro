@@ -3,7 +3,7 @@
 
 package auth
 
-import upstream "github.com/micro-community/micro/v3/internal/upstream/gmicro/auth"
+import upstream "github.com/micro-community/micro/v6/internal/upstream/gmicro/auth"
 
 type Access = upstream.Access
 type Account = upstream.Account

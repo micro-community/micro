@@ -26,14 +26,14 @@ import (
 
 	"encoding/json"
 
-	"github.com/micro-community/micro/v3/service/api"
-	"github.com/micro-community/micro/v3/service/api/handler"
-	"github.com/micro-community/micro/v3/service/client"
-	"github.com/micro-community/micro/v3/service/errors"
-	"github.com/micro-community/micro/v3/service/logger"
-	"github.com/micro-community/micro/v3/util/codec/bytes"
-	"github.com/micro-community/micro/v3/util/ctx"
-	"github.com/micro-community/micro/v3/util/router"
+	"github.com/micro-community/micro/v6/service/api"
+	"github.com/micro-community/micro/v6/service/api/handler"
+	"github.com/micro-community/micro/v6/service/client"
+	"github.com/micro-community/micro/v6/service/errors"
+	"github.com/micro-community/micro/v6/service/logger"
+	"github.com/micro-community/micro/v6/util/codec/bytes"
+	"github.com/micro-community/micro/v6/util/ctx"
+	"github.com/micro-community/micro/v6/util/router"
 )
 
 const (

@@ -22,10 +22,10 @@ import (
 	"net"
 
 	"github.com/improbable-eng/grpc-web/go/grpcweb"
-	"github.com/micro-community/micro/v3/service/broker/memory"
-	memReg "github.com/micro-community/micro/v3/service/registry/memory"
-	"github.com/micro-community/micro/v3/service/server"
-	"github.com/micro-community/micro/v3/util/codec"
+	"github.com/micro-community/micro/v6/service/broker/memory"
+	memReg "github.com/micro-community/micro/v6/service/registry/memory"
+	"github.com/micro-community/micro/v6/service/server"
+	"github.com/micro-community/micro/v6/util/codec"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/encoding"
 )

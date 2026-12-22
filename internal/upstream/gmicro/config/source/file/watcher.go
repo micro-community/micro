@@ -7,7 +7,7 @@ import (
 	"os"
 
 	"github.com/fsnotify/fsnotify"
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/config/source"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/config/source"
 )
 
 type watcher struct {

@@ -3,7 +3,7 @@
 
 package headers
 
-import upstream "github.com/micro-community/micro/v3/internal/upstream/gmicro/transport/headers"
+import upstream "github.com/micro-community/micro/v6/internal/upstream/gmicro/transport/headers"
 
 const ContentType = upstream.ContentType
 const Endpoint = upstream.Endpoint

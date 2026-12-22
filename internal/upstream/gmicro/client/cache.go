@@ -9,8 +9,8 @@ import (
 
 	cache "github.com/patrickmn/go-cache"
 
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/metadata"
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/transport/headers"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/metadata"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/transport/headers"
 )
 
 // NewCache returns an initialized cache.

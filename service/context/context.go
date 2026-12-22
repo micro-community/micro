@@ -4,8 +4,8 @@ package context
 import (
 	"context"
 
-	"github.com/micro-community/micro/v3/service/context/metadata"
-	"github.com/micro-community/micro/v3/util/namespace"
+	"github.com/micro-community/micro/v6/service/context/metadata"
+	"github.com/micro-community/micro/v6/util/namespace"
 )
 
 var (

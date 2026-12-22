@@ -6,9 +6,9 @@ import (
 	"fmt"
 	"strings"
 
-	pb "github.com/micro-community/micro/v3/internal/upstream/gmicro/agent/proto"
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/server"
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/service"
+	pb "github.com/micro-community/micro/v6/internal/upstream/gmicro/agent/proto"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/server"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/service"
 )
 
 // Register attaches this agent to a service's server and lifecycle.

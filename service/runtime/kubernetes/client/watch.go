@@ -23,7 +23,7 @@ import (
 	"encoding/json"
 
 	"github.com/bytedance/sonic"
-	"github.com/micro-community/micro/v3/service/runtime/kubernetes/api"
+	"github.com/micro-community/micro/v6/service/runtime/kubernetes/api"
 )
 
 const (

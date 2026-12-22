@@ -4,7 +4,7 @@ package greeter;
 
 import "google/api/annotations.proto";
 
-option go_package = "github.com/micro-community/micro/v3/cmd/protoc-gen-micro/greeter;greeter";
+option go_package = "github.com/micro-community/micro/v6/cmd/protoc-gen-micro/greeter;greeter";
 
 service Greeter {
   rpc Hello(Request) returns (Response) {

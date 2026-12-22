@@ -3,7 +3,7 @@
 
 package cache
 
-import upstream "github.com/micro-community/micro/v3/internal/upstream/gmicro/cache"
+import upstream "github.com/micro-community/micro/v6/internal/upstream/gmicro/cache"
 
 type Cache = upstream.Cache
 type Item = upstream.Item

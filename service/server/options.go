@@ -22,15 +22,15 @@ import (
 	"sync"
 	"time"
 
-	"github.com/micro-community/micro/v3/service/auth"
-	"github.com/micro-community/micro/v3/service/broker"
-	"github.com/micro-community/micro/v3/service/broker/memory"
-	"github.com/micro-community/micro/v3/service/debug/trace"
-	"github.com/micro-community/micro/v3/service/network/transport"
-	thttp "github.com/micro-community/micro/v3/service/network/transport/http"
-	"github.com/micro-community/micro/v3/service/registry"
-	memReg "github.com/micro-community/micro/v3/service/registry/memory"
-	"github.com/micro-community/micro/v3/util/codec"
+	"github.com/micro-community/micro/v6/service/auth"
+	"github.com/micro-community/micro/v6/service/broker"
+	"github.com/micro-community/micro/v6/service/broker/memory"
+	"github.com/micro-community/micro/v6/service/debug/trace"
+	"github.com/micro-community/micro/v6/service/network/transport"
+	thttp "github.com/micro-community/micro/v6/service/network/transport/http"
+	"github.com/micro-community/micro/v6/service/registry"
+	memReg "github.com/micro-community/micro/v6/service/registry/memory"
+	"github.com/micro-community/micro/v6/util/codec"
 )
 
 type Options struct {

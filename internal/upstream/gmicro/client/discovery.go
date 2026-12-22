@@ -4,9 +4,9 @@ import (
 	"errors"
 	"fmt"
 
-	merrors "github.com/micro-community/micro/v3/internal/upstream/gmicro/errors"
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/registry"
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/selector"
+	merrors "github.com/micro-community/micro/v6/internal/upstream/gmicro/errors"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/registry"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/selector"
 )
 
 // ErrNoNodes means discovery succeeded but no usable node is available.

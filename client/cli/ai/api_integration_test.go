@@ -8,15 +8,15 @@ import (
 	"testing"
 	"time"
 
-	compatv3 "github.com/micro-community/micro/v3/compat/v3"
-	gatewayapi "github.com/micro-community/micro/v3/gateway/api"
-	alertpb "github.com/micro-community/micro/v3/proto/alert"
-	legacyclient "github.com/micro-community/micro/v3/service/client"
-	legacymucpclient "github.com/micro-community/micro/v3/service/client/mucp"
-	legacytransport "github.com/micro-community/micro/v3/service/network/transport/http"
-	legacyregistry "github.com/micro-community/micro/v3/service/registry/memory"
-	legacyserver "github.com/micro-community/micro/v3/service/server"
-	legacymucp "github.com/micro-community/micro/v3/service/server/mucp"
+	compatv3 "github.com/micro-community/micro/v6/compat/v3"
+	gatewayapi "github.com/micro-community/micro/v6/gateway/api"
+	alertpb "github.com/micro-community/micro/v6/proto/alert"
+	legacyclient "github.com/micro-community/micro/v6/service/client"
+	legacymucpclient "github.com/micro-community/micro/v6/service/client/mucp"
+	legacytransport "github.com/micro-community/micro/v6/service/network/transport/http"
+	legacyregistry "github.com/micro-community/micro/v6/service/registry/memory"
+	legacyserver "github.com/micro-community/micro/v6/service/server"
+	legacymucp "github.com/micro-community/micro/v6/service/server/mucp"
 )
 
 func TestAPIGatewayThroughLegacyRegistryAndClient(t *testing.T) {

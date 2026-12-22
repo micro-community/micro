@@ -8,9 +8,9 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/client"
-	codecBytes "github.com/micro-community/micro/v3/codec/bytes"
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/registry"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/client"
+	codecBytes "github.com/micro-community/micro/v6/codec/bytes"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/registry"
 )
 
 type toolNameMap struct {

@@ -3,9 +3,9 @@ package client
 import (
 	"time"
 
-	pb "github.com/micro-community/micro/v3/proto/registry"
-	"github.com/micro-community/micro/v3/service/registry"
-	"github.com/micro-community/micro/v3/service/registry/util"
+	pb "github.com/micro-community/micro/v6/proto/registry"
+	"github.com/micro-community/micro/v6/service/registry"
+	"github.com/micro-community/micro/v6/service/registry/util"
 )
 
 type serviceWatcher struct {

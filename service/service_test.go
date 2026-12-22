@@ -6,9 +6,9 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/micro-community/micro/v3/profile"
-	"github.com/micro-community/micro/v3/proto/debug"
-	"github.com/micro-community/micro/v3/service/client"
+	"github.com/micro-community/micro/v6/profile"
+	"github.com/micro-community/micro/v6/proto/debug"
+	"github.com/micro-community/micro/v6/service/client"
 )
 
 func testShutdown(wg *sync.WaitGroup, cancel func()) {

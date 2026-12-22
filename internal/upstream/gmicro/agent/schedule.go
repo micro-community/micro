@@ -8,10 +8,10 @@ import (
 	"time"
 
 	"github.com/google/uuid"
-	pb "github.com/micro-community/micro/v3/internal/upstream/gmicro/agent/proto"
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/metadata"
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/model"
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/store"
+	pb "github.com/micro-community/micro/v6/internal/upstream/gmicro/agent/proto"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/metadata"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/model"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/store"
 )
 
 // Schedule is a persisted recurring request. One host owns scheduling for an

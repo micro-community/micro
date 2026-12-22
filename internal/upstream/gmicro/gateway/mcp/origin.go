@@ -3,7 +3,7 @@ package mcp
 import (
 	"net/http"
 
-	httputil "github.com/micro-community/micro/v3/internal/upstream/gmicro/internal/util/http"
+	httputil "github.com/micro-community/micro/v6/internal/upstream/gmicro/internal/util/http"
 )
 
 func (s *Server) checkOrigin(w http.ResponseWriter, r *http.Request) bool {

@@ -11,7 +11,7 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/model"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/model"
 )
 
 type streamedTool struct {

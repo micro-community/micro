@@ -17,11 +17,11 @@
 package mucp
 
 import (
-	"github.com/micro-community/micro/v3/service/broker/memory"
-	thttp "github.com/micro-community/micro/v3/service/network/transport/http"
-	memReg "github.com/micro-community/micro/v3/service/registry/memory"
-	"github.com/micro-community/micro/v3/service/server"
-	"github.com/micro-community/micro/v3/util/codec"
+	"github.com/micro-community/micro/v6/service/broker/memory"
+	thttp "github.com/micro-community/micro/v6/service/network/transport/http"
+	memReg "github.com/micro-community/micro/v6/service/registry/memory"
+	"github.com/micro-community/micro/v6/service/server"
+	"github.com/micro-community/micro/v6/util/codec"
 )
 
 func newOptions(opt ...server.Option) server.Options {

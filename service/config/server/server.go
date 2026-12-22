@@ -1,12 +1,12 @@
 package server
 
 import (
-	compatv3 "github.com/micro-community/micro/v3/compat/v3"
-	pb "github.com/micro-community/micro/v3/proto/config"
-	"github.com/micro-community/micro/v3/service"
-	"github.com/micro-community/micro/v3/service/config/handler"
-	"github.com/micro-community/micro/v3/service/logger"
-	"github.com/micro-community/micro/v3/service/store"
+	compatv3 "github.com/micro-community/micro/v6/compat/v3"
+	pb "github.com/micro-community/micro/v6/proto/config"
+	"github.com/micro-community/micro/v6/service"
+	"github.com/micro-community/micro/v6/service/config/handler"
+	"github.com/micro-community/micro/v6/service/logger"
+	"github.com/micro-community/micro/v6/service/store"
 	"github.com/urfave/cli/v2"
 )
 

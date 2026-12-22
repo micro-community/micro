@@ -3,8 +3,8 @@ package protorpc
 import (
 	"io"
 
-	public "github.com/micro-community/micro/v3/codec/protorpc"
-	"github.com/micro-community/micro/v3/util/codec"
+	public "github.com/micro-community/micro/v6/codec/protorpc"
+	"github.com/micro-community/micro/v6/util/codec"
 )
 
 type Request = public.Request

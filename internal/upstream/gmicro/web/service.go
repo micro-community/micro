@@ -13,15 +13,15 @@ import (
 	"time"
 
 	"github.com/urfave/cli/v2"
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro"
-	maddr "github.com/micro-community/micro/v3/internal/upstream/gmicro/internal/util/addr"
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/internal/util/backoff"
-	mhttp "github.com/micro-community/micro/v3/internal/upstream/gmicro/internal/util/http"
-	mnet "github.com/micro-community/micro/v3/internal/upstream/gmicro/internal/util/net"
-	signalutil "github.com/micro-community/micro/v3/internal/upstream/gmicro/internal/util/signal"
-	mls "github.com/micro-community/micro/v3/internal/upstream/gmicro/internal/util/tls"
-	log "github.com/micro-community/micro/v3/internal/upstream/gmicro/logger"
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/registry"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro"
+	maddr "github.com/micro-community/micro/v6/internal/upstream/gmicro/internal/util/addr"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/internal/util/backoff"
+	mhttp "github.com/micro-community/micro/v6/internal/upstream/gmicro/internal/util/http"
+	mnet "github.com/micro-community/micro/v6/internal/upstream/gmicro/internal/util/net"
+	signalutil "github.com/micro-community/micro/v6/internal/upstream/gmicro/internal/util/signal"
+	mls "github.com/micro-community/micro/v6/internal/upstream/gmicro/internal/util/tls"
+	log "github.com/micro-community/micro/v6/internal/upstream/gmicro/logger"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/registry"
 )
 
 type service struct {

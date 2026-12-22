@@ -12,9 +12,9 @@ import (
 	"sync"
 	"time"
 
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/auth"
-	"github.com/micro-community/micro/v3/codec/bytes"
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/metadata"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/auth"
+	"github.com/micro-community/micro/v6/codec/bytes"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/metadata"
 
 	"github.com/google/uuid"
 	"go.opentelemetry.io/otel/attribute"

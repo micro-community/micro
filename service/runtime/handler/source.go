@@ -6,10 +6,10 @@ import (
 	"fmt"
 	"io"
 
-	pb "github.com/micro-community/micro/v3/proto/runtime"
-	"github.com/micro-community/micro/v3/service/auth"
-	"github.com/micro-community/micro/v3/service/errors"
-	"github.com/micro-community/micro/v3/service/store"
+	pb "github.com/micro-community/micro/v6/proto/runtime"
+	"github.com/micro-community/micro/v6/service/auth"
+	"github.com/micro-community/micro/v6/service/errors"
+	"github.com/micro-community/micro/v6/service/store"
 )
 
 const (

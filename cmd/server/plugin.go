@@ -3,7 +3,7 @@ package server
 import (
 	"fmt"
 
-	"github.com/micro-community/micro/v3/plugin"
+	"github.com/micro-community/micro/v6/plugin"
 )
 
 var (

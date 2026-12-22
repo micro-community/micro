@@ -3,7 +3,7 @@
 
 package transport
 
-import upstream "github.com/micro-community/micro/v3/internal/upstream/gmicro/transport"
+import upstream "github.com/micro-community/micro/v6/internal/upstream/gmicro/transport"
 
 type Client = upstream.Client
 type DialOption = upstream.DialOption

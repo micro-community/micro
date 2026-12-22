@@ -6,12 +6,12 @@ import (
 	"sync"
 	"time"
 
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/broker"
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/codec"
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/debug/trace"
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/logger"
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/registry"
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/transport"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/broker"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/codec"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/debug/trace"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/logger"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/registry"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/transport"
 )
 
 type RouterOptions struct {

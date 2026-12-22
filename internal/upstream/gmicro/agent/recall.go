@@ -6,8 +6,8 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/model"
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/store"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/model"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/store"
 )
 
 // HistoryMatch identifies the conversation a recalled message came from.

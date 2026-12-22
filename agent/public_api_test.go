@@ -7,10 +7,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/micro-community/micro/v3/agent"
-	"github.com/micro-community/micro/v3/model"
-	"github.com/micro-community/micro/v3/registry"
-	"github.com/micro-community/micro/v3/store"
+	"github.com/micro-community/micro/v6/agent"
+	"github.com/micro-community/micro/v6/model"
+	"github.com/micro-community/micro/v6/registry"
+	"github.com/micro-community/micro/v6/store"
 )
 
 type publicMockModel struct {

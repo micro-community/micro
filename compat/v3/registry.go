@@ -4,10 +4,10 @@ import (
 	"context"
 	"strings"
 
-	pb "github.com/micro-community/micro/v3/proto/registry"
-	publicregistry "github.com/micro-community/micro/v3/registry"
-	legacyregistry "github.com/micro-community/micro/v3/service/registry"
-	legacyserver "github.com/micro-community/micro/v3/service/server"
+	pb "github.com/micro-community/micro/v6/proto/registry"
+	publicregistry "github.com/micro-community/micro/v6/registry"
+	legacyregistry "github.com/micro-community/micro/v6/service/registry"
+	legacyserver "github.com/micro-community/micro/v6/service/server"
 )
 
 // RegisterRegistryHandler registers a public v6 RegistryHandler on a legacy

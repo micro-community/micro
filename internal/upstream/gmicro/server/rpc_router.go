@@ -12,9 +12,9 @@ import (
 	"unicode"
 	"unicode/utf8"
 
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/codec"
-	merrors "github.com/micro-community/micro/v3/internal/upstream/gmicro/errors"
-	log "github.com/micro-community/micro/v3/internal/upstream/gmicro/logger"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/codec"
+	merrors "github.com/micro-community/micro/v6/internal/upstream/gmicro/errors"
+	log "github.com/micro-community/micro/v6/internal/upstream/gmicro/logger"
 )
 
 var (

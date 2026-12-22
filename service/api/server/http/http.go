@@ -25,8 +25,8 @@ import (
 	"sync"
 
 	"github.com/gorilla/handlers"
-	"github.com/micro-community/micro/v3/service/api"
-	"github.com/micro-community/micro/v3/service/logger"
+	"github.com/micro-community/micro/v6/service/api"
+	"github.com/micro-community/micro/v6/service/logger"
 )
 
 type httpServer struct {

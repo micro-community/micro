@@ -9,9 +9,9 @@ import (
 	"os/exec"
 	"path/filepath"
 
-	"github.com/micro-community/micro/v3/service/build"
-	"github.com/micro-community/micro/v3/service/build/util/tar"
-	"github.com/micro-community/micro/v3/service/build/util/zip"
+	"github.com/micro-community/micro/v6/service/build"
+	"github.com/micro-community/micro/v6/service/build/util/tar"
+	"github.com/micro-community/micro/v6/service/build/util/zip"
 )
 
 // NewBuilder returns a golang build which can build a go binary given some source

@@ -3,7 +3,7 @@
 
 package logger
 
-import upstream "github.com/micro-community/micro/v3/internal/upstream/gmicro/logger"
+import upstream "github.com/micro-community/micro/v6/internal/upstream/gmicro/logger"
 
 type Helper = upstream.Helper
 type Level = upstream.Level

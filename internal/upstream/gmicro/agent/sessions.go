@@ -7,9 +7,9 @@ import (
 	"sort"
 	"time"
 
-	pb "github.com/micro-community/micro/v3/internal/upstream/gmicro/agent/proto"
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/model"
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/store"
+	pb "github.com/micro-community/micro/v6/internal/upstream/gmicro/agent/proto"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/model"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/store"
 )
 
 // SessionInfo identifies a stored conversation. The catalog is derived from run

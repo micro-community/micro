@@ -3,8 +3,8 @@ package v3
 import (
 	"context"
 
-	pb "github.com/micro-community/micro/v3/proto/runtime"
-	legacyserver "github.com/micro-community/micro/v3/service/server"
+	pb "github.com/micro-community/micro/v6/proto/runtime"
+	legacyserver "github.com/micro-community/micro/v6/service/server"
 )
 
 func RegisterRuntimeHandler(s legacyserver.Server, hdlr pb.RuntimeHandler, opts ...legacyserver.HandlerOption) error {

@@ -41,10 +41,10 @@ import (
 	"time"
 
 	"github.com/google/uuid"
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/client"
-	codecbytes "github.com/micro-community/micro/v3/codec/bytes"
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/model"
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/registry"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/client"
+	codecbytes "github.com/micro-community/micro/v6/codec/bytes"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/model"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/registry"
 )
 
 // protocolVersion is the A2A spec version this gateway targets. Verify

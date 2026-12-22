@@ -19,7 +19,7 @@ import (
 	"fmt"
 
 	"github.com/bytedance/sonic"
-	"github.com/micro-community/micro/v3/service/config"
+	"github.com/micro-community/micro/v6/service/config"
 )
 
 // NewSecrets returns a config that encrypts values at rest

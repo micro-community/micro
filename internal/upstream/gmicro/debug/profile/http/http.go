@@ -7,7 +7,7 @@ import (
 	"net/http/pprof"
 	"sync"
 
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/debug/profile"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/debug/profile"
 )
 
 type httpProfile struct {

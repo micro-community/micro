@@ -21,7 +21,7 @@ import (
 	"net/http/pprof"
 	"sync"
 
-	"github.com/micro-community/micro/v3/service/debug/profile"
+	"github.com/micro-community/micro/v6/service/debug/profile"
 )
 
 type httpProfile struct {

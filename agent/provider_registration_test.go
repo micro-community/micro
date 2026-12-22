@@ -3,7 +3,7 @@ package agent_test
 import (
 	"testing"
 
-	"github.com/micro-community/micro/v3/model"
+	"github.com/micro-community/micro/v6/model"
 )
 
 func TestPublicAgentRegistersBuiltinProviders(t *testing.T) {

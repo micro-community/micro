@@ -1,13 +1,13 @@
 package server
 
 import (
-	compatv3 "github.com/micro-community/micro/v3/compat/v3"
+	compatv3 "github.com/micro-community/micro/v6/compat/v3"
 	"time"
 
-	"github.com/micro-community/micro/v3/service"
-	"github.com/micro-community/micro/v3/service/broker"
-	"github.com/micro-community/micro/v3/service/broker/handler"
-	"github.com/micro-community/micro/v3/service/logger"
+	"github.com/micro-community/micro/v6/service"
+	"github.com/micro-community/micro/v6/service/broker"
+	"github.com/micro-community/micro/v6/service/broker/handler"
+	"github.com/micro-community/micro/v6/service/logger"
 	"github.com/urfave/cli/v2"
 )
 

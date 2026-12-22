@@ -3,19 +3,19 @@ package cmd
 import (
 	"context"
 
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/auth"
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/broker"
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/cache"
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/client"
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/config"
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/debug/profile"
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/debug/trace"
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/events"
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/registry"
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/selector"
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/server"
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/store"
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/transport"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/auth"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/broker"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/cache"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/client"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/config"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/debug/profile"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/debug/trace"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/events"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/registry"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/selector"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/server"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/store"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/transport"
 )
 
 type Options struct {

@@ -21,7 +21,7 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/micro-community/micro/v3/service/auth"
+	"github.com/micro-community/micro/v6/service/auth"
 )
 
 // VerifyAccess an account has access to a resource using the rules provided. If the account does not have

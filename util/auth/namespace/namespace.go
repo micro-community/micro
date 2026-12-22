@@ -4,8 +4,8 @@ import (
 	"context"
 	"errors"
 
-	"github.com/micro-community/micro/v3/service/auth"
-	merrors "github.com/micro-community/micro/v3/service/errors"
+	"github.com/micro-community/micro/v6/service/auth"
+	merrors "github.com/micro-community/micro/v6/service/errors"
 )
 
 var (

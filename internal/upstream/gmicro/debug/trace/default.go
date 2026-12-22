@@ -5,7 +5,7 @@ import (
 	"time"
 
 	"github.com/google/uuid"
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/internal/util/ring"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/internal/util/ring"
 )
 
 type memTracer struct {

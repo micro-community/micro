@@ -3,7 +3,7 @@
 
 package trace
 
-import upstream "github.com/micro-community/micro/v3/internal/upstream/gmicro/debug/trace"
+import upstream "github.com/micro-community/micro/v6/internal/upstream/gmicro/debug/trace"
 
 type Option = upstream.Option
 type Options = upstream.Options

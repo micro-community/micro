@@ -3,7 +3,7 @@
 
 package client
 
-import upstream "github.com/micro-community/micro/v3/internal/upstream/gmicro/client"
+import upstream "github.com/micro-community/micro/v6/internal/upstream/gmicro/client"
 
 type BackoffFunc = upstream.BackoffFunc
 type Cache = upstream.Cache

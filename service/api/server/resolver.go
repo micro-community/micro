@@ -3,8 +3,8 @@ package server
 import (
 	"net/http"
 
-	"github.com/micro-community/micro/v3/service/api/resolver"
-	"github.com/micro-community/micro/v3/service/registry"
+	"github.com/micro-community/micro/v6/service/api/resolver"
+	"github.com/micro-community/micro/v6/service/registry"
 )
 
 // default resolver for legacy purposes

@@ -3,18 +3,18 @@ package model_test
 import (
 	"testing"
 
-	"github.com/micro-community/micro/v3/model"
-	_ "github.com/micro-community/micro/v3/model/anthropic"
-	_ "github.com/micro-community/micro/v3/model/atlascloud"
-	_ "github.com/micro-community/micro/v3/model/gemini"
-	_ "github.com/micro-community/micro/v3/model/groq"
-	_ "github.com/micro-community/micro/v3/model/litellm"
-	_ "github.com/micro-community/micro/v3/model/minimax"
-	_ "github.com/micro-community/micro/v3/model/mistral"
-	_ "github.com/micro-community/micro/v3/model/ollama"
-	_ "github.com/micro-community/micro/v3/model/openai"
-	_ "github.com/micro-community/micro/v3/model/openrouter"
-	_ "github.com/micro-community/micro/v3/model/together"
+	"github.com/micro-community/micro/v6/model"
+	_ "github.com/micro-community/micro/v6/model/anthropic"
+	_ "github.com/micro-community/micro/v6/model/atlascloud"
+	_ "github.com/micro-community/micro/v6/model/gemini"
+	_ "github.com/micro-community/micro/v6/model/groq"
+	_ "github.com/micro-community/micro/v6/model/litellm"
+	_ "github.com/micro-community/micro/v6/model/minimax"
+	_ "github.com/micro-community/micro/v6/model/mistral"
+	_ "github.com/micro-community/micro/v6/model/ollama"
+	_ "github.com/micro-community/micro/v6/model/openai"
+	_ "github.com/micro-community/micro/v6/model/openrouter"
+	_ "github.com/micro-community/micro/v6/model/together"
 )
 
 func TestPublicProvidersRegistered(t *testing.T) {

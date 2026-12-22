@@ -4,9 +4,9 @@ import (
 	"context"
 	"io"
 
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/internal/network"
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/transport"
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/transport/headers"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/internal/network"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/transport"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/transport/headers"
 )
 
 // local.go gives a same-process caller a way to reach this server's handlers

@@ -27,11 +27,11 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/micro-community/micro/v3/service/broker"
-	"github.com/micro-community/micro/v3/service/client"
-	"github.com/micro-community/micro/v3/service/context/metadata"
-	"github.com/micro-community/micro/v3/service/errors"
-	raw "github.com/micro-community/micro/v3/util/codec/bytes"
+	"github.com/micro-community/micro/v6/service/broker"
+	"github.com/micro-community/micro/v6/service/client"
+	"github.com/micro-community/micro/v6/service/context/metadata"
+	"github.com/micro-community/micro/v6/service/errors"
+	raw "github.com/micro-community/micro/v6/util/codec/bytes"
 
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/credentials"

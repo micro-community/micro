@@ -3,8 +3,8 @@ package util
 import (
 	"time"
 
-	pb "github.com/micro-community/micro/v3/proto/events"
-	"github.com/micro-community/micro/v3/service/events"
+	pb "github.com/micro-community/micro/v6/proto/events"
+	"github.com/micro-community/micro/v6/service/events"
 )
 
 func SerializeEvent(ev *events.Event) *pb.Event {

@@ -27,9 +27,9 @@ import (
 
 	"github.com/bytedance/sonic"
 	"github.com/google/uuid"
-	proto "github.com/micro-community/micro/v3/proto/api"
-	"github.com/micro-community/micro/v3/service/api/handler"
-	"github.com/micro-community/micro/v3/util/ctx"
+	proto "github.com/micro-community/micro/v6/proto/api"
+	"github.com/micro-community/micro/v6/service/api/handler"
+	"github.com/micro-community/micro/v6/util/ctx"
 	"github.com/oxtoacart/bpool"
 )
 

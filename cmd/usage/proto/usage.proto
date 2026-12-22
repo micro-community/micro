@@ -2,7 +2,7 @@ syntax = "proto3";
 
 package usage;
 
-option go_package = "github.com/micro-community/micro/v3/cmd/usage/proto;usage";
+option go_package = "github.com/micro-community/micro/v6/cmd/usage/proto;usage";
 
 message Usage {
   // service name

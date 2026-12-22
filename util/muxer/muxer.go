@@ -5,11 +5,11 @@ import (
 	"context"
 	"sync"
 
-	"github.com/micro-community/micro/v3/service/client/grpc"
-	debug "github.com/micro-community/micro/v3/service/debug/handler"
-	"github.com/micro-community/micro/v3/service/proxy"
-	"github.com/micro-community/micro/v3/service/server"
-	"github.com/micro-community/micro/v3/service/server/mucp"
+	"github.com/micro-community/micro/v6/service/client/grpc"
+	debug "github.com/micro-community/micro/v6/service/debug/handler"
+	"github.com/micro-community/micro/v6/service/proxy"
+	"github.com/micro-community/micro/v6/service/server"
+	"github.com/micro-community/micro/v6/service/server/mucp"
 )
 
 // Server is a proxy muxer that incudes the use of the DefaultHandler

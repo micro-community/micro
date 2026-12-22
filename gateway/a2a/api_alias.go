@@ -3,7 +3,7 @@
 
 package a2a
 
-import upstream "github.com/micro-community/micro/v3/internal/upstream/gmicro/gateway/a2a"
+import upstream "github.com/micro-community/micro/v6/internal/upstream/gmicro/gateway/a2a"
 
 type AP2Invocation = upstream.AP2Invocation
 type AP2Mandate = upstream.AP2Mandate

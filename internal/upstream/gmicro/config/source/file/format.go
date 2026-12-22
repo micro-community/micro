@@ -3,7 +3,7 @@ package file
 import (
 	"strings"
 
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/config/encoder"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/config/encoder"
 )
 
 func format(p string, e encoder.Encoder) string {

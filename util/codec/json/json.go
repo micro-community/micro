@@ -22,7 +22,7 @@ import (
 
 	"github.com/golang/protobuf/jsonpb"
 	"github.com/golang/protobuf/proto"
-	"github.com/micro-community/micro/v3/util/codec"
+	"github.com/micro-community/micro/v6/util/codec"
 )
 
 type Codec struct {

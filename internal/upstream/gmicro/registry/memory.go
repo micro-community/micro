@@ -5,7 +5,7 @@ import (
 	"time"
 
 	"github.com/google/uuid"
-	log "github.com/micro-community/micro/v3/internal/upstream/gmicro/logger"
+	log "github.com/micro-community/micro/v6/internal/upstream/gmicro/logger"
 )
 
 var (

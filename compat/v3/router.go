@@ -3,8 +3,8 @@ package v3
 import (
 	"context"
 
-	pb "github.com/micro-community/micro/v3/proto/router"
-	legacyserver "github.com/micro-community/micro/v3/service/server"
+	pb "github.com/micro-community/micro/v6/proto/router"
+	legacyserver "github.com/micro-community/micro/v6/service/server"
 )
 
 // RegisterRouterHandler registers a public RouterHandler on a legacy server,

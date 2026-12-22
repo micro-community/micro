@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"io"
 
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/codec"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/codec"
 )
 
 type serverCodec struct {

@@ -15,12 +15,12 @@ import (
 	"time"
 
 	"github.com/bytedance/sonic"
-	"github.com/micro-community/micro/v3/client/cli/namespace"
-	"github.com/micro-community/micro/v3/client/cli/util"
-	"github.com/micro-community/micro/v3/service/logger"
-	"github.com/micro-community/micro/v3/service/runtime"
-	"github.com/micro-community/micro/v3/service/runtime/source/git"
-	"github.com/micro-community/micro/v3/util/config"
+	"github.com/micro-community/micro/v6/client/cli/namespace"
+	"github.com/micro-community/micro/v6/client/cli/util"
+	"github.com/micro-community/micro/v6/service/logger"
+	"github.com/micro-community/micro/v6/service/runtime"
+	"github.com/micro-community/micro/v6/service/runtime/source/git"
+	"github.com/micro-community/micro/v6/util/config"
 
 	"github.com/urfave/cli/v2"
 	"golang.org/x/net/publicsuffix"

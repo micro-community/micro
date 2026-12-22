@@ -21,7 +21,7 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/micro-community/micro/v3/service/api/resolver"
+	"github.com/micro-community/micro/v6/service/api/resolver"
 )
 
 type Resolver struct {

@@ -13,9 +13,9 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/micro-community/micro/v3/client"
-	pb "github.com/micro-community/micro/v3/proto/alert"
-	"github.com/micro-community/micro/v3/util/helper"
+	"github.com/micro-community/micro/v6/client"
+	pb "github.com/micro-community/micro/v6/proto/alert"
+	"github.com/micro-community/micro/v6/util/helper"
 	"github.com/urfave/cli/v2"
 )
 

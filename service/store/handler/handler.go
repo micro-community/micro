@@ -9,10 +9,10 @@ import (
 	"sync"
 	"time"
 
-	pb "github.com/micro-community/micro/v3/proto/store"
-	"github.com/micro-community/micro/v3/service/errors"
-	"github.com/micro-community/micro/v3/service/store"
-	"github.com/micro-community/micro/v3/util/auth/namespace"
+	pb "github.com/micro-community/micro/v6/proto/store"
+	"github.com/micro-community/micro/v6/service/errors"
+	"github.com/micro-community/micro/v6/service/store"
+	"github.com/micro-community/micro/v6/util/auth/namespace"
 )
 
 const (

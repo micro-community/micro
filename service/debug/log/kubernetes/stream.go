@@ -20,7 +20,7 @@ import (
 	"sync"
 
 	"github.com/bytedance/sonic"
-	"github.com/micro-community/micro/v3/service/debug/log"
+	"github.com/micro-community/micro/v6/service/debug/log"
 )
 
 func write(l log.Record) error {

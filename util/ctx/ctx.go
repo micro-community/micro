@@ -20,7 +20,7 @@ import (
 	"net/textproto"
 	"strings"
 
-	"github.com/micro-community/micro/v3/metadata"
+	"github.com/micro-community/micro/v6/metadata"
 )
 
 // FromRequest decode metadata from ctx

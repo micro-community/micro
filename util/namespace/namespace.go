@@ -3,7 +3,7 @@ package namespace
 import (
 	"context"
 
-	"github.com/micro-community/micro/v3/metadata"
+	"github.com/micro-community/micro/v6/metadata"
 )
 
 const (

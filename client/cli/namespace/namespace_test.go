@@ -5,7 +5,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/micro-community/micro/v3/service/registry"
+	"github.com/micro-community/micro/v6/service/registry"
 	"github.com/stretchr/testify/assert"
 )
 

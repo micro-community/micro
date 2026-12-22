@@ -3,7 +3,7 @@
 
 package litellm
 
-import upstream "github.com/micro-community/micro/v3/internal/upstream/gmicro/model/litellm"
+import upstream "github.com/micro-community/micro/v6/internal/upstream/gmicro/model/litellm"
 
 type Provider = upstream.Provider
 

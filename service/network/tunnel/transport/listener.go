@@ -15,8 +15,8 @@
 package transport
 
 import (
-	"github.com/micro-community/micro/v3/service/network/transport"
-	"github.com/micro-community/micro/v3/service/network/tunnel"
+	"github.com/micro-community/micro/v6/service/network/transport"
+	"github.com/micro-community/micro/v6/service/network/tunnel"
 )
 
 type tunListener struct {

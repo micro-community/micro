@@ -9,12 +9,12 @@ import (
 	"testing"
 	"time"
 
-	agentpb "github.com/micro-community/micro/v3/agent/proto"
-	"github.com/micro-community/micro/v3/client"
-	"github.com/micro-community/micro/v3/gateway/a2a"
-	"github.com/micro-community/micro/v3/registry"
-	"github.com/micro-community/micro/v3/selector"
-	"github.com/micro-community/micro/v3/server"
+	agentpb "github.com/micro-community/micro/v6/agent/proto"
+	"github.com/micro-community/micro/v6/client"
+	"github.com/micro-community/micro/v6/gateway/a2a"
+	"github.com/micro-community/micro/v6/registry"
+	"github.com/micro-community/micro/v6/selector"
+	"github.com/micro-community/micro/v6/server"
 )
 
 type publicEchoAgent struct{}

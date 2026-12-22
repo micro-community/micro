@@ -1,8 +1,8 @@
 package gmicro
 
 import (
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/transport"
-	mytransport "github.com/micro-community/micro/v3/service/network/transport"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/transport"
+	mytransport "github.com/micro-community/micro/v6/service/network/transport"
 )
 
 // transportAdapter adapts a public transport implementation to v6 transport.

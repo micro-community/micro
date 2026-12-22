@@ -15,8 +15,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/micro-community/micro/v3/gateway/a2a"
-	"github.com/micro-community/micro/v3/model"
+	"github.com/micro-community/micro/v6/gateway/a2a"
+	"github.com/micro-community/micro/v6/model"
 )
 
 type a2aSliceStream struct {

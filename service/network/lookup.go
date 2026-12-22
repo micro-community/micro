@@ -3,8 +3,8 @@ package network
 import (
 	"context"
 
-	"github.com/micro-community/micro/v3/service/client"
-	"github.com/micro-community/micro/v3/service/context/metadata"
+	"github.com/micro-community/micro/v6/service/client"
+	"github.com/micro-community/micro/v6/service/context/metadata"
 )
 
 // Lookup provides a lookup function that checks for namespace as the Micro-Namespace header

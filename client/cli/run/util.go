@@ -3,19 +3,19 @@ package runtime
 import (
 	"bytes"
 	"fmt"
-	compatv3 "github.com/micro-community/micro/v3/compat/v3"
+	compatv3 "github.com/micro-community/micro/v6/compat/v3"
 	"io"
 	"os"
 	"os/exec"
 	"path/filepath"
 
-	publicclient "github.com/micro-community/micro/v3/client"
-	pb "github.com/micro-community/micro/v3/proto/runtime"
-	"github.com/micro-community/micro/v3/service/build/util/tar"
-	legacyclient "github.com/micro-community/micro/v3/service/client"
-	"github.com/micro-community/micro/v3/service/context"
-	"github.com/micro-community/micro/v3/service/runtime"
-	"github.com/micro-community/micro/v3/service/runtime/source/git"
+	publicclient "github.com/micro-community/micro/v6/client"
+	pb "github.com/micro-community/micro/v6/proto/runtime"
+	"github.com/micro-community/micro/v6/service/build/util/tar"
+	legacyclient "github.com/micro-community/micro/v6/service/client"
+	"github.com/micro-community/micro/v6/service/context"
+	"github.com/micro-community/micro/v6/service/runtime"
+	"github.com/micro-community/micro/v6/service/runtime/source/git"
 	"github.com/urfave/cli/v2"
 )
 

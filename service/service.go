@@ -9,13 +9,13 @@ import (
 	"runtime"
 	"syscall"
 
-	"github.com/micro-community/micro/v3/cmd"
-	"github.com/micro-community/micro/v3/service/client"
-	"github.com/micro-community/micro/v3/service/debug"
-	"github.com/micro-community/micro/v3/service/debug/handler"
-	"github.com/micro-community/micro/v3/service/logger"
-	"github.com/micro-community/micro/v3/service/model"
-	"github.com/micro-community/micro/v3/service/server"
+	"github.com/micro-community/micro/v6/cmd"
+	"github.com/micro-community/micro/v6/service/client"
+	"github.com/micro-community/micro/v6/service/debug"
+	"github.com/micro-community/micro/v6/service/debug/handler"
+	"github.com/micro-community/micro/v6/service/logger"
+	"github.com/micro-community/micro/v6/service/model"
+	"github.com/micro-community/micro/v6/service/server"
 
 	"github.com/urfave/cli/v2"
 )

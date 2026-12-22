@@ -3,8 +3,8 @@ package codec_test
 import (
 	"testing"
 
-	"github.com/micro-community/micro/v3/codec/bytes"
-	"github.com/micro-community/micro/v3/codec/json"
+	"github.com/micro-community/micro/v6/codec/bytes"
+	"github.com/micro-community/micro/v6/codec/json"
 )
 
 func TestPublicBytesMarshaler(t *testing.T) {

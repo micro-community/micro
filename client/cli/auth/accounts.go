@@ -2,19 +2,19 @@ package cli
 
 import (
 	"fmt"
-	compatv3 "github.com/micro-community/micro/v3/compat/v3"
+	compatv3 "github.com/micro-community/micro/v6/compat/v3"
 	"os"
 	"strings"
 	"text/tabwriter"
 
 	"github.com/bytedance/sonic"
-	publicclient "github.com/micro-community/micro/v3/client"
-	"github.com/micro-community/micro/v3/client/cli/namespace"
-	"github.com/micro-community/micro/v3/client/cli/util"
-	pb "github.com/micro-community/micro/v3/proto/auth"
-	"github.com/micro-community/micro/v3/service/auth"
-	legacyclient "github.com/micro-community/micro/v3/service/client"
-	"github.com/micro-community/micro/v3/service/context"
+	publicclient "github.com/micro-community/micro/v6/client"
+	"github.com/micro-community/micro/v6/client/cli/namespace"
+	"github.com/micro-community/micro/v6/client/cli/util"
+	pb "github.com/micro-community/micro/v6/proto/auth"
+	"github.com/micro-community/micro/v6/service/auth"
+	legacyclient "github.com/micro-community/micro/v6/service/client"
+	"github.com/micro-community/micro/v6/service/context"
 	"github.com/urfave/cli/v2"
 )
 

@@ -21,12 +21,12 @@ import (
 	"fmt"
 	"testing"
 
-	"github.com/micro-community/micro/v3/service/client"
-	"github.com/micro-community/micro/v3/service/errors"
-	"github.com/micro-community/micro/v3/service/registry"
-	"github.com/micro-community/micro/v3/service/registry/memory"
-	"github.com/micro-community/micro/v3/service/router"
-	regRouter "github.com/micro-community/micro/v3/service/router/registry"
+	"github.com/micro-community/micro/v6/service/client"
+	"github.com/micro-community/micro/v6/service/errors"
+	"github.com/micro-community/micro/v6/service/registry"
+	"github.com/micro-community/micro/v6/service/registry/memory"
+	"github.com/micro-community/micro/v6/service/router"
+	regRouter "github.com/micro-community/micro/v6/service/router/registry"
 )
 
 func newTestRouter() router.Router {

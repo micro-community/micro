@@ -11,14 +11,14 @@ import (
 	"strings"
 	"time"
 
-	agentpb "github.com/micro-community/micro/v3/agent/proto"
-	publicclient "github.com/micro-community/micro/v3/client"
-	cliutil "github.com/micro-community/micro/v3/client/cli/util"
-	"github.com/micro-community/micro/v3/cmd"
-	compatv3 "github.com/micro-community/micro/v3/compat/v3"
-	publicregistry "github.com/micro-community/micro/v3/registry"
-	legacyclient "github.com/micro-community/micro/v3/service/client"
-	legacyregistry "github.com/micro-community/micro/v3/service/registry"
+	agentpb "github.com/micro-community/micro/v6/agent/proto"
+	publicclient "github.com/micro-community/micro/v6/client"
+	cliutil "github.com/micro-community/micro/v6/client/cli/util"
+	"github.com/micro-community/micro/v6/cmd"
+	compatv3 "github.com/micro-community/micro/v6/compat/v3"
+	publicregistry "github.com/micro-community/micro/v6/registry"
+	legacyclient "github.com/micro-community/micro/v6/service/client"
+	legacyregistry "github.com/micro-community/micro/v6/service/registry"
 	"github.com/urfave/cli/v2"
 )
 

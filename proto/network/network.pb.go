@@ -7,7 +7,7 @@
 package network
 
 import (
-	router "github.com/micro-community/micro/v3/proto/router"
+	router "github.com/micro-community/micro/v6/proto/router"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	reflect "reflect"

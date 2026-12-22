@@ -13,17 +13,17 @@ import (
 
 	"github.com/pkg/errors"
 
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/broker"
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/codec"
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/internal/util/addr"
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/internal/util/backoff"
-	mnet "github.com/micro-community/micro/v3/internal/upstream/gmicro/internal/util/net"
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/internal/util/socket"
-	log "github.com/micro-community/micro/v3/internal/upstream/gmicro/logger"
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/metadata"
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/registry"
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/transport"
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/transport/headers"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/broker"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/codec"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/internal/util/addr"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/internal/util/backoff"
+	mnet "github.com/micro-community/micro/v6/internal/upstream/gmicro/internal/util/net"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/internal/util/socket"
+	log "github.com/micro-community/micro/v6/internal/upstream/gmicro/logger"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/metadata"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/registry"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/transport"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/transport/headers"
 )
 
 type rpcServer struct {

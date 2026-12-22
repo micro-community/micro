@@ -2,15 +2,15 @@ package server
 
 import (
 	"context"
-	compatv3 "github.com/micro-community/micro/v3/compat/v3"
+	compatv3 "github.com/micro-community/micro/v6/compat/v3"
 	"time"
 
-	pb "github.com/micro-community/micro/v3/proto/registry"
-	"github.com/micro-community/micro/v3/service"
-	"github.com/micro-community/micro/v3/service/logger"
-	"github.com/micro-community/micro/v3/service/registry"
-	"github.com/micro-community/micro/v3/service/registry/handler"
-	"github.com/micro-community/micro/v3/service/registry/util"
+	pb "github.com/micro-community/micro/v6/proto/registry"
+	"github.com/micro-community/micro/v6/service"
+	"github.com/micro-community/micro/v6/service/logger"
+	"github.com/micro-community/micro/v6/service/registry"
+	"github.com/micro-community/micro/v6/service/registry/handler"
+	"github.com/micro-community/micro/v6/service/registry/util"
 	"github.com/urfave/cli/v2"
 )
 

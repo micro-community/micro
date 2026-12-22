@@ -3,7 +3,7 @@
 
 package gemini
 
-import upstream "github.com/micro-community/micro/v3/internal/upstream/gmicro/model/gemini"
+import upstream "github.com/micro-community/micro/v6/internal/upstream/gmicro/model/gemini"
 
 type Provider = upstream.Provider
 

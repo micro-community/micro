@@ -7,15 +7,15 @@ import (
 	"net/url"
 	"strings"
 
-	"github.com/micro-community/micro/v3/service/auth"
-	"github.com/micro-community/micro/v3/service/logger"
+	"github.com/micro-community/micro/v6/service/auth"
+	"github.com/micro-community/micro/v6/service/logger"
 
-	"github.com/micro-community/micro/v3/service/api"
-	"github.com/micro-community/micro/v3/service/api/resolver"
-	"github.com/micro-community/micro/v3/service/api/resolver/subdomain"
-	inAuth "github.com/micro-community/micro/v3/util/auth"
-	"github.com/micro-community/micro/v3/util/ctx"
-	"github.com/micro-community/micro/v3/util/namespace"
+	"github.com/micro-community/micro/v6/service/api"
+	"github.com/micro-community/micro/v6/service/api/resolver"
+	"github.com/micro-community/micro/v6/service/api/resolver/subdomain"
+	inAuth "github.com/micro-community/micro/v6/util/auth"
+	"github.com/micro-community/micro/v6/util/ctx"
+	"github.com/micro-community/micro/v6/util/namespace"
 )
 
 // Wrapper wraps a handler and authenticates requests

@@ -22,7 +22,7 @@ var skip = map[string]map[string]bool{
 func main() {
 	var srcRoot, upstreamRoot, outRoot, list string
 	flag.StringVar(&srcRoot, "src", "internal/upstream/gmicro", "")
-	flag.StringVar(&upstreamRoot, "upstream", "github.com/micro-community/micro/v3/internal/upstream/gmicro", "")
+	flag.StringVar(&upstreamRoot, "upstream", "github.com/micro-community/micro/v6/internal/upstream/gmicro", "")
 	flag.StringVar(&outRoot, "out", ".", "")
 	flag.StringVar(&list, "packages", "client,server,registry,codec,transport,broker,selector,metadata,logger,errors", "")
 	flag.Parse()

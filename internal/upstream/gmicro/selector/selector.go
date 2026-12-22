@@ -4,7 +4,7 @@ package selector
 import (
 	"errors"
 
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/registry"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/registry"
 )
 
 // Selector builds on the registry as a mechanism to pick nodes

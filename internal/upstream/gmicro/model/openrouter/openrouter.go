@@ -10,9 +10,9 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/model"
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/model/internal/catalog"
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/model/internal/openaiapi"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/model"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/model/internal/catalog"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/model/internal/openaiapi"
 )
 
 func init() {

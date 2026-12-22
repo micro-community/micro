@@ -4,7 +4,7 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/model"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/model"
 )
 
 // MaxToolRounds bounds the legacy v6 tool loop shared by compatible providers.

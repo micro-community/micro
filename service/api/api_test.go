@@ -22,8 +22,8 @@ import (
 	"testing"
 
 	"github.com/bytedance/sonic"
-	go_api "github.com/micro-community/micro/v3/proto/api"
-	"github.com/micro-community/micro/v3/service/api"
+	go_api "github.com/micro-community/micro/v6/proto/api"
+	"github.com/micro-community/micro/v6/service/api"
 	"google.golang.org/protobuf/proto"
 )
 

@@ -1,8 +1,8 @@
 package cli
 
 import (
-	"github.com/micro-community/micro/v3/cmd"
-	"github.com/micro-community/micro/v3/util/helper"
+	"github.com/micro-community/micro/v6/cmd"
+	"github.com/micro-community/micro/v6/util/helper"
 	"github.com/urfave/cli/v2"
 	// imported specifically for signup
 )

@@ -3,9 +3,9 @@ package server
 import (
 	"bytes"
 
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/codec"
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/internal/util/buf"
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/transport"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/codec"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/internal/util/buf"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/transport"
 )
 
 type rpcRequest struct {

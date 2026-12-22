@@ -20,7 +20,7 @@ import (
 	"errors"
 	"time"
 
-	"github.com/micro-community/micro/v3/service/auth"
+	"github.com/micro-community/micro/v6/service/auth"
 )
 
 var (

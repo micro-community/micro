@@ -1,16 +1,16 @@
 package client
 
 import (
-	compatv3 "github.com/micro-community/micro/v3/compat/v3"
+	compatv3 "github.com/micro-community/micro/v6/compat/v3"
 	"net/http"
 	"sync"
 
-	publicclient "github.com/micro-community/micro/v3/client"
-	pb "github.com/micro-community/micro/v3/proto/router"
-	legacyclient "github.com/micro-community/micro/v3/service/client"
-	"github.com/micro-community/micro/v3/service/context"
-	"github.com/micro-community/micro/v3/service/errors"
-	"github.com/micro-community/micro/v3/service/router"
+	publicclient "github.com/micro-community/micro/v6/client"
+	pb "github.com/micro-community/micro/v6/proto/router"
+	legacyclient "github.com/micro-community/micro/v6/service/client"
+	"github.com/micro-community/micro/v6/service/context"
+	"github.com/micro-community/micro/v6/service/errors"
+	"github.com/micro-community/micro/v6/service/router"
 )
 
 var (

@@ -26,10 +26,10 @@ import (
 
 	"github.com/davecgh/go-spew/spew"
 	"github.com/kr/pretty"
-	"github.com/micro-community/micro/v3/service/store"
-	"github.com/micro-community/micro/v3/service/store/cache"
-	"github.com/micro-community/micro/v3/service/store/file"
-	"github.com/micro-community/micro/v3/service/store/memory"
+	"github.com/micro-community/micro/v6/service/store"
+	"github.com/micro-community/micro/v6/service/store/cache"
+	"github.com/micro-community/micro/v6/service/store/file"
+	"github.com/micro-community/micro/v6/service/store/memory"
 )
 
 func newTestFileStore(t *testing.T, opts ...store.Option) store.Store {

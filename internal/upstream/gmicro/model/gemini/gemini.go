@@ -2,7 +2,7 @@
 //
 // Usage:
 //
-//	import _ "github.com/micro-community/micro/v3/internal/upstream/gmicro/model/gemini"
+//	import _ "github.com/micro-community/micro/v6/internal/upstream/gmicro/model/gemini"
 //
 //	m := model.New("gemini",
 //	    model.WithAPIKey("your-api-key"),
@@ -19,7 +19,7 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/model"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/model"
 )
 
 func init() {

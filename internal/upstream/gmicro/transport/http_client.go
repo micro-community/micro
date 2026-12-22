@@ -12,8 +12,8 @@ import (
 
 	"github.com/pkg/errors"
 
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/internal/util/buf"
-	log "github.com/micro-community/micro/v3/internal/upstream/gmicro/logger"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/internal/util/buf"
+	log "github.com/micro-community/micro/v6/internal/upstream/gmicro/logger"
 )
 
 type httpTransportClient struct {

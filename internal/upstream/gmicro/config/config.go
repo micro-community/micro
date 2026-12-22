@@ -4,10 +4,10 @@ package config
 import (
 	"context"
 
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/config/loader"
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/config/reader"
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/config/source"
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/config/source/file"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/config/loader"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/config/reader"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/config/source"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/config/source/file"
 )
 
 // Config is an interface abstraction for dynamic configuration.

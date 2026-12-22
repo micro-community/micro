@@ -6,12 +6,12 @@ import (
 	"testing"
 	"time"
 
-	"github.com/micro-community/micro/v3/broker"
-	"github.com/micro-community/micro/v3/client"
-	pb "github.com/micro-community/micro/v3/proto/client"
-	"github.com/micro-community/micro/v3/registry"
-	"github.com/micro-community/micro/v3/selector"
-	"github.com/micro-community/micro/v3/server"
+	"github.com/micro-community/micro/v6/broker"
+	"github.com/micro-community/micro/v6/client"
+	pb "github.com/micro-community/micro/v6/proto/client"
+	"github.com/micro-community/micro/v6/registry"
+	"github.com/micro-community/micro/v6/selector"
+	"github.com/micro-community/micro/v6/server"
 )
 
 type publicClientHandler struct{}

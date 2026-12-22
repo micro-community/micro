@@ -28,9 +28,9 @@ import (
 	"net/url"
 	"strings"
 
-	"github.com/micro-community/micro/v3/service/api"
-	"github.com/micro-community/micro/v3/service/api/handler"
-	"github.com/micro-community/micro/v3/service/registry"
+	"github.com/micro-community/micro/v6/service/api"
+	"github.com/micro-community/micro/v6/service/api/handler"
+	"github.com/micro-community/micro/v6/service/registry"
 )
 
 const (

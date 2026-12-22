@@ -144,7 +144,7 @@ const file_codec_protorpc_envelope_proto_rawDesc = "" +
 	"\bResponse\x12%\n" +
 	"\x0eservice_method\x18\x01 \x01(\tR\rserviceMethod\x12\x10\n" +
 	"\x03seq\x18\x02 \x01(\x06R\x03seq\x12\x14\n" +
-	"\x05error\x18\x03 \x01(\tR\x05errorB=Z;github.com/micro-community/micro/v3/codec/protorpc;protorpcb\x06proto3"
+	"\x05error\x18\x03 \x01(\tR\x05errorB=Z;github.com/micro-community/micro/v6/codec/protorpc;protorpcb\x06proto3"
 
 var (
 	file_codec_protorpc_envelope_proto_rawDescOnce sync.Once

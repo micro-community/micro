@@ -1,7 +1,7 @@
 package selector
 
 import (
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/registry"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/registry"
 )
 
 // FilterEndpoint is an endpoint based Select Filter which will

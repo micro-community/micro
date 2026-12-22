@@ -7,7 +7,7 @@ import (
 	"runtime"
 	"strings"
 
-	dlog "github.com/micro-community/micro/v3/internal/upstream/gmicro/debug/log"
+	dlog "github.com/micro-community/micro/v6/internal/upstream/gmicro/debug/log"
 )
 
 // debugLogHandler is a slog handler that writes to the debug/log buffer

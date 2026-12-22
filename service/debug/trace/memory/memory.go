@@ -19,8 +19,8 @@ import (
 	"time"
 
 	"github.com/google/uuid"
-	"github.com/micro-community/micro/v3/service/debug/trace"
-	"github.com/micro-community/micro/v3/util/ring"
+	"github.com/micro-community/micro/v6/service/debug/trace"
+	"github.com/micro-community/micro/v6/util/ring"
 )
 
 type Tracer struct {

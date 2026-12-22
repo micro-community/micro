@@ -3,7 +3,7 @@ package micro
 import (
 	"context"
 
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/client"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/client"
 )
 
 type event struct {

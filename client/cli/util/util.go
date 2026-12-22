@@ -10,9 +10,9 @@ import (
 	"encoding/json"
 
 	"github.com/bytedance/sonic"
-	"github.com/micro-community/micro/v3/service/errors"
+	"github.com/micro-community/micro/v6/service/errors"
 
-	"github.com/micro-community/micro/v3/util/config"
+	"github.com/micro-community/micro/v6/util/config"
 	"github.com/urfave/cli/v2"
 )
 

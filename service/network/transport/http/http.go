@@ -26,11 +26,11 @@ import (
 	"sync"
 	"time"
 
-	"github.com/micro-community/micro/v3/service/network/transport"
-	maddr "github.com/micro-community/micro/v3/util/addr"
-	"github.com/micro-community/micro/v3/util/buf"
-	mnet "github.com/micro-community/micro/v3/util/net"
-	mls "github.com/micro-community/micro/v3/util/tls"
+	"github.com/micro-community/micro/v6/service/network/transport"
+	maddr "github.com/micro-community/micro/v6/util/addr"
+	"github.com/micro-community/micro/v6/util/buf"
+	mnet "github.com/micro-community/micro/v6/util/net"
+	mls "github.com/micro-community/micro/v6/util/tls"
 	"golang.org/x/net/http2"
 	"golang.org/x/net/http2/h2c"
 )

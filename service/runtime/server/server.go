@@ -1,14 +1,14 @@
 package server
 
 import (
-	compatv3 "github.com/micro-community/micro/v3/compat/v3"
+	compatv3 "github.com/micro-community/micro/v6/compat/v3"
 	"os"
 
-	"github.com/micro-community/micro/v3/service"
-	log "github.com/micro-community/micro/v3/service/logger"
-	"github.com/micro-community/micro/v3/service/runtime"
-	"github.com/micro-community/micro/v3/service/runtime/handler"
-	"github.com/micro-community/micro/v3/service/runtime/manager"
+	"github.com/micro-community/micro/v6/service"
+	log "github.com/micro-community/micro/v6/service/logger"
+	"github.com/micro-community/micro/v6/service/runtime"
+	"github.com/micro-community/micro/v6/service/runtime/handler"
+	"github.com/micro-community/micro/v6/service/runtime/manager"
 	"github.com/urfave/cli/v2"
 )
 

@@ -40,7 +40,7 @@ Packages: ., agent, agent/proto, agent/run, auth, broker, cache, client, cmd, co
    functional patch must be recorded here and kept to a minimum.
 4. With `--reuse-root-errors`, `errors/errors.pb.go` and
    `errors/errors.pb.micro.go` are replaced by `errors/alias.go`, aliasing the
-   root `github.com/micro-community/micro/v3/proto/errors` model; methods are implemented in the root
+   root `github.com/micro-community/micro/v6/proto/errors` model; methods are implemented in the root
    package to avoid duplicate global proto registration.
 
 Project license terms, including the `Required Notice` line in the repository

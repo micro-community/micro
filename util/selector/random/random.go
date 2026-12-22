@@ -17,7 +17,7 @@ package random
 import (
 	"math/rand"
 
-	"github.com/micro-community/micro/v3/util/selector"
+	"github.com/micro-community/micro/v6/util/selector"
 )
 
 type random struct{}

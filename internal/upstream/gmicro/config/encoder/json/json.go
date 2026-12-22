@@ -3,7 +3,7 @@ package json
 import (
 	"encoding/json"
 
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/config/encoder"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/config/encoder"
 )
 
 type jsonEncoder struct{}

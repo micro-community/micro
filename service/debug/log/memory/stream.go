@@ -15,7 +15,7 @@
 package memory
 
 import (
-	"github.com/micro-community/micro/v3/service/debug/log"
+	"github.com/micro-community/micro/v6/service/debug/log"
 )
 
 type logStream struct {

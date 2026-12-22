@@ -3,11 +3,11 @@ package client
 import (
 	"context"
 
-	raw "github.com/micro-community/micro/v3/codec/bytes"
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/internal/network"
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/metadata"
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/transport"
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/transport/headers"
+	raw "github.com/micro-community/micro/v6/codec/bytes"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/internal/network"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/metadata"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/transport"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/transport/headers"
 )
 
 // localCall is the in-process fast-path for Call. When Local is enabled

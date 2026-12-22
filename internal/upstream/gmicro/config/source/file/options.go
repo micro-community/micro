@@ -4,7 +4,7 @@ import (
 	"context"
 	"io/fs"
 
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/config/source"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/config/source"
 )
 
 type filePathKey struct{}

@@ -3,7 +3,7 @@
 
 package agent
 
-import upstream "github.com/micro-community/micro/v3/internal/upstream/gmicro/agent/proto"
+import upstream "github.com/micro-community/micro/v6/internal/upstream/gmicro/agent/proto"
 
 type AddScheduleRequest = upstream.AddScheduleRequest
 type AgentHandler = upstream.AgentHandler

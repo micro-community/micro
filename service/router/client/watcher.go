@@ -5,8 +5,8 @@ import (
 	"sync"
 	"time"
 
-	pb "github.com/micro-community/micro/v3/proto/router"
-	"github.com/micro-community/micro/v3/service/router"
+	pb "github.com/micro-community/micro/v6/proto/router"
+	"github.com/micro-community/micro/v6/service/router"
 )
 
 type watcher struct {

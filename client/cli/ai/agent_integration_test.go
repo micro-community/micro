@@ -7,16 +7,16 @@ import (
 	"testing"
 	"time"
 
-	agentpb "github.com/micro-community/micro/v3/agent/proto"
-	publicclient "github.com/micro-community/micro/v3/client"
-	compatv3 "github.com/micro-community/micro/v3/compat/v3"
-	"github.com/micro-community/micro/v3/gateway/a2a"
-	legacyclient "github.com/micro-community/micro/v3/service/client"
-	legacymucpclient "github.com/micro-community/micro/v3/service/client/mucp"
-	legacytransport "github.com/micro-community/micro/v3/service/network/transport/http"
-	legacyregistry "github.com/micro-community/micro/v3/service/registry/memory"
-	legacyserver "github.com/micro-community/micro/v3/service/server"
-	legacymucp "github.com/micro-community/micro/v3/service/server/mucp"
+	agentpb "github.com/micro-community/micro/v6/agent/proto"
+	publicclient "github.com/micro-community/micro/v6/client"
+	compatv3 "github.com/micro-community/micro/v6/compat/v3"
+	"github.com/micro-community/micro/v6/gateway/a2a"
+	legacyclient "github.com/micro-community/micro/v6/service/client"
+	legacymucpclient "github.com/micro-community/micro/v6/service/client/mucp"
+	legacytransport "github.com/micro-community/micro/v6/service/network/transport/http"
+	legacyregistry "github.com/micro-community/micro/v6/service/registry/memory"
+	legacyserver "github.com/micro-community/micro/v6/service/server"
+	legacymucp "github.com/micro-community/micro/v6/service/server/mucp"
 )
 
 type cliAgentHandler struct{}

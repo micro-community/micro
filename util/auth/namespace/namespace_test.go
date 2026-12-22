@@ -4,7 +4,7 @@ import (
 	"context"
 	"testing"
 
-	"github.com/micro-community/micro/v3/service/auth"
+	"github.com/micro-community/micro/v6/service/auth"
 
 	"github.com/stretchr/testify/assert"
 )

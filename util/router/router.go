@@ -17,8 +17,8 @@
 package router
 
 import (
-	"github.com/micro-community/micro/v3/service/registry"
-	"github.com/micro-community/micro/v3/service/router"
+	"github.com/micro-community/micro/v6/service/registry"
+	"github.com/micro-community/micro/v6/service/router"
 )
 
 type apiRouter struct {

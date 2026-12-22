@@ -4,8 +4,8 @@ package loader
 import (
 	"context"
 
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/config/reader"
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/config/source"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/config/reader"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/config/source"
 )
 
 // Loader manages loading sources.

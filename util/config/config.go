@@ -10,8 +10,8 @@ import (
 	"strings"
 	"sync"
 
-	conf "github.com/micro-community/micro/v3/service/config"
-	"github.com/micro-community/micro/v3/util/user"
+	conf "github.com/micro-community/micro/v6/service/config"
+	"github.com/micro-community/micro/v6/util/user"
 	"github.com/nightlyone/lockfile"
 )
 

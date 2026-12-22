@@ -1,9 +1,9 @@
 package memory
 
 import (
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/config/loader"
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/config/reader"
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/config/source"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/config/loader"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/config/reader"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/config/source"
 )
 
 // WithSource appends a source to list of sources.

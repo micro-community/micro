@@ -11,8 +11,8 @@ import (
 	"time"
 
 	"github.com/google/uuid"
-	pb "github.com/micro-community/micro/v3/cmd/usage/proto"
-	"github.com/micro-community/micro/v3/util/version"
+	pb "github.com/micro-community/micro/v6/cmd/usage/proto"
+	"github.com/micro-community/micro/v6/util/version"
 	"google.golang.org/protobuf/proto"
 )
 

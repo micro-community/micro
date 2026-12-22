@@ -3,13 +3,13 @@ package gmicro
 import (
 	"context"
 
-	v6metadata "github.com/micro-community/micro/v3/internal/upstream/gmicro/metadata"
-	v6server "github.com/micro-community/micro/v3/internal/upstream/gmicro/server"
-	mybrokermem "github.com/micro-community/micro/v3/service/broker/memory"
-	mymetadata "github.com/micro-community/micro/v3/service/context/metadata"
-	myregistry "github.com/micro-community/micro/v3/service/registry"
-	myserver "github.com/micro-community/micro/v3/service/server"
-	mycodec "github.com/micro-community/micro/v3/util/codec"
+	v6metadata "github.com/micro-community/micro/v6/internal/upstream/gmicro/metadata"
+	v6server "github.com/micro-community/micro/v6/internal/upstream/gmicro/server"
+	mybrokermem "github.com/micro-community/micro/v6/service/broker/memory"
+	mymetadata "github.com/micro-community/micro/v6/service/context/metadata"
+	myregistry "github.com/micro-community/micro/v6/service/registry"
+	myserver "github.com/micro-community/micro/v6/service/server"
+	mycodec "github.com/micro-community/micro/v6/util/codec"
 )
 
 // Server adapts the upstream v6 RPC server to the existing public server.Server.

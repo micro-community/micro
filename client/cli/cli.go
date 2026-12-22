@@ -8,21 +8,21 @@ import (
 	"strings"
 
 	"github.com/chzyer/readline"
-	"github.com/micro-community/micro/v3/client/cli/util"
-	"github.com/micro-community/micro/v3/cmd"
+	"github.com/micro-community/micro/v6/client/cli/util"
+	"github.com/micro-community/micro/v6/cmd"
 	"github.com/urfave/cli/v2"
 
 	//init some basic ability
-	_ "github.com/micro-community/micro/v3/client/cli/ai"
-	_ "github.com/micro-community/micro/v3/client/cli/auth"
-	_ "github.com/micro-community/micro/v3/client/cli/config"
-	_ "github.com/micro-community/micro/v3/client/cli/gen"
-	_ "github.com/micro-community/micro/v3/client/cli/init"
-	_ "github.com/micro-community/micro/v3/client/cli/network"
-	_ "github.com/micro-community/micro/v3/client/cli/new"
-	_ "github.com/micro-community/micro/v3/client/cli/run"
-	_ "github.com/micro-community/micro/v3/client/cli/store"
-	_ "github.com/micro-community/micro/v3/client/cli/user"
+	_ "github.com/micro-community/micro/v6/client/cli/ai"
+	_ "github.com/micro-community/micro/v6/client/cli/auth"
+	_ "github.com/micro-community/micro/v6/client/cli/config"
+	_ "github.com/micro-community/micro/v6/client/cli/gen"
+	_ "github.com/micro-community/micro/v6/client/cli/init"
+	_ "github.com/micro-community/micro/v6/client/cli/network"
+	_ "github.com/micro-community/micro/v6/client/cli/new"
+	_ "github.com/micro-community/micro/v6/client/cli/run"
+	_ "github.com/micro-community/micro/v6/client/cli/store"
+	_ "github.com/micro-community/micro/v6/client/cli/user"
 )
 
 var (

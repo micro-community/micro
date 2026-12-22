@@ -3,12 +3,12 @@ package handler
 import (
 	"context"
 
-	pb "github.com/micro-community/micro/v3/proto/events"
-	"github.com/micro-community/micro/v3/service/errors"
-	"github.com/micro-community/micro/v3/service/events"
-	goevents "github.com/micro-community/micro/v3/service/events"
-	"github.com/micro-community/micro/v3/service/events/util"
-	"github.com/micro-community/micro/v3/util/auth/namespace"
+	pb "github.com/micro-community/micro/v6/proto/events"
+	"github.com/micro-community/micro/v6/service/errors"
+	"github.com/micro-community/micro/v6/service/events"
+	goevents "github.com/micro-community/micro/v6/service/events"
+	"github.com/micro-community/micro/v6/service/events/util"
+	"github.com/micro-community/micro/v6/util/auth/namespace"
 )
 
 type Store struct{}

@@ -20,7 +20,7 @@ import (
 	"fmt"
 	"testing"
 
-	"github.com/micro-community/micro/v3/service/broker"
+	"github.com/micro-community/micro/v6/service/broker"
 )
 
 func TestMemoryBroker(t *testing.T) {

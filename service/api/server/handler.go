@@ -3,18 +3,18 @@ package server
 import (
 	"net/http"
 
-	"github.com/micro-community/micro/v3/service"
-	"github.com/micro-community/micro/v3/service/api/handler"
-	"github.com/micro-community/micro/v3/service/api/handler/event"
-	"github.com/micro-community/micro/v3/service/api/router"
-	"github.com/micro-community/micro/v3/service/client"
-	"github.com/micro-community/micro/v3/service/errors"
+	"github.com/micro-community/micro/v6/service"
+	"github.com/micro-community/micro/v6/service/api/handler"
+	"github.com/micro-community/micro/v6/service/api/handler/event"
+	"github.com/micro-community/micro/v6/service/api/router"
+	"github.com/micro-community/micro/v6/service/client"
+	"github.com/micro-community/micro/v6/service/errors"
 
 	// TODO: only import handler package
-	aapi "github.com/micro-community/micro/v3/service/api/handler/api"
-	ahttp "github.com/micro-community/micro/v3/service/api/handler/http"
-	arpc "github.com/micro-community/micro/v3/service/api/handler/rpc"
-	aweb "github.com/micro-community/micro/v3/service/api/handler/web"
+	aapi "github.com/micro-community/micro/v6/service/api/handler/api"
+	ahttp "github.com/micro-community/micro/v6/service/api/handler/http"
+	arpc "github.com/micro-community/micro/v6/service/api/handler/rpc"
+	aweb "github.com/micro-community/micro/v6/service/api/handler/web"
 )
 
 type metaHandler struct {

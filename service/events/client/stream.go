@@ -2,17 +2,17 @@ package client
 
 import (
 	gocontext "context"
-	compatv3 "github.com/micro-community/micro/v3/compat/v3"
+	compatv3 "github.com/micro-community/micro/v6/compat/v3"
 	"time"
 
 	"github.com/bytedance/sonic"
-	publicclient "github.com/micro-community/micro/v3/client"
-	pb "github.com/micro-community/micro/v3/proto/events"
-	legacyclient "github.com/micro-community/micro/v3/service/client"
-	"github.com/micro-community/micro/v3/service/context"
-	"github.com/micro-community/micro/v3/service/events"
-	"github.com/micro-community/micro/v3/service/events/util"
-	log "github.com/micro-community/micro/v3/service/logger"
+	publicclient "github.com/micro-community/micro/v6/client"
+	pb "github.com/micro-community/micro/v6/proto/events"
+	legacyclient "github.com/micro-community/micro/v6/service/client"
+	"github.com/micro-community/micro/v6/service/context"
+	"github.com/micro-community/micro/v6/service/events"
+	"github.com/micro-community/micro/v6/service/events/util"
+	log "github.com/micro-community/micro/v6/service/logger"
 )
 
 // NewStream returns an initialized stream service

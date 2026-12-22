@@ -11,8 +11,8 @@ import (
 
 import (
 	context "context"
-	client "github.com/micro-community/micro/v3/internal/upstream/gmicro/client"
-	server "github.com/micro-community/micro/v3/internal/upstream/gmicro/server"
+	client "github.com/micro-community/micro/v6/internal/upstream/gmicro/client"
+	server "github.com/micro-community/micro/v6/internal/upstream/gmicro/server"
 )
 
 // Reference imports to suppress errors if they are not otherwise used.

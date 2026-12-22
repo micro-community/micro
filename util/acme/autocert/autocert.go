@@ -23,8 +23,8 @@ import (
 	"net"
 	"os"
 
-	"github.com/micro-community/micro/v3/service/logger"
-	"github.com/micro-community/micro/v3/util/acme"
+	"github.com/micro-community/micro/v6/service/logger"
+	"github.com/micro-community/micro/v6/util/acme"
 	"golang.org/x/crypto/acme/autocert"
 )
 

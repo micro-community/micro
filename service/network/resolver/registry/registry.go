@@ -16,9 +16,9 @@
 package registry
 
 import (
-	"github.com/micro-community/micro/v3/service/network/resolver"
-	"github.com/micro-community/micro/v3/service/registry"
-	"github.com/micro-community/micro/v3/service/registry/memory"
+	"github.com/micro-community/micro/v6/service/network/resolver"
+	"github.com/micro-community/micro/v6/service/registry"
+	"github.com/micro-community/micro/v6/service/registry/memory"
 )
 
 // Resolver is a registry network resolver

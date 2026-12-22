@@ -1,8 +1,8 @@
 package protorpc
 
 import (
-	publiccodec "github.com/micro-community/micro/v3/codec"
-	legacycodec "github.com/micro-community/micro/v3/util/codec"
+	publiccodec "github.com/micro-community/micro/v6/codec"
+	legacycodec "github.com/micro-community/micro/v6/util/codec"
 )
 
 type codecAdapter struct{ c publiccodec.Codec }

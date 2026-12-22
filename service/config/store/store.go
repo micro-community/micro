@@ -18,8 +18,8 @@ import (
 	"strings"
 
 	"github.com/bytedance/sonic"
-	"github.com/micro-community/micro/v3/service/config"
-	"github.com/micro-community/micro/v3/service/store"
+	"github.com/micro-community/micro/v6/service/config"
+	"github.com/micro-community/micro/v6/service/store"
 )
 
 // NewConfig returns new config

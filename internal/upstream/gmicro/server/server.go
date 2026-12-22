@@ -9,10 +9,10 @@ import (
 
 	"github.com/google/uuid"
 
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/codec"
-	signalutil "github.com/micro-community/micro/v3/internal/upstream/gmicro/internal/util/signal"
-	log "github.com/micro-community/micro/v3/internal/upstream/gmicro/logger"
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/registry"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/codec"
+	signalutil "github.com/micro-community/micro/v6/internal/upstream/gmicro/internal/util/signal"
+	log "github.com/micro-community/micro/v6/internal/upstream/gmicro/logger"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/registry"
 )
 
 // Server is a simple micro server abstraction.

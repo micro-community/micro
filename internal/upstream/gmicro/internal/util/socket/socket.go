@@ -4,7 +4,7 @@ package socket
 import (
 	"io"
 
-	"github.com/micro-community/micro/v3/internal/upstream/gmicro/transport"
+	"github.com/micro-community/micro/v6/internal/upstream/gmicro/transport"
 )
 
 // Socket is our pseudo socket for transport.Socket.

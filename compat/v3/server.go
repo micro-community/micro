@@ -2,10 +2,10 @@
 package v3
 
 import (
-	"github.com/micro-community/micro/v3/registry"
-	"github.com/micro-community/micro/v3/server"
-	legacyregistry "github.com/micro-community/micro/v3/service/registry"
-	legacyserver "github.com/micro-community/micro/v3/service/server"
+	"github.com/micro-community/micro/v6/registry"
+	"github.com/micro-community/micro/v6/server"
+	legacyregistry "github.com/micro-community/micro/v6/service/registry"
+	legacyserver "github.com/micro-community/micro/v6/service/server"
 )
 
 // WrapServer exposes a legacy v3 server through the public v6 server interface.

@@ -5,11 +5,11 @@ import (
 	"net/http"
 	"time"
 
-	publicclient "github.com/micro-community/micro/v3/client"
-	"github.com/micro-community/micro/v3/cmd"
-	compatv3 "github.com/micro-community/micro/v3/compat/v3"
-	gatewayapi "github.com/micro-community/micro/v3/gateway/api"
-	legacyregistry "github.com/micro-community/micro/v3/service/registry"
+	publicclient "github.com/micro-community/micro/v6/client"
+	"github.com/micro-community/micro/v6/cmd"
+	compatv3 "github.com/micro-community/micro/v6/compat/v3"
+	gatewayapi "github.com/micro-community/micro/v6/gateway/api"
+	legacyregistry "github.com/micro-community/micro/v6/service/registry"
 	"github.com/urfave/cli/v2"
 )
 

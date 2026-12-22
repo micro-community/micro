@@ -18,11 +18,11 @@ import (
 	"time"
 
 	"github.com/bytedance/sonic"
-	"github.com/micro-community/micro/v3/client/cli/namespace"
-	"github.com/micro-community/micro/v3/client/cli/util"
-	"github.com/micro-community/micro/v3/service/auth"
-	"github.com/micro-community/micro/v3/util/config"
-	"github.com/micro-community/micro/v3/util/user"
+	"github.com/micro-community/micro/v6/client/cli/namespace"
+	"github.com/micro-community/micro/v6/client/cli/util"
+	"github.com/micro-community/micro/v6/service/auth"
+	"github.com/micro-community/micro/v6/util/config"
+	"github.com/micro-community/micro/v6/util/user"
 
 	"github.com/urfave/cli/v2"
 )

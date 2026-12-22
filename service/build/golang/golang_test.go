@@ -11,7 +11,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/micro-community/micro/v3/service/build"
+	"github.com/micro-community/micro/v6/service/build"
 	"github.com/stretchr/testify/assert"
 )
 
