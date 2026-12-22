@@ -127,7 +127,7 @@ python3 scripts/sync_gmicro_v6.py --help
 - 二进制 `go version -m` 的 module path 为 `/v6`，CLI help 正常。
 - `internal/adapters/gmicro` 已删除，Go 代码中无 toV6Xxx/fromV6Xxx；删除迁移期适配测试包后全量为 86 包。
 - dep-test 为独立 legacy 夹具；旧插件和 dep-test 的独立构建仍待补验。
-- 发布版本号仍由 `cmd/version.go` 保持 `v3.10.0`，需在发布前单独决定。
+- 预览版本已在本地设置为 `v6.0.0-alpha.1`；尚未推送、打 tag 或发布。
 
 ## Batch 4 最终离线验收
 
@@ -144,4 +144,4 @@ python3 scripts/sync_gmicro_v6.py --help
 
 Batch 4 工程迁移完成不代表已经发布：旧插件和 dep-test 独立构建、真实 provider、完整 micro server 多进程部署仍未完成；`cmd/version.go` 版本号未改；没有远端推送、tag 或发布。
 
-版本建议：若先提供预览，使用明确的预发布版本（如 v6.0.0-alpha.1）并在发布说明列出未验证项；稳定 v6.0.0 应在发布边界和部署验收评审后确定。
+已确认按 v6.0.0-alpha.1 准备预览；升级与发布说明见 `docs/upgrade-guide/v3-to-v6.md`，稳定 v6.0.0 仍需发布边界和部署验收评审。
