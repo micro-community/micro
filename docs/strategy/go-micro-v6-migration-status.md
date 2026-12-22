@@ -65,7 +65,7 @@
 - 模块路径仍为 `github.com/micro-community/micro/v3`，最终 `/v6` 主版本迁移未开始。
 - 根目录旧 `service` 包仍在，公开 upstream `service` facade 未建立。
 - 根 `micro` 便捷入口未建立（仓库根 `main.go` 为 package main，需单独包结构调整）。
-- Batch 2、Batch 3 已完成；Batch 4.1 已落地：根模块迁移预检脚本完成，早期 spike 独立模块已删除。
+- Batch 2、Batch 3 已完成；Batch 4.1 已提交。Batch 4.2 配置修改完成但验收阻塞：11 个旧插件模块已移除指向根目录的 micro/v3 local replace，插件依赖下载与编译验证因网络不可用未完成。
 - 遗留旧 import 主要是旧实现内部与未迁移 CLI/测试辅助代码，按计划留给 compat/v3 与 Batch 4 清理。
 
 ## 剩余旧 import 规模（非测试+测试文件，排除 spike/internal/upstream/mu）

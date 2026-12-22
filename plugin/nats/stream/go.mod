@@ -13,4 +13,3 @@ require (
 	golang.org/x/crypto v0.0.0-20220208233918-bba287dce954 // indirect
 )
 
-replace github.com/micro-community/micro/v3 => ../../..

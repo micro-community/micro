@@ -12,4 +12,3 @@ require (
 	google.golang.org/protobuf v1.27.1
 )
 
-replace github.com/micro-community/micro/v3 => ../../..

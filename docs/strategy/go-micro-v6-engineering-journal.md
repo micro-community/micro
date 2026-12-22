@@ -199,6 +199,10 @@ Batch 3 最近一次全量结果为 87 个测试包通过；上游固定快照 `
 
 脚本默认只读盘点，`--enforce-v6` 在原子重命名后用于阻断残留。早期 spike 已删除，避免把独立对照模块的 `/v3` 误认为根模块遗漏。
 
+旧插件不能跟随根目录 replace 隐式进入 v6。cockroach、etcd、minio、NATS、Postgres、Prometheus、Redis、S3 等 11 个插件模块已移除指向根目录的 micro/v3 local replace，继续 require 各自原有的已发布 v3 版本。这使它们成为独立 legacy 发布面；插件构建结果逐个记录，不把 go.mod 配置修改当作插件已完成 v6 迁移。
+
+本机验证时外网代理、direct GitHub 和 sumdb 均不可用，插件未进入有效编译，micro/v3 go.sum 项也未能从可信来源取得。因此当前只能认定“local replace 移除完成”，不能认定插件构建验收完成；网络恢复后需补校验项并重跑。
+
 ## 8. 持续记录规范
 
 每个后续切片至少记录：

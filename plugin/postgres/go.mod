@@ -9,4 +9,3 @@ require (
 	github.com/stretchr/testify v1.7.0
 )
 
-replace github.com/micro-community/micro/v3 => ../..

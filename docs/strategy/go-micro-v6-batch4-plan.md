@@ -67,6 +67,10 @@ Batch 3 后的机械扫描结果：
 - 不修改插件业务代码，不在本批升级其依赖。
 - 记录哪些插件做了构建验证、哪些只做了配置检查。
 
+实际落地：已移除 11 个插件模块中指向根目录的 micro/v3 local replace：cockroach、etcd、minio、nats/broker、nats/stream、postgres、prometheus、redis/blocklist、redis/broker、redis/stream、s3。require 的已发布 v3 版本和插件代码保持不变。
+
+验证状态：配置修改完成，插件编译验证被网络阻塞。默认 goproxy.cn、proxy.golang.org、direct GitHub 和 sum.golang.org 均出现超时或旧版本不可用；移除 replace 后需要的 micro/v3 go.sum 项未能从可信来源取得。没有手写校验项，也没有把 setup/network failure 当作插件代码不兼容。cockroach 目录只有 go.mod、没有 Go package，其余模块均未完成有效编译。待网络恢复后必须补 go.sum 并逐模块重跑。
+
 验收：根目录不再承担旧插件的隐式本地替换目标；插件保持独立 legacy 状态。
 
 ### 4.3 根模块原子切换 `/v3` → `/v6`

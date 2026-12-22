@@ -13,7 +13,6 @@ require (
 	google.golang.org/genproto v0.0.0-20220208230804-65c12eb4c068 // indirect
 )
 
-replace github.com/micro-community/micro/v3 => ../..
 
 replace github.com/coreos/bbolt => go.etcd.io/bbolt v1.3.5
 
