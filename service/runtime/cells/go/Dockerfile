@@ -1,10 +1,7 @@
 FROM golang:1.18
 
 WORKDIR /
-RUN apt-get update && \
-    apt-get upgrade -y && \
-    apt-get install -y git && \
-    git version
+RUN git version
 
 # install the entrypoint helper (finds the main.go)
 COPY util util

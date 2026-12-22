@@ -153,3 +153,7 @@ Batch 4 工程迁移完成不代表已经发布：旧插件仍有各自编译问
 - 多进程：MCP、API、A2A、Agent CLI 均完成真实 RPC；使用 8443 network proxy。
 - gateway client：Call/Stream 显式启用 ServiceToken，解决下游 401；入口 Bearer 不等于下游身份透传。
 - 旧平台全局 flags 转发和默认 8081 proxy 问题未修复，实验性参数顺序改动已撤回。
+
+## 远端 CI 工具链修复
+
+首次 `master` 推送后，Downstream、Dependency Graph 和 Pages 成功；Push cells 因 Go 1.18 Bullseye 镜像 apt upgrade 包 404 失败，Kubernetes profile 因 Go 1.15 无法解析 go 1.26.0 失败。已将 cells Dockerfile 简化为使用镜像自带 git，并将 test/Dockerfile 对齐 Go 1.27/Alpine 3.22。本机无 Docker，镜像修复需由后续 GitHub Actions 实测。
