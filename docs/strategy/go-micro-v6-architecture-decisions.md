@@ -108,7 +108,7 @@ compat/v3
 
 ## 4. compat/v3：兼容是有边界的产品能力
 
-### 6.1 设计原则
+### 4.1 设计原则
 
 兼容层类似“旧程序兼容模式”，目标是让明确支持的旧用法继续工作，而不是承诺所有内部实现永久兼容。
 
@@ -120,7 +120,7 @@ compat/v3
 - 每项兼容能力都有行为测试。
 - Batch 4 再收敛为独立入口，保证幂等且不覆盖用户显式配置。
 
-### 6.2 当前支持范围
+### 4.2 当前支持范围
 
 - `WrapClient`：请求、响应、stream、codec、CallOptions、ServiceToken。
 - `WrapServer`：公开 unary handler 注册到 legacy server。

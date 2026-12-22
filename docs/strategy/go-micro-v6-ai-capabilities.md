@@ -4,7 +4,9 @@
 
 ## 1. AI 协议实现与验证要点
 
-### 8.1 MCP
+MCP、A2A 已通过 legacy registry/client 的真实后端 RPC 集成测试；测试会检查 MCP `isError`，避免把协议层成功误判为工具调用成功。
+
+### 1.1 MCP
 
 除基础 tools/list、tools/call 外，公开 API 已验证：
 
@@ -15,7 +17,7 @@
 
 限制：stdio transport 当前直接绑定 `os.Stdin/os.Stdout`，进程内测试困难；后续应提供可注入 IO 或子进程测试，而不是宣称 stdio 已完成端到端验证。
 
-### 8.2 A2A
+### 1.2 A2A
 
 流式响应不是简单把完整 Task 重复发送。已验证事件序列：
 
@@ -27,7 +29,7 @@
 
 Push URL 默认执行 SSRF 防护，loopback/private/link-local 等目标会被拒绝；测试通过显式策略放行受信任的 httptest receiver。不能为了让测试通过而默认放开 loopback。
 
-### 8.3 Agent
+### 1.3 Agent
 
 已验证的不是单一 mock Ask，而是生命周期：
 
@@ -39,7 +41,7 @@ Push URL 默认执行 SSRF 防护，loopback/private/link-local 等目标会被�
 
 所有测试使用 mock provider，无外部模型请求。真实 provider 仍需环境变量门控验证，不能用 mock 结果替代真实网络验证。
 
-### 8.4 Web
+### 1.4 Web
 
 公开 Web 已验证 HTTP handler、SSE、静态目录和自签名 TLS。
 

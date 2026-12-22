@@ -92,7 +92,34 @@ CLI 边界增加很薄的 `jsonGatewayClient` 装饰器，只在 `NewRequest` �
 
 如果只验证公开 memory registry，这个问题不会暴露；必须使用 legacy registry 做集成测试。
 
-### 3.4 当前 CLI
+### 3.4 raw Frame 必须跨兼容层转换
+
+公开 MCP/A2A/API 使用 `codec/bytes.Frame` 传原始 JSON，legacy mucp 只对 `util/codec/bytes.Frame` 特判为 raw body。两种 Frame 类型名称相同但 Go 类型不同，直接传公开 Frame 会被 JSON codec 编码成 `{"Data":...}`，后端因此报未知字段。
+
+`WrapClient` 现已在 NewRequest、Call response、stream Send/Recv 中做双向转换，并有真实 legacy Alert RPC 测试。这个问题也暴露了测试断言原则：MCP 后端 RPC 失败可能仍返回 HTTP 200 和 JSON-RPC result，只是 `result.isError=true`；测试必须检查业务结果，不能只检查外层传输成功。
+
+### 3.5 CallOptions 零值不能覆盖 legacy 默认值
+
+公开 CallOptions 未设置字段时都是零值。兼容层原先把 `RequestTimeout=0` 等值无条件写入 legacy CallOptions，导致没有 context deadline 的调用立即 `context deadline exceeded`。
+
+现在只有非零/非空选项才覆盖 legacy 默认值；ServiceToken 只有启用时才映射 AuthToken。无 context deadline 的 raw Frame 调用已纳入测试。语义边界是：兼容层零值表示继承 legacy 默认，不用于显式禁用超时或重试。
+
+### 3.6 legacy endpoint 命名规范化
+
+legacy registry 常见 endpoint 名为 `Alert_ReportEvent`，公开 RPC NewRequest 需要 `Alert.ReportEvent`。`WrapRegistry` 在公开 Service 转换中把 legacy `<Handler>_<Method>` 规范为 `<Handler>.<Method>`，使 MCP schema resolver 和 model.Tools 发现和调用使用同一 canonical 名称。该规则针对 legacy 生成绑定格式，不能当作任意下划线名称的通用转换。
+
+### 3.7 gateway/api 的自有最小扩展
+
+上游 `gateway/api` 只提供 HTTP Server/Mux 生命周期，没有动态 HTTP→RPC 路由。为避免复制旧 API 平台，新增公开 `NewRPCHandler` 作为本仓库自有扩展：
+
+```json
+POST /rpc
+{"service":"greeter","endpoint":"Greeter.Hello","request":{"name":"micro"}}
+```
+
+它只做 JSON body 到 RPC raw Frame 的转换、4 MiB body 限制、可选超时和 RPC 错误响应；路由、鉴权、CORS 和更复杂 REST 映射仍由调用方负责。`micro api` 在此之上只增加 `/health`、可选 Bearer token 和 CLI 配置。
+
+### 3.8 当前 CLI
 
 ```sh
 micro mcp --address :3000

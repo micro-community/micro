@@ -50,9 +50,11 @@
 
 - `micro mcp`：公开 MCP gateway，支持地址、Bearer token、Origin 白名单和工具白名单。
 - `micro a2a`：公开 A2A gateway，支持地址和公开 Base URL。
+- `micro api`：自有最小 `POST /rpc` JSON→RPC gateway，支持 Bearer token 与请求超时。
 - `micro agent list`：发现 registry 中的 agent（含 legacy node metadata）。
 - `micro agent ask`：公开 `Agent.Chat` 调用，支持指定节点、超时和 raw/json 输出。
-- 网关与 agent 命令均通过 `compat/v3` 接入现有 legacy registry/client；已有真实 legacy 服务发现与 RPC 集成测试。
+- 网关与 agent 命令均通过 `compat/v3` 接入现有 legacy registry/client；已有真实 legacy 服务发现与 MCP/A2A/API/Agent.Chat RPC 集成测试。
+- 已修复 raw Frame 转换、legacy endpoint 命名和 CallOptions 零值覆盖默认超时三个 AI gateway 兼容问题。
 
 ## 当前状态
 
@@ -83,7 +85,7 @@
 
 ## 下一步顺序
 
-1. **Batch 3 收尾**：补 gateway/api CLI、MCP stdio 可注入 IO、Agent StreamChat 兼容边界与真实 provider 环境变量门控验证。
+1. **Batch 3 收尾**：补 MCP stdio 可注入 IO、Agent StreamChat 兼容边界与真实 provider 环境变量门控验证。
 2. **Batch 4 兼容收敛与清理**：模块路径 `/v3` → `/v6`、全量 proto 重生成、核心删除 `toV6Xxx`/旧适配、`compat/v3` 单一入口包（import 即补全兼容能力、幂等、不覆盖显式配置）、旧平台服务冻结/清理。
 
 ## 验收命令
