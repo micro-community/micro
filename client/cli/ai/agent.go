@@ -4,6 +4,9 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
+	"fmt"
+	"io"
+	"os"
 	"sort"
 	"strings"
 	"time"
@@ -103,12 +106,68 @@ func runAgentAsk(c *cli.Context, args []string) ([]byte, error) {
 	return json.MarshalIndent(response, "", "  ")
 }
 
+func streamAgentChat(ctx context.Context, service agentpb.AgentService, request *agentpb.ChatRequest, writer io.Writer, opts ...publicclient.CallOption) error {
+	stream, err := service.StreamChat(ctx, request, opts...)
+	if err != nil {
+		return err
+	}
+	defer stream.Close()
+	for {
+		response, err := stream.Recv()
+		if err == io.EOF {
+			return nil
+		}
+		if err != nil {
+			return err
+		}
+		if _, err := io.WriteString(writer, response.Reply); err != nil {
+			return err
+		}
+	}
+}
+
+func runAgentStream(c *cli.Context) error {
+	args := c.Args().Slice()
+	if len(args) < 2 {
+		return errors.New("usage: micro agent stream <name> <message>")
+	}
+	timeout, err := time.ParseDuration(c.String("request_timeout"))
+	if err != nil {
+		return err
+	}
+	ctx, cancel := context.WithTimeout(context.Background(), timeout)
+	defer cancel()
+	opts := []publicclient.CallOption{publicclient.WithServiceToken()}
+	if address := c.String("address"); address != "" {
+		opts = append(opts, publicclient.WithAddress(address))
+	}
+	service := agentpb.NewAgentService(args[0], compatv3.WrapClient(legacyclient.DefaultClient))
+	writer := io.Writer(os.Stdout)
+	if c.App.Writer != nil {
+		writer = c.App.Writer
+	}
+	if err := streamAgentChat(ctx, service, &agentpb.ChatRequest{Message: strings.Join(args[1:], " ")}, writer, opts...); err != nil {
+		return err
+	}
+	_, err = fmt.Fprintln(writer)
+	return err
+}
+
 func init() {
 	cmd.Register(&cli.Command{
 		Name:  "agent",
 		Usage: "Interact with registered agents",
 		Subcommands: []*cli.Command{
 			{Name: "list", Usage: "List registered agents", Action: cliutil.Print(runAgentList)},
+			{
+				Name:   "stream",
+				Usage:  "Stream an agent reply, e.g. micro agent stream assistant 'hello'",
+				Action: runAgentStream,
+				Flags: []cli.Flag{
+					&cli.StringFlag{Name: "address", EnvVars: []string{"MICRO_ADDRESS"}, Usage: "Call a specific agent node"},
+					&cli.StringFlag{Name: "request_timeout", Value: "30s", Usage: "Agent stream timeout"},
+				},
+			},
 			{
 				Name:   "ask",
 				Usage:  "Ask an agent, e.g. micro agent ask assistant 'hello'",

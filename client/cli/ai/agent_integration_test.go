@@ -1,6 +1,7 @@
 package ai
 
 import (
+	"bytes"
 	"context"
 	"net/http/httptest"
 	"testing"
@@ -27,6 +28,18 @@ func (cliAgentHandler) Chat(_ context.Context, req *agentpb.ChatRequest, rsp *ag
 	return nil
 }
 
+func (cliAgentHandler) StreamChat(_ context.Context, stream agentpb.Agent_StreamChatStream) error {
+	req, err := stream.Recv()
+	if err != nil {
+		return err
+	}
+	if err := stream.Send(&agentpb.ChatResponse{Reply: "pong: "}); err != nil {
+		return err
+	}
+	time.Sleep(20 * time.Millisecond)
+	return stream.Send(&agentpb.ChatResponse{Reply: req.Message})
+}
+
 func TestAgentListAndChatThroughLegacyServices(t *testing.T) {
 	reg := legacyregistry.NewRegistry()
 	legacy := legacymucp.NewServer(
@@ -36,7 +49,7 @@ func TestAgentListAndChatThroughLegacyServices(t *testing.T) {
 		legacyserver.Metadata(map[string]string{"type": "agent", "services": "task, project"}),
 		legacyserver.Transport(legacytransport.NewTransport()),
 	)
-	if err := agentpb.RegisterAgentHandler(compatv3.WrapServer(legacy), cliAgentHandler{}); err != nil {
+	if err := compatv3.RegisterAgentHandler(legacy, cliAgentHandler{}); err != nil {
 		t.Fatal(err)
 	}
 	if err := legacy.Start(); err != nil {
@@ -82,7 +95,7 @@ func TestAgentListAndChatThroughLegacyServices(t *testing.T) {
 		BaseURL:  "http://legacy-a2a",
 	}).Handler())
 	defer gateway.Close()
-	task, err := a2a.NewClient(gateway.URL + "/agents/legacy-agent").SendMessage(ctx, a2a.Message{
+	task, err := a2a.NewClient(gateway.URL+"/agents/legacy-agent").SendMessage(ctx, a2a.Message{
 		Role: "user", Kind: "message", MessageID: "a2a-1", Parts: []a2a.Part{{Kind: "text", Text: "a2a"}},
 	})
 	if err != nil {
@@ -90,5 +103,13 @@ func TestAgentListAndChatThroughLegacyServices(t *testing.T) {
 	}
 	if task.Status.State != "completed" || len(task.Artifacts) == 0 || task.Artifacts[0].Parts[0].Text != "pong: a2a" {
 		t.Fatalf("A2A task = %+v", task)
+	}
+
+	var streamed bytes.Buffer
+	if err := streamAgentChat(ctx, service, &agentpb.ChatRequest{Message: "stream"}, &streamed, publicclient.WithServiceToken()); err != nil {
+		t.Fatal(err)
+	}
+	if streamed.String() != "pong: stream" {
+		t.Fatalf("streamed reply = %q", streamed.String())
 	}
 }
