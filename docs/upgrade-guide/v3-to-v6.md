@@ -77,11 +77,12 @@ Legacy nested plugin modules remain on published Micro v3 versions. They are not
 
 The root module has passed build, vet and 86 test packages, module verification, upstream snapshot checks and full proto regeneration.
 
-The following are not verified for this preview:
+The following boundaries apply to this preview:
 
-- Independent builds of legacy plugins and dep-test.
-- A full multi-process `micro server` deployment.
-- Live external model provider calls; only opt-in gated tests are provided.
+- dep-test compiles after its independent modernization fix.
+- Only redis/blocklist passed the legacy plugin trial. Other plugins retain their own compile, API and dependency issues; they are not claimed as v6-ready.
+- A baseline multi-process `micro server` deployment passed MCP/API/A2A/Agent RPC verification through network proxy 8443. The legacy global-flag forwarding issue and default 8081 proxy issue remain known limitations.
+- Live external model provider calls were not executed; only opt-in gated tests are provided.
 
 The local scan reports six Go standard library vulnerabilities in Go 1.27.4, fixed in Go 1.27.5. Use Go 1.27.5 or later for release builds when available.
 

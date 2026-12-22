@@ -155,3 +155,10 @@ python3 scripts/sync_gmicro_v6.py ... --check
 - 根模块重命名保持单一原子提交，避免半 `/v3`、半 `/v6` 状态。
 - 插件冻结、spike 删除、核心适配删除和平台服务删除均可独立 revert。
 - 不在迁移提交中混入无关依赖升级或功能修改。
+
+## 6. 发布前补验结果
+
+- redis/blocklist 在临时 Micro v3.10.13 modfile 下通过；cockroach 无 Go package。
+- nats/redis/etcd/postgres 等插件存在未使用 encoding/json import；s3/minio 测试缺少 io；minio 未实现新版 BlobStore.List；prometheus 遇到 sonic/Go relocation 错误。这些是各 legacy 插件自身修复项，不属于根模块原子迁移。
+- dep-test 已完成独立现代化修复并全部编译通过。
+- 多进程 AI gateway 验证通过；ServiceToken 下游认证修复已加入回归测试。旧平台 8081 proxy 和全局 flags 转发问题保持开放。

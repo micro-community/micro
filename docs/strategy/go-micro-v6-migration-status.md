@@ -96,7 +96,7 @@
 | MCP/A2A/API/Agent legacy 集成 | 通过真实后端 RPC 测试 |
 | MCP stdio / Agent.StreamChat | 子进程与 legacy 流式测试通过 |
 | 真实 provider | 门控测试已提供；默认 skip，未发起外部请求 |
-| 完整 micro server 多进程部署 | 未实测 |
+| 完整 micro server 多进程部署 | 已验证基线 server + 8443；旧 8081 proxy/全局 flags 转发问题仍存在 |
 | `govulncheck ./...` | 本机 Go 1.27.4 标准库 6 条，均在 Go 1.27.5 修复；无代码实际调用的模块漏洞 |
 
 Batch 3 可以进入完成状态，但“真实模型网络调用”和“完整 micro server 多进程部署”不能写成已验证。
@@ -142,6 +142,14 @@ python3 scripts/sync_gmicro_v6.py --help
 | `go mod verify` | all modules verified |
 | `govulncheck ./...` | Go 1.27.4 标准库 6 条，Go 1.27.5 修复；无实际调用的模块漏洞 |
 
-Batch 4 工程迁移完成不代表已经发布：旧插件和 dep-test 独立构建、真实 provider、完整 micro server 多进程部署仍未完成；`cmd/version.go` 版本号未改；没有远端推送、tag 或发布。
+Batch 4 工程迁移完成不代表已经发布：旧插件仍有各自编译问题；真实 provider 未执行。dep-test 已修复并编译通过，多进程基线场景已验证；`cmd/version.go` 版本号未改；没有远端推送、tag 或发布。
 
 已确认按 v6.0.0-alpha.1 准备预览；升级与发布说明见 `docs/upgrade-guide/v3-to-v6.md`，稳定 v6.0.0 仍需发布边界和部署验收评审。
+
+## 发布前补验更新
+
+- dep-test：修复 go_package、proto 重生成、Go 1.26、Micro v3.10.13 和 import alias 后，`go test ./...` 全部编译通过。
+- 旧插件：redis/blocklist 通过；cockroach 无 Go package；其余插件的既有编译/API/依赖问题已分类记录，未宣称通过。
+- 多进程：MCP、API、A2A、Agent CLI 均完成真实 RPC；使用 8443 network proxy。
+- gateway client：Call/Stream 显式启用 ServiceToken，解决下游 401；入口 Bearer 不等于下游身份透传。
+- 旧平台全局 flags 转发和默认 8081 proxy 问题未修复，实验性参数顺序改动已撤回。

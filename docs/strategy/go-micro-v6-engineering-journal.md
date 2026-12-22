@@ -127,7 +127,7 @@ micro mcp --auth-token <token> --allowed-origin https://example.com --tool <name
 micro a2a --address :4000 --base-url https://agents.example.com
 micro agent list
 micro agent ask assistant "hello"
-micro agent ask assistant "hello" --output raw
+micro agent ask --output raw assistant "hello"
 micro agent stream assistant "hello"
 ```
 
@@ -235,7 +235,17 @@ Batch 3 最近一次全量结果为 87 个测试包通过；上游固定快照 `
 
 公开 facade 全量重生成无 diff，证明机械路径迁移与生成器输出一致。`go mod tidy` 清理旧间接依赖和过期 sum 后，`go mod tidy -diff` 为 0，`go mod verify` 通过。预检脚本将 compat/v3 中的历史模块名称注释纳入排除边界，最终根模块 `/v3` 残留为 0。
 
-## 13. 持续记录规范
+## 13. 发布前多进程验证发现的认证边界
+
+真实 micro server 多进程验证中，MCP/API 的 HTTP Bearer 校验成功并不代表下游 RPC 已认证。公开 gateway 原始调用未启用 ServiceToken 时，registry 返回 401 An account is required。CLI `jsonGatewayClient` 现对 Call 和 Stream 显式追加 WithServiceToken，使用 gateway 进程配置的登录身份访问下游；HTTP Bearer 是 gateway 入口认证，不会自动透传为下游用户身份。
+
+验证结果：MCP 发现 50 个工具并成功调用 Registry.ListServices；API 无 token 返回 401、带 token 成功 RPC；A2A Agent Card/message/send 和 agent list/stream 成功。
+
+旧平台还存在两个部署限制：设置全局 CLI flags 时 server 的子命令参数转发会失败；默认 proxy 进程未监听 8081。本次通过未设置全局 flags 的基线 server 和 network proxy 8443 完成验证，参数顺序实验未保留，不能写成这些问题已修复。
+
+旧插件验证不是全绿：redis/blocklist 通过，cockroach 无 Go package；其他插件暴露未使用 import、测试缺少 io、minio BlobStore.List 接口漂移和 sonic/Go 兼容问题。补验记录事实，不扩大为整个旧插件生态修复。dep-test 通过 proto 重生成、go_package、Go 1.26、v3.10.13 和 import alias 修复后全部编译通过。
+
+## 14. 持续记录规范
 
 每个后续切片至少记录：
 
@@ -252,7 +262,7 @@ Batch 3 最近一次全量结果为 87 个测试包通过；上游固定快照 `
 
 原则：先记录事实，再提炼经验；模拟数据与真实网络验证分开；发现偏差时更新本文，不只更新完成状态。
 
-## 14. 可衍生系列文章主题
+## 15. 可衍生系列文章主题
 
 1. 为什么我们选择“参考 v6 重构”，而不是直接依赖或全局重命名。
 2. 固定上游快照 + Apache-2.0 PROVENANCE 的可维护复制模式。

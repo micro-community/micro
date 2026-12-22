@@ -50,3 +50,16 @@ Push URL 默认执行 SSRF 防护，loopback/private/link-local 等目标会被�
 公开 Web 已验证 HTTP handler、SSE、静态目录和自签名 TLS。
 
 需要保留的事实：当前上游 Web Options 仍保留对 upstream `micro.Service` 的依赖。通过显式 Registry 注入可以满足当前使用，但不能据此宣称“Web 已完全去除 root micro.Service 耦合”。该耦合仍是后续裁剪项。
+
+## 2. 多进程部署验证
+
+使用独立 micro server、MCP/A2A/API gateway 和临时 Agent 服务完成验证：
+
+- MCP tools/list 发现 50 个工具，tools/call 调用 Registry.ListServices 成功。
+- API /rpc 无 Bearer 返回 401，带 Bearer 和进程 ServiceToken 后 RPC 成功。
+- A2A Agent Card 和 message/send 返回临时 Agent 的真实回复。
+- `micro agent list` 与 `micro agent stream` 成功。
+
+入口 Bearer 与下游身份是两层：CLI gateway client 对 Call/Stream 启用 ServiceToken，使用 gateway 进程配置的登录身份；不会把入口 Bearer 自动透传为下游用户身份。
+
+已知旧平台限制：全局 CLI flags 的子命令转发问题和默认 8081 proxy 未监听问题仍存在；本次使用基线 server 与 network proxy 8443 验证。
