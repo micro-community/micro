@@ -36,7 +36,7 @@ client-streaming 的 `CloseAndRecv` 不能直接用完整 `Close()`：完整关�
 
 这是 Store Blob Write、Runtime Source Upload 等 client-streaming 能经兼容层工作的前提。
 
-server-streaming 和 bidi 则采用显式适配，而不是通用反射。Registry Watch、Router Watch、Broker Subscribe、Events Consume、Store List/Blob、Runtime Logs/Build/Source、Build 双向流都分别有测试。
+server-streaming 和 bidi 则采用显式适配，而不是通用反射。Registry Watch、Router Watch、Broker Subscribe、Events Consume、Store List/Blob、Runtime Logs/Build/Source、Build 双向流都分别有测试。Agent.StreamChat 也有独立适配；通用 WrapServer 看到 public server.Stream 签名时会产生注册错误日志，不能用来证明流式端点可用。
 
 ## 2. codec 与 proto 模型唯一化
 
@@ -128,6 +128,7 @@ micro a2a --address :4000 --base-url https://agents.example.com
 micro agent list
 micro agent ask assistant "hello"
 micro agent ask assistant "hello" --output raw
+micro agent stream assistant "hello"
 ```
 
 验证不仅是 `--help`：测试实际启动 legacy 服务，经兼容 registry/client 完成 MCP 服务发现与 tools/call，以及 Agent.Chat RPC。

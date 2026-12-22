@@ -39,6 +39,7 @@ Push URL 默认执行 SSRF 防护，loopback/private/link-local 等目标会被�
 - 已完成运行再次 Resume 不重放副作用。
 - StreamAsk 发出 tool_start/tool_end/token/done。
 - Session 历史、搜索与列表。
+- legacy server 上的显式 Agent.StreamChat 适配，以及 `micro agent stream` 的实际流式输出。
 
 所有测试使用 mock provider，无外部模型请求。真实 provider 仍需环境变量门控验证，不能用 mock 结果替代真实网络验证。
 

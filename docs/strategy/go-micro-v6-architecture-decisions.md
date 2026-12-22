@@ -125,7 +125,7 @@ compat/v3
 - `WrapClient`：请求、响应、stream、codec、CallOptions、ServiceToken。
 - `WrapServer`：公开 unary handler 注册到 legacy server。
 - `WrapRegistry`：Service/Node/Endpoint/Value 双向转换及 Watch。
-- 各平台服务的显式流式注册适配。
+- 各平台服务的显式流式注册适配，包括 Agent.StreamChat。
 
 不承诺：旧内部结构、实验 API、任意自定义 wrapper 的完全等价，以及未测试的 streaming 组合。
 
