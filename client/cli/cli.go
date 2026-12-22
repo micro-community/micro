@@ -13,6 +13,7 @@ import (
 	"github.com/urfave/cli/v2"
 
 	//init some basic ability
+	_ "github.com/micro-community/micro/v3/client/cli/ai"
 	_ "github.com/micro-community/micro/v3/client/cli/auth"
 	_ "github.com/micro-community/micro/v3/client/cli/config"
 	_ "github.com/micro-community/micro/v3/client/cli/gen"
