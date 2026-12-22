@@ -5,5 +5,5 @@ ENV GOPATH /go
 ENV PATH /go/bin:$PATH
 WORKDIR loader
 COPY loader .
-RUN go build  .
+RUN go mod tidy && go build .
 CMD ./loader

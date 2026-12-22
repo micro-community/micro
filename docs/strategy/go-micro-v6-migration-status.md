@@ -157,3 +157,7 @@ Batch 4 工程迁移完成不代表已经发布：旧插件仍有各自编译问
 ## 远端 CI 工具链修复
 
 首次 `master` 推送后，Downstream、Dependency Graph 和 Pages 成功；Push cells 因 Go 1.18 Bullseye 镜像 apt upgrade 包 404 失败，Kubernetes profile 因 Go 1.15 无法解析 go 1.26.0 失败。已将 cells Dockerfile 简化为使用镜像自带 git，并将 test/Dockerfile 对齐 Go 1.27/Alpine 3.22。本机无 Docker，镜像修复需由后续 GitHub Actions 实测。
+
+## 远端 CI 第二轮修复
+
+cells:go 和主 Docker 镜像已成功构建推送。cells:micro 因生产 micro 基镜像改为非 root 且无 Go 工具而失败，已改为独立 golang:1.27-alpine 构建环境。cells:v3 loader 本地 tidy 在 600 秒下载窗口超时，未留下部分模块文件；Dockerfile 改为构建时先 tidy 再 go build，需由 CI 实测。本机没有 Docker，以上镜像结果以 Actions 日志为准。

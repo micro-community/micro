@@ -1,6 +1,7 @@
-FROM crazybber/micro
+FROM golang:1.27-alpine
 
 WORKDIR /
+RUN apk add --no-cache bash git
 
 # This is just a hack to download most of the dependencies micro and go micro has
 # We don't care it's not the latest version, just an approximation
