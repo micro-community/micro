@@ -65,7 +65,7 @@
 - 模块路径仍为 `github.com/micro-community/micro/v3`，最终 `/v6` 主版本迁移未开始。
 - 根目录旧 `service` 包仍在，公开 upstream `service` facade 未建立。
 - 根 `micro` 便捷入口未建立（仓库根 `main.go` 为 package main，需单独包结构调整）。
-- Batch 2 已完成；Batch 3 的代码与离线验收已完成：公开 AI API、provider、行为验证与 MCP/A2A/API/Agent CLI 已落地。
+- Batch 2、Batch 3 已完成；Batch 4.1 已落地：根模块迁移预检脚本完成，早期 spike 独立模块已删除。
 - 遗留旧 import 主要是旧实现内部与未迁移 CLI/测试辅助代码，按计划留给 compat/v3 与 Batch 4 清理。
 
 ## 剩余旧 import 规模（非测试+测试文件，排除 spike/internal/upstream/mu）
@@ -105,8 +105,8 @@ Batch 3 可以进入完成状态，但“真实模型网络调用”和“完整
 
 Batch 4 预检与实施顺序见 `go-micro-v6-batch4-plan.md`。
 
-1. **Batch 4 启动评审**：确认模块主版本迁移、compat 单一入口与旧平台服务清理的实施顺序。
-2. **Batch 4 兼容收敛与清理**：模块路径 `/v3` → `/v6`、全量 proto 重生成、核心删除 `toV6Xxx`/旧适配、`compat/v3` 单一入口包（import 即补全兼容能力、幂等、不覆盖显式配置）、旧平台服务冻结/清理。
+1. **Batch 4.2**：冻结旧嵌套插件的依赖边界，避免根模块重命名后继续使用指向根目录的 local replace。
+2. **Batch 4.3+**：根模块原子重命名、compat 收敛与旧平台服务清理：模块路径 `/v3` → `/v6`、全量 proto 重生成、核心删除 `toV6Xxx`/旧适配、`compat/v3` 单一入口包（import 即补全兼容能力、幂等、不覆盖显式配置）、旧平台服务冻结/清理。
 
 ## 验收命令
 
