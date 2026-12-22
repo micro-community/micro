@@ -2,6 +2,7 @@
 package ai
 
 import (
+	"context"
 	"crypto/subtle"
 	"errors"
 	"net/http"
@@ -21,6 +22,16 @@ type jsonGatewayClient struct{ publicclient.Client }
 func (c jsonGatewayClient) NewRequest(service, endpoint string, body interface{}, opts ...publicclient.RequestOption) publicclient.Request {
 	opts = append(opts, publicclient.WithContentType("application/json"))
 	return c.Client.NewRequest(service, endpoint, body, opts...)
+}
+
+func (c jsonGatewayClient) Call(ctx context.Context, req publicclient.Request, rsp interface{}, opts ...publicclient.CallOption) error {
+	opts = append(opts, publicclient.WithServiceToken())
+	return c.Client.Call(ctx, req, rsp, opts...)
+}
+
+func (c jsonGatewayClient) Stream(ctx context.Context, req publicclient.Request, opts ...publicclient.CallOption) (publicclient.Stream, error) {
+	opts = append(opts, publicclient.WithServiceToken())
+	return c.Client.Stream(ctx, req, opts...)
 }
 
 func gatewayClient() publicclient.Client {

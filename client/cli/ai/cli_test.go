@@ -1,6 +1,7 @@
 package ai
 
 import (
+	"context"
 	"net/http"
 	"testing"
 
@@ -10,7 +11,8 @@ import (
 
 type captureRequestClient struct {
 	publicclient.Client
-	contentType string
+	contentType  string
+	serviceToken bool
 }
 
 func (c *captureRequestClient) NewRequest(_, _ string, _ interface{}, opts ...publicclient.RequestOption) publicclient.Request {
@@ -20,6 +22,24 @@ func (c *captureRequestClient) NewRequest(_, _ string, _ interface{}, opts ...pu
 	}
 	c.contentType = options.ContentType
 	return nil
+}
+
+func (c *captureRequestClient) Call(_ context.Context, _ publicclient.Request, _ interface{}, opts ...publicclient.CallOption) error {
+	var options publicclient.CallOptions
+	for _, opt := range opts {
+		opt(&options)
+	}
+	c.serviceToken = options.ServiceToken
+	return nil
+}
+
+func (c *captureRequestClient) Stream(_ context.Context, _ publicclient.Request, opts ...publicclient.CallOption) (publicclient.Stream, error) {
+	var options publicclient.CallOptions
+	for _, opt := range opts {
+		opt(&options)
+	}
+	c.serviceToken = options.ServiceToken
+	return nil, nil
 }
 
 func TestGatewayClientUsesJSON(t *testing.T) {
@@ -54,5 +74,23 @@ func TestAIGatewayCommandsRegistered(t *testing.T) {
 	}
 	if !seen["mcp"] || !seen["a2a"] || !seen["agent"] || !seen["api"] {
 		t.Fatalf("AI gateway commands not registered: %v", seen)
+	}
+}
+
+func TestGatewayClientUsesServiceToken(t *testing.T) {
+	capture := &captureRequestClient{}
+	client := jsonGatewayClient{Client: capture}
+	if err := client.Call(context.Background(), nil, nil); err != nil {
+		t.Fatal(err)
+	}
+	if !capture.serviceToken {
+		t.Fatal("Call did not enable ServiceToken")
+	}
+	capture.serviceToken = false
+	if _, err := client.Stream(context.Background(), nil); err != nil {
+		t.Fatal(err)
+	}
+	if !capture.serviceToken {
+		t.Fatal("Stream did not enable ServiceToken")
 	}
 }
