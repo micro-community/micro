@@ -1,6 +1,7 @@
 package api_test
 
 import (
+	"bytes"
 	"context"
 	"encoding/json"
 	"fmt"
@@ -64,6 +65,7 @@ func TestPublicGatewayAPI(t *testing.T) {
 		Address:  "127.0.0.1:0",
 		Registry: reg,
 		HandlerRegistrar: func(mux *http.ServeMux) error {
+			mux.Handle("/rpc", api.NewRPCHandler(cli, 5*time.Second))
 			mux.HandleFunc("/greet", func(w http.ResponseWriter, r *http.Request) {
 				var rsp GatewayHelloResponse
 				req := cli.NewRequest("gateway-greeter", "GatewayGreeter.Hello", &GatewayHelloRequest{Name: r.URL.Query().Get("name")})
@@ -92,5 +94,19 @@ func TestPublicGatewayAPI(t *testing.T) {
 	}
 	if got.Message != "hello public" {
 		t.Fatalf("unexpected response: %+v", got)
+	}
+
+	rpcBody := `{"service":"gateway-greeter","endpoint":"GatewayGreeter.Hello","request":{"name":"rpc"}}`
+	rpcResp, err := http.Post(fmt.Sprintf("http://%s/rpc", gw.Addr()), "application/json", bytes.NewBufferString(rpcBody))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer rpcResp.Body.Close()
+	var rpcGot GatewayHelloResponse
+	if err := json.NewDecoder(rpcResp.Body).Decode(&rpcGot); err != nil {
+		t.Fatal(err)
+	}
+	if rpcResp.StatusCode != http.StatusOK || rpcGot.Message != "hello rpc" {
+		t.Fatalf("unexpected rpc response: status=%d body=%+v", rpcResp.StatusCode, rpcGot)
 	}
 }
