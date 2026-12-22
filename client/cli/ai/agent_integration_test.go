@@ -1,0 +1,76 @@
+package ai
+
+import (
+	"context"
+	"testing"
+	"time"
+
+	agentpb "github.com/micro-community/micro/v3/agent/proto"
+	publicclient "github.com/micro-community/micro/v3/client"
+	compatv3 "github.com/micro-community/micro/v3/compat/v3"
+	legacyclient "github.com/micro-community/micro/v3/service/client"
+	legacymucpclient "github.com/micro-community/micro/v3/service/client/mucp"
+	legacytransport "github.com/micro-community/micro/v3/service/network/transport/http"
+	legacyregistry "github.com/micro-community/micro/v3/service/registry/memory"
+	legacyserver "github.com/micro-community/micro/v3/service/server"
+	legacymucp "github.com/micro-community/micro/v3/service/server/mucp"
+)
+
+type cliAgentHandler struct{}
+
+func (cliAgentHandler) Chat(_ context.Context, req *agentpb.ChatRequest, rsp *agentpb.ChatResponse) error {
+	rsp.Reply = "pong: " + req.Message
+	rsp.Agent = "legacy-agent"
+	rsp.RunId = "run-1"
+	return nil
+}
+
+func TestAgentListAndChatThroughLegacyServices(t *testing.T) {
+	reg := legacyregistry.NewRegistry()
+	legacy := legacymucp.NewServer(
+		legacyserver.Name("legacy-agent"),
+		legacyserver.Address("127.0.0.1:0"),
+		legacyserver.Registry(reg),
+		legacyserver.Metadata(map[string]string{"type": "agent", "services": "task, project"}),
+		legacyserver.Transport(legacytransport.NewTransport()),
+	)
+	if err := agentpb.RegisterAgentHandler(compatv3.WrapServer(legacy), cliAgentHandler{}); err != nil {
+		t.Fatal(err)
+	}
+	if err := legacy.Start(); err != nil {
+		t.Fatal(err)
+	}
+	defer legacy.Stop()
+
+	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+	defer cancel()
+	for {
+		agents, err := listRegisteredAgents(compatv3.WrapRegistry(reg))
+		if err != nil {
+			t.Fatal(err)
+		}
+		if len(agents) == 1 && len(agents[0].Nodes) > 0 {
+			if agents[0].Name != "legacy-agent" || len(agents[0].Skills) != 2 {
+				t.Fatalf("agent summary = %+v", agents[0])
+			}
+			break
+		}
+		if ctx.Err() != nil {
+			t.Fatal("agent not discovered")
+		}
+		time.Sleep(10 * time.Millisecond)
+	}
+
+	legacyRPC := legacymucpclient.NewClient(
+		legacyclient.ContentType("application/json"),
+		legacyclient.Registry(reg),
+	)
+	service := agentpb.NewAgentService("legacy-agent", compatv3.WrapClient(legacyRPC))
+	response, err := service.Chat(ctx, &agentpb.ChatRequest{Message: "ping"}, publicclient.WithServiceToken())
+	if err != nil {
+		t.Fatal(err)
+	}
+	if response.Reply != "pong: ping" || response.Agent != "legacy-agent" || response.RunId != "run-1" {
+		t.Fatalf("chat response = %+v", response)
+	}
+}

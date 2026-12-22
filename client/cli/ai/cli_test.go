@@ -52,7 +52,7 @@ func TestAIGatewayCommandsRegistered(t *testing.T) {
 	for _, command := range cmd.DefaultCmd.App().Commands {
 		seen[command.Name] = true
 	}
-	if !seen["mcp"] || !seen["a2a"] {
+	if !seen["mcp"] || !seen["a2a"] || !seen["agent"] {
 		t.Fatalf("AI gateway commands not registered: %v", seen)
 	}
 }
