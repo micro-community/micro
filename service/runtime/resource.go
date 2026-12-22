@@ -12,7 +12,6 @@
 //
 // Original source: github.com/micro/go-micro/v3/runtime/resource.go
 
-// Package runtime is a service runtime manager
 package runtime
 
 import "fmt"

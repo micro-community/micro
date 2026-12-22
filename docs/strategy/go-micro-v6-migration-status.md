@@ -65,7 +65,7 @@
 - 根模块路径已切换为 `github.com/micro-community/micro/v6`；根模块预检 `/v3` 残留为 0。
 - 根目录旧 `service` 包仍在，公开 upstream `service` facade 未建立。
 - 根 `micro` 便捷入口未建立（仓库根 `main.go` 为 package main，需单独包结构调整）。
-- Batch 2、Batch 3 已完成；Batch 4.1、4.3、4.4 已提交，Batch 4.5 compat 单一入口与支持矩阵已落地。Batch 4.2 旧插件编译补验仍未完成。
+- Batch 2、Batch 3 已完成；Batch 4.1、4.3、4.4、4.5 已提交，Batch 4.6 legacy 平台服务已标注冻结。Batch 4.2 旧插件编译补验仍未完成。
 - 遗留旧 import 主要是旧实现内部与未迁移 CLI/测试辅助代码，按计划留给 compat/v3 与 Batch 4 清理。
 
 ## 剩余旧 import 规模（非测试+测试文件，排除 spike/internal/upstream/mu）
@@ -105,8 +105,8 @@ Batch 3 可以进入完成状态，但“真实模型网络调用”和“完整
 
 Batch 4 预检与实施顺序见 `go-micro-v6-batch4-plan.md`。
 
-1. **Batch 4.6**：旧平台服务冻结与最小清理。
-2. **后续**：旧插件补验、发布版本号决策与最终验收。
+1. **Batch 4.7**：最终验收与发布准备。
+2. **后续**：旧插件补验、发布版本号决策；远端推送与 tag 单独授权。
 
 ## 验收命令
 

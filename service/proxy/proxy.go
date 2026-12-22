@@ -14,7 +14,11 @@
 //
 // Original source: github.com/micro/go-micro/v3/proxy/proxy.go
 
-// Package proxy is a transparent proxy built on the go-micro/server
+// Package proxy is a transparent proxy built on the legacy go-micro server.
+//
+// Deprecated: this is the legacy platform proxy, retained for existing CLI and
+// network services. It is frozen for new features; compatibility fixes remain
+// in scope.
 package proxy
 
 import (

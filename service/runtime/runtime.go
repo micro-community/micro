@@ -12,7 +12,11 @@
 //
 // Original source: github.com/micro/go-micro/v3/runtime/runtime.go
 
-// Package runtime is a service runtime manager
+// Package runtime is a service runtime manager.
+//
+// Deprecated: this is the legacy platform runtime, retained for the existing
+// CLI and runtime service. It is frozen for new features; compatibility fixes
+// remain in scope.
 package runtime
 
 import (

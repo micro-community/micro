@@ -14,7 +14,6 @@
 //
 // Original source: github.com/micro/go-micro/v3/proxy/options.go
 
-// Package proxy is a transparent proxy built on the go-micro/server
 package proxy
 
 import (
@@ -22,7 +21,7 @@ import (
 	"github.com/micro-community/micro/v6/service/router"
 )
 
-//Options for proxy
+// Options for proxy
 type Options struct {
 	// Specific endpoint to always call
 	Endpoint string
@@ -34,7 +33,7 @@ type Options struct {
 	Links map[string]client.Client
 }
 
-//Option set proxy options
+// Option set proxy options
 type Option func(o *Options)
 
 // WithEndpoint sets a proxy endpoint

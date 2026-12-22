@@ -154,6 +154,6 @@ Batch 4 必须单独处理：
 - module `/v3` → `/v6`，包括 go.mod、所有 import、proto `go_package`、生成代码、发布配置与 tag。
 - 核心删除迁移期 `toV6Xxx` 和重复旧实现。
 - `compat/v3` 独立入口、幂等、不覆盖显式配置及兼容测试。
-- 旧平台服务冻结/清理与构建发布回归。
+- 旧平台服务冻结/清理与构建发布回归；legacy service/runtime/network/proxy 已冻结，删除需独立引用与外部兼容证据。
 
 这些内容不能混进一个“大爆炸重命名”提交。

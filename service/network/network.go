@@ -12,7 +12,11 @@
 //
 // Original source: github.com/micro/go-micro/v3/network/network.go
 
-// Package network implements micro network node
+// Package network implements the legacy Micro network node.
+//
+// Deprecated: this is legacy platform networking, retained for existing CLI
+// and network/proxy services. It is frozen for new features; compatibility
+// fixes remain in scope.
 package network
 
 import (

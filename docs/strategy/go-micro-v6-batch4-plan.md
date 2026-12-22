@@ -126,6 +126,8 @@ python3 scripts/sync_gmicro_v6.py ... --check
 - runtime/network/proxy 等没有线上使用的平台服务可以优先评估，但不能在 CLI 仍依赖时直接删除。
 - 冻结与删除分开提交。
 
+实际落地：legacy `service`、runtime、network、proxy 已加 Go Deprecated package 文档并冻结新功能。反向依赖分析显示直接调用方数量分别为 13、12、5、11，不能删除。`service/build/client` 虽无仓内直接调用方，但属于公开库包，也未删除。本批没有为制造“清理完成”而删除公开契约；后续删除需逐个通过引用和外部兼容评审。
+
 ### 4.7 最终验收与发布准备
 
 - 根构建、vet、全量测试、上游同步 check、预检脚本。
