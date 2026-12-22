@@ -65,7 +65,7 @@
 - 模块路径仍为 `github.com/micro-community/micro/v3`，最终 `/v6` 主版本迁移未开始。
 - 根目录旧 `service` 包仍在，公开 upstream `service` facade 未建立。
 - 根 `micro` 便捷入口未建立（仓库根 `main.go` 为 package main，需单独包结构调整）。
-- Batch 2 已完成；Batch 3 正在收尾：公开 AI API、行为验证与 MCP/A2A/Agent CLI 已落地。
+- Batch 2 已完成；Batch 3 的代码与离线验收已完成：公开 AI API、provider、行为验证与 MCP/A2A/API/Agent CLI 已落地。
 - 遗留旧 import 主要是旧实现内部与未迁移 CLI/测试辅助代码，按计划留给 compat/v3 与 Batch 4 清理。
 
 ## 剩余旧 import 规模（非测试+测试文件，排除 spike/internal/upstream/mu）
@@ -86,9 +86,24 @@
 - 仍有旧生成代码的位置：`cmd/usage/proto`、`service/network/mucp/proto`、`service/server/grpc/proto/test`、`test/dep-test/...`（非正式服务）。
 - 上述旧包在 Batch 4 处理：公开 API 完全采用 v6 后，兼容能力收敛到独立入口包 `compat/v3`，核心路径删除 `toV6Xxx`/旧适配。
 
+## Batch 3 验收结论
+
+| 项目 | 结果 |
+|---|---|
+| `go build ./...` / `go vet ./...` | 通过 |
+| `go test -count=1 ./...` | 87 个测试包通过 |
+| 上游固定快照 `--check` | 通过：272 文件、76 包 |
+| MCP/A2A/API/Agent legacy 集成 | 通过真实后端 RPC 测试 |
+| MCP stdio / Agent.StreamChat | 子进程与 legacy 流式测试通过 |
+| 真实 provider | 门控测试已提供；默认 skip，未发起外部请求 |
+| 完整 micro server 多进程部署 | 未实测 |
+| `govulncheck ./...` | 本机 Go 1.27.4 标准库 6 条，均在 Go 1.27.5 修复；无代码实际调用的模块漏洞 |
+
+Batch 3 可以进入完成状态，但“真实模型网络调用”和“完整 micro server 多进程部署”不能写成已验证。
+
 ## 下一步顺序
 
-1. **Batch 3 收尾**：完整 micro server 多进程场景；真实 provider 已提供环境变量门控测试，但外部模型调用需单独授权和凭据，目前未实测。
+1. **Batch 4 启动评审**：确认模块主版本迁移、compat 单一入口与旧平台服务清理的实施顺序。
 2. **Batch 4 兼容收敛与清理**：模块路径 `/v3` → `/v6`、全量 proto 重生成、核心删除 `toV6Xxx`/旧适配、`compat/v3` 单一入口包（import 即补全兼容能力、幂等、不覆盖显式配置）、旧平台服务冻结/清理。
 
 ## 验收命令

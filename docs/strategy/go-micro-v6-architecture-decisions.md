@@ -131,13 +131,7 @@ compat/v3
 
 ## 5. 后续批次与文章边界
 
-Batch 3 收尾候选：
-
-- gateway/api CLI 薄封装。
-- MCP stdio 可注入 IO 与端到端测试。
-- Agent StreamChat 的 CLI/compat 边界。
-- 真实 provider 环境变量门控测试。
-- 完整 micro server 多进程 AI gateway 场景。
+Batch 3 已完成公开 AI facade、provider、MCP/A2A/API/Agent CLI、协议与 legacy 集成测试。真实 provider 仅提供门控测试且未执行；完整 micro server 多进程场景留作独立部署验收，不阻碍进入 Batch 4 设计评审，但不得作为已验证能力发布。
 
 Batch 4 必须单独处理：
 
