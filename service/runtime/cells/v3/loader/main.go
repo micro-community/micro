@@ -1,17 +1,15 @@
 package main
 
 import (
-	compatv3 "github.com/micro-community/micro/v3/compat/v3"
 	"io"
 	"os"
 	"os/exec"
 	"os/signal"
 	"syscall"
 
-	publicclient "github.com/micro-community/micro/v3/client"
 	pbRuntime "github.com/micro-community/micro/v3/proto/runtime"
 	"github.com/micro-community/micro/v3/service"
-	legacyclient "github.com/micro-community/micro/v3/service/client"
+	"github.com/micro-community/micro/v3/service/client"
 	"github.com/micro-community/micro/v3/service/context"
 	"github.com/micro-community/micro/v3/service/logger"
 )
@@ -19,7 +17,7 @@ import (
 func main() {
 	// setup the client
 	srv := service.New()
-	cli := pbRuntime.NewBuildService("runtime", compatv3.WrapClient(srv.Client()))
+	cli := pbRuntime.NewBuildService("runtime", srv.Client())
 
 	// get the name and version of the service, these are injected by the runtime manager
 	name := getEnv("MICRO_SERVICE_NAME")
@@ -28,7 +26,7 @@ func main() {
 	// stream the binary from the runtime
 	logger.Infof("Downloading service %v:%v", name, version)
 	svc := &pbRuntime.Service{Name: name, Version: version}
-	stream, err := cli.Read(context.DefaultContext, svc, publicclient.WithServiceToken())
+	stream, err := cli.Read(context.DefaultContext, svc, client.WithAuthToken())
 	if err != nil {
 		logger.Fatalf("Error starting stream: %v", err)
 	}

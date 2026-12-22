@@ -161,3 +161,7 @@ Batch 4 工程迁移完成不代表已经发布：旧插件仍有各自编译问
 ## 远端 CI 第二轮修复
 
 cells:go 和主 Docker 镜像已成功构建推送。cells:micro 因生产 micro 基镜像改为非 root 且无 Go 工具而失败，已改为独立 golang:1.27-alpine 构建环境。cells:v3 loader 本地 tidy 在 600 秒下载窗口超时，未留下部分模块文件；Dockerfile 改为构建时先 tidy 再 go build，需由 CI 实测。本机没有 Docker，以上镜像结果以 Actions 日志为准。
+
+## 远端 CI 第三轮修复
+
+cells:micro 在 Go 官方镜像中已有 /go，不能直接 mkdir go，已改为 clone 到 /tmp/micro。cells:v3 loader 是独立 remote v3 模块，其源码却引入了已发布 v3 中不存在的 client 与 compat/v3 包；已恢复为与 v3.10.4 匹配的 service/client 和 WithAuthToken 调用。两项均需下一轮 Actions 验证。
