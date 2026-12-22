@@ -65,7 +65,7 @@
 - 根模块路径已切换为 `github.com/micro-community/micro/v6`；根模块预检 `/v3` 残留为 0。
 - 根目录旧 `service` 包仍在，公开 upstream `service` facade 未建立。
 - 根 `micro` 便捷入口未建立（仓库根 `main.go` 为 package main，需单独包结构调整）。
-- Batch 2、Batch 3 已完成；Batch 4.1、4.3、4.4、4.5 已提交，Batch 4.6 legacy 平台服务已标注冻结。Batch 4.2 旧插件编译补验仍未完成。
+- Batch 2、Batch 3 已完成；Batch 4 根模块工程迁移与最终离线验收已完成。旧插件独立构建补验、发布版本号和发布操作仍待处理。
 - 遗留旧 import 主要是旧实现内部与未迁移 CLI/测试辅助代码，按计划留给 compat/v3 与 Batch 4 清理。
 
 ## 剩余旧 import 规模（非测试+测试文件，排除 spike/internal/upstream/mu）
@@ -105,8 +105,8 @@ Batch 3 可以进入完成状态，但“真实模型网络调用”和“完整
 
 Batch 4 预检与实施顺序见 `go-micro-v6-batch4-plan.md`。
 
-1. **Batch 4.7**：最终验收与发布准备。
-2. **后续**：旧插件补验、发布版本号决策；远端推送与 tag 单独授权。
+1. **发布前评审**：决定版本号与发布节奏，补验旧插件和完整 micro server 多进程场景。
+2. **发布操作**：远端推送、tag 与 goreleaser 均需单独授权。
 
 ## 验收命令
 
@@ -128,3 +128,20 @@ python3 scripts/sync_gmicro_v6.py --help
 - `internal/adapters/gmicro` 已删除，Go 代码中无 toV6Xxx/fromV6Xxx；删除迁移期适配测试包后全量为 86 包。
 - dep-test 为独立 legacy 夹具；旧插件和 dep-test 的独立构建仍待补验。
 - 发布版本号仍由 `cmd/version.go` 保持 `v3.10.0`，需在发布前单独决定。
+
+## Batch 4 最终离线验收
+
+| 检查 | 结果 |
+|---|---|
+| 根构建 / vet / 全量测试 | 通过，86 个测试包 |
+| 根 `/v3` 预检 | 0 残留；compat 注释与历史/嵌套模块按边界排除 |
+| 上游同步 check | 272 文件、76 包一致 |
+| proto 全量重生成 | 通过；15 个 pb.go 更新，micro/grpc 绑定无额外差异 |
+| 公开 facade 重生成 | 无 diff，幂等 |
+| `go mod tidy -diff` | 0 diff |
+| `go mod verify` | all modules verified |
+| `govulncheck ./...` | Go 1.27.4 标准库 6 条，Go 1.27.5 修复；无实际调用的模块漏洞 |
+
+Batch 4 工程迁移完成不代表已经发布：旧插件和 dep-test 独立构建、真实 provider、完整 micro server 多进程部署仍未完成；`cmd/version.go` 版本号未改；没有远端推送、tag 或发布。
+
+版本建议：若先提供预览，使用明确的预发布版本（如 v6.0.0-alpha.1）并在发布说明列出未验证项；稳定 v6.0.0 应在发布边界和部署验收评审后确定。

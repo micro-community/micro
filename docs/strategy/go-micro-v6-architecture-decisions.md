@@ -149,7 +149,7 @@ compat/v3
 
 Batch 3 已完成公开 AI facade、provider、MCP/A2A/API/Agent CLI、协议与 legacy 集成测试。真实 provider 仅提供门控测试且未执行；完整 micro server 多进程场景留作独立部署验收，不阻碍进入 Batch 4 设计评审，但不得作为已验证能力发布。
 
-Batch 4 必须单独处理：
+Batch 4 已按独立提交完成根模块工程迁移；发布前仍需处理旧插件补验、部署验收和版本决策。原计划中的关键边界：
 
 - module `/v3` → `/v6`，包括 go.mod、所有 import、proto `go_package`、生成代码、发布配置与 tag。
 - 核心删除迁移期 `toV6Xxx` 和重复旧实现。

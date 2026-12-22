@@ -136,6 +136,8 @@ python3 scripts/sync_gmicro_v6.py ... --check
 - 真实 provider 和完整 micro server 多进程场景仍按实际执行结果记录。
 - 发布 v6 tag、goreleaser 和远端推送属于单独授权事项。
 
+实际落地：全量 proto 重生成、公开 facade 幂等校验、go.mod/go.sum tidy、go mod verify、预检、上游同步 check、构建/vet/86 包测试均完成。govulncheck 仍报告 Go 1.27.4 标准库 6 条已知问题。Batch 4 根模块工程迁移完成；旧插件/dep-test 独立构建、真实 provider、多进程部署和发布版本号保留为发布前事项，未执行远端操作。
+
 ## 4. 提交边界
 
 1. 预检脚本 + spike 清理。
