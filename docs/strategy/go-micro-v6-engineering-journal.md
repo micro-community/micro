@@ -161,6 +161,7 @@ micro agent stream assistant "hello"
 | Web 基础与 SSE | `web/public_api_test.go` |
 | Web 静态目录与 TLS | `web/static_tls_public_api_test.go` |
 | Agent 基础工具 | `agent/public_api_test.go` |
+| Provider 注册与 live 门控 | `agent/provider_registration_test.go`、`model/provider_public_api_test.go`、`model/live_provider_test.go` |
 | Agent checkpoint/审批/会话 | `agent/lifecycle_public_api_test.go` |
 | CLI legacy 服务集成 | `client/cli/ai/*_test.go` |
 

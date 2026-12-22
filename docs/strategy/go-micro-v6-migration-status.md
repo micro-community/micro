@@ -11,6 +11,7 @@
 
 - 核心：client、server、registry、codec、transport、broker、selector、metadata、logger、errors。
 - AI 与状态：agent、agent/proto、model、store、gateway/api、gateway/mcp、gateway/a2a、web。
+- Model providers：anthropic、atlascloud、gemini、groq、litellm、minimax、mistral、ollama、openai、openrouter、together。
 - 支撑：auth、cache、config、events、debug/log、debug/trace。
 - 生成器：`scripts/gen_v6_public_api.go`；上游同步：`scripts/sync_gmicro_v6.py`（含 errors/protorpc 兼容补丁与 `--check`）。
 - 公共 `api/api.go` 提供 `api.WithEndpoint`（返回公开 `server.HandlerOption`）。
@@ -87,7 +88,7 @@
 
 ## 下一步顺序
 
-1. **Batch 3 收尾**：真实 provider 环境变量门控验证与完整 micro server 多进程场景；外部模型调用需单独授权和凭据。
+1. **Batch 3 收尾**：完整 micro server 多进程场景；真实 provider 已提供环境变量门控测试，但外部模型调用需单独授权和凭据，目前未实测。
 2. **Batch 4 兼容收敛与清理**：模块路径 `/v3` → `/v6`、全量 proto 重生成、核心删除 `toV6Xxx`/旧适配、`compat/v3` 单一入口包（import 即补全兼容能力、幂等、不覆盖显式配置）、旧平台服务冻结/清理。
 
 ## 验收命令

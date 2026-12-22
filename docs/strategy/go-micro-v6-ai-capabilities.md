@@ -41,7 +41,9 @@ Push URL 默认执行 SSRF 防护，loopback/private/link-local 等目标会被�
 - Session 历史、搜索与列表。
 - legacy server 上的显式 Agent.StreamChat 适配，以及 `micro agent stream` 的实际流式输出。
 
-所有测试使用 mock provider，无外部模型请求。真实 provider 仍需环境变量门控验证，不能用 mock 结果替代真实网络验证。
+常规测试使用 mock provider，无外部模型请求。公开 agent 会通过 blank imports 注册全部内置 provider；直接使用 model.New 的用户也可以显式 blank import 公开 model/openai、model/anthropic 等子包，已验证 11 个 provider 的公开注册。
+
+`model/live_provider_test.go` 提供真实 provider 门控：只有同时设置 `MICRO_TEST_LIVE_PROVIDER` 和 `MICRO_TEST_LIVE_MODEL` 才启用，可选 `MICRO_TEST_LIVE_API_KEY` 与 `MICRO_TEST_LIVE_BASE_URL`。默认全量测试跳过该用例；目前没有执行外部模型请求，不能用 mock 或 skip 结果替代真实网络验证。
 
 ### 1.4 Web
 
