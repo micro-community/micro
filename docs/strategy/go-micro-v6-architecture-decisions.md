@@ -118,7 +118,7 @@ compat/v3
 - 旧 client/server/registry 通过显式 wrapper 接入。
 - 通用 unary 与显式 streaming 分开处理。
 - 每项兼容能力都有行为测试。
-- Batch 4 再收敛为独立入口，保证幂等且不覆盖用户显式配置。
+- Batch 4 已收敛为独立入口；wrapper 不修改全局状态，重复调用不覆盖用户显式配置。
 
 ### 4.2 当前支持范围
 
@@ -128,6 +128,22 @@ compat/v3
 - 各平台服务的显式流式注册适配，包括 Agent.StreamChat。
 
 不承诺：旧内部结构、实验 API、任意自定义 wrapper 的完全等价，以及未测试的 streaming 组合。
+
+### 4.3 单一入口与支持矩阵
+
+唯一入口为 `github.com/micro-community/micro/v6/compat/v3`。package doc 汇总用法和支持范围；不增加 init/Enable 全局副作用。
+
+| 类别 | 支持内容 |
+|---|---|
+| Unary | WrapClient、WrapServer、公开生成绑定、metadata、ServiceToken |
+| Server streaming | Registry.Watch、Router.Watch、Broker.Subscribe、Events.Consume、Store.List、BlobStore.Read、Runtime.Logs、Runtime Build.Read、Agent.StreamChat |
+| Client streaming | BlobStore.Write、Runtime Source.Upload |
+| Bidirectional | proto/build Build |
+| Registry | Service/Node/Endpoint/Value、Watch、legacy endpoint canonicalization |
+| Raw JSON | codec/bytes Frame 的 request/response/stream 转换 |
+| CallOptions | 非零 address/retries/timeouts 覆盖；零值继承 legacy 默认 |
+
+不支持任意旧内部/实验 API、未显式适配的 streaming，以及与独立发布 micro/v3 模块的透明 Go 类型互换。
 
 ## 5. 后续批次与文章边界
 

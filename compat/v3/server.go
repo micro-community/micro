@@ -1,4 +1,3 @@
-// Package v3 provides isolated compatibility adapters for the legacy v3 API.
 package v3
 
 import (

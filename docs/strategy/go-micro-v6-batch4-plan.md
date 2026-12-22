@@ -117,6 +117,8 @@ python3 scripts/sync_gmicro_v6.py ... --check
 - 如增加 Enable/init 自动行为，必须幂等、不覆盖显式配置并有独立测试；不能用全局副作用替代显式 wrapper 的清晰边界。
 - 旧内部实现和实验 API 不进入承诺范围。
 
+实际落地：新增 `compat/v3/doc.go` 作为唯一 package 入口说明，并删除 server.go 中重复 package comment。选择显式 wrapper，不增加 init/Enable 全局副作用；架构文档提供 unary、server/client/bidi streaming、registry、raw Frame 和 CallOptions 支持矩阵。
+
 ### 4.6 旧平台服务冻结与最小清理
 
 - 先标记冻结和 Deprecated，整理仍被 CLI/compat 使用的依赖图。
