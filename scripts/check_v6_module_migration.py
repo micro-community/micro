@@ -11,6 +11,7 @@ LEGACY_MODULE = "github.com/micro-community/micro/v3"
 TARGET_MODULE = "github.com/micro-community/micro/v6"
 SELF = "scripts/check_v6_module_migration.py"
 HISTORY_PREFIX = "docs/strategy/"
+COMPAT_PREFIX = "compat/v3/"
 
 
 def git(root, *args):
@@ -34,6 +35,7 @@ def tracked_root_files(root):
         if not in_nested_module(name)
         and name != SELF
         and not name.startswith(HISTORY_PREFIX)
+        and not name.startswith(COMPAT_PREFIX)
         and not name.endswith("go.sum")
     ]
 
