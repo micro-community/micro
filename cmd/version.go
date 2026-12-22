@@ -12,8 +12,8 @@ var (
 	GitTag    string
 	BuildDate string
 
-	version    = "v3.10.0"
-	prerelease = "" // blank if full release
+	version    = "v6.0.0"
+	prerelease = "alpha.1" // blank if full release
 )
 
 func buildVersion() string {
