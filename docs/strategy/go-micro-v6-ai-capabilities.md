@@ -14,8 +14,9 @@ MCP、A2A 已通过 legacy registry/client 的真实后端 RPC 集成测试；�
 - WebSocket `/mcp/ws`。
 - Bearer/Auth provider、Scope、Audit。
 - 每工具限流与熔断。
+- stdio transport：通过 helper 子进程连接真实 stdin/stdout，完成 initialize、tools/list 和真实后端 tools/call。
 
-限制：stdio transport 当前直接绑定 `os.Stdin/os.Stdout`，进程内测试困难；后续应提供可注入 IO 或子进程测试，而不是宣称 stdio 已完成端到端验证。
+stdio 仍直接绑定 `os.Stdin/os.Stdout`；当前使用子进程验证，没有为测试修改上游 transport 或宣称支持可注入 IO。
 
 ### 1.2 A2A
 

@@ -20,7 +20,7 @@
 - 公开 core RPC、metadata、默认 DefaultClient/DefaultRegistry（`client/public_api_test.go`）。
 - 生成的 unary + streaming client/server（Greeter）。
 - Agent mock provider + 自定义工具；checkpoint 跨实例恢复、审批暂停/恢复、StreamAsk 工具事件、会话历史与搜索。
-- MCP tools/list + tools/call；streamable HTTP 会话、WebSocket、Auth/Scope/Audit、限流与熔断。
+- MCP tools/list + tools/call；streamable HTTP 会话、WebSocket、stdio 子进程端到端、Auth/Scope/Audit、限流与熔断。
 - A2A Agent Card + message/send → Agent.Chat RPC；增量 message/stream、tasks/get/resubscribe、推送通知与 SSRF 策略。
 - Web HTTP 服务 + SSE；静态目录与自签名 TLS。
 - gateway/api 公开路由端到端。
@@ -85,7 +85,7 @@
 
 ## 下一步顺序
 
-1. **Batch 3 收尾**：补 MCP stdio 可注入 IO、Agent StreamChat 兼容边界与真实 provider 环境变量门控验证。
+1. **Batch 3 收尾**：补 Agent StreamChat 兼容边界与真实 provider 环境变量门控验证。
 2. **Batch 4 兼容收敛与清理**：模块路径 `/v3` → `/v6`、全量 proto 重生成、核心删除 `toV6Xxx`/旧适配、`compat/v3` 单一入口包（import 即补全兼容能力、幂等、不覆盖显式配置）、旧平台服务冻结/清理。
 
 ## 验收命令

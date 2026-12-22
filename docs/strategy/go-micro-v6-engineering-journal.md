@@ -154,6 +154,7 @@ micro agent ask assistant "hello" --output raw
 | compat client/server/registry | `compat/v3/*_test.go` |
 | MCP 基础协议 | `gateway/mcp/public_api_test.go` |
 | MCP 传输与治理 | `gateway/mcp/transports_public_api_test.go` |
+| MCP stdio | `gateway/mcp/stdio_public_api_test.go` |
 | A2A 基础协议 | `gateway/a2a/public_api_test.go` |
 | A2A stream/task/push | `gateway/a2a/stream_public_api_test.go` |
 | Web 基础与 SSE | `web/public_api_test.go` |
