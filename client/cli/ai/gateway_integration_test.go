@@ -134,6 +134,9 @@ func TestMCPGatewayThroughLegacyRegistryAndClient(t *testing.T) {
 		t.Fatalf("tool call failed: %v", call)
 	}
 	callResult, _ := call["result"].(map[string]interface{})
+	if callResult["isError"] == true {
+		t.Fatalf("backend RPC failed: %v", call)
+	}
 	content, _ := callResult["content"].([]interface{})
 	if len(content) == 0 {
 		t.Fatalf("empty tool result: %v", call)

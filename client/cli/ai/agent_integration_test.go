@@ -2,12 +2,14 @@ package ai
 
 import (
 	"context"
+	"net/http/httptest"
 	"testing"
 	"time"
 
 	agentpb "github.com/micro-community/micro/v3/agent/proto"
 	publicclient "github.com/micro-community/micro/v3/client"
 	compatv3 "github.com/micro-community/micro/v3/compat/v3"
+	"github.com/micro-community/micro/v3/gateway/a2a"
 	legacyclient "github.com/micro-community/micro/v3/service/client"
 	legacymucpclient "github.com/micro-community/micro/v3/service/client/mucp"
 	legacytransport "github.com/micro-community/micro/v3/service/network/transport/http"
@@ -72,5 +74,21 @@ func TestAgentListAndChatThroughLegacyServices(t *testing.T) {
 	}
 	if response.Reply != "pong: ping" || response.Agent != "legacy-agent" || response.RunId != "run-1" {
 		t.Fatalf("chat response = %+v", response)
+	}
+
+	gateway := httptest.NewServer(a2a.New(a2a.Options{
+		Registry: compatv3.WrapRegistry(reg),
+		Client:   jsonGatewayClient{Client: compatv3.WrapClient(legacyRPC)},
+		BaseURL:  "http://legacy-a2a",
+	}).Handler())
+	defer gateway.Close()
+	task, err := a2a.NewClient(gateway.URL + "/agents/legacy-agent").SendMessage(ctx, a2a.Message{
+		Role: "user", Kind: "message", MessageID: "a2a-1", Parts: []a2a.Part{{Kind: "text", Text: "a2a"}},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if task.Status.State != "completed" || len(task.Artifacts) == 0 || task.Artifacts[0].Parts[0].Text != "pong: a2a" {
+		t.Fatalf("A2A task = %+v", task)
 	}
 }

@@ -5,8 +5,10 @@ import (
 
 	publicclient "github.com/micro-community/micro/v3/client"
 	publiccodec "github.com/micro-community/micro/v3/codec"
+	publicbytes "github.com/micro-community/micro/v3/codec/bytes"
 	legacyclient "github.com/micro-community/micro/v3/service/client"
 	legacycodec "github.com/micro-community/micro/v3/util/codec"
+	legacybytes "github.com/micro-community/micro/v3/util/codec/bytes"
 )
 
 // WrapClient exposes a legacy v3 client through the public v6 client interface.
@@ -51,7 +53,7 @@ func (a *clientAdapter) NewRequest(service, endpoint string, req interface{}, op
 	for _, opt := range opts {
 		opt(&o)
 	}
-	return request{r: a.c.NewRequest(service, endpoint, req, func(out *legacyclient.RequestOptions) {
+	return request{r: a.c.NewRequest(service, endpoint, toLegacyBody(req), func(out *legacyclient.RequestOptions) {
 		out.ContentType = o.ContentType
 		out.Stream = o.Stream
 		out.Context = o.Context
@@ -62,7 +64,7 @@ func (a *clientAdapter) toLegacyRequest(req publicclient.Request) legacyclient.R
 	if r, ok := req.(request); ok {
 		return r.r
 	}
-	return a.c.NewRequest(req.Service(), req.Endpoint(), req.Body(), func(out *legacyclient.RequestOptions) {
+	return a.c.NewRequest(req.Service(), req.Endpoint(), toLegacyBody(req.Body()), func(out *legacyclient.RequestOptions) {
 		out.ContentType = req.ContentType()
 		out.Stream = req.Stream()
 	})
@@ -74,17 +76,39 @@ func legacyCallOptions(opts []publicclient.CallOption) []legacyclient.CallOption
 		opt(&o)
 	}
 	return []legacyclient.CallOption{func(out *legacyclient.CallOptions) {
-		out.Address = o.Address
-		out.Retries = o.Retries
-		out.RequestTimeout = o.RequestTimeout
-		out.DialTimeout = o.DialTimeout
-		out.StreamTimeout = o.StreamTimeout
-		out.Context = o.Context
-		out.AuthToken = o.ServiceToken
+		if len(o.Address) > 0 {
+			out.Address = o.Address
+		}
+		if o.Retries > 0 {
+			out.Retries = o.Retries
+		}
+		if o.RequestTimeout > 0 {
+			out.RequestTimeout = o.RequestTimeout
+		}
+		if o.DialTimeout > 0 {
+			out.DialTimeout = o.DialTimeout
+		}
+		if o.StreamTimeout > 0 {
+			out.StreamTimeout = o.StreamTimeout
+		}
+		if o.Context != nil {
+			out.Context = o.Context
+		}
+		if o.ServiceToken {
+			out.AuthToken = true
+		}
 	}}
 }
 
 func (a *clientAdapter) Call(ctx context.Context, req publicclient.Request, rsp interface{}, opts ...publicclient.CallOption) error {
+	if frame, ok := rsp.(*publicbytes.Frame); ok {
+		var legacy legacybytes.Frame
+		if err := a.c.Call(ctx, a.toLegacyRequest(req), &legacy, legacyCallOptions(opts)...); err != nil {
+			return err
+		}
+		frame.Data = legacy.Data
+		return nil
+	}
 	return a.c.Call(ctx, a.toLegacyRequest(req), rsp, legacyCallOptions(opts)...)
 }
 
@@ -119,7 +143,7 @@ func (r request) Service() string     { return r.r.Service() }
 func (r request) Method() string      { return r.r.Method() }
 func (r request) Endpoint() string    { return r.r.Endpoint() }
 func (r request) ContentType() string { return r.r.ContentType() }
-func (r request) Body() interface{}   { return r.r.Body() }
+func (r request) Body() interface{}   { return fromLegacyBody(r.r.Body()) }
 func (r request) Codec() publiccodec.Writer {
 	if r.r.Codec() == nil {
 		return nil
@@ -144,15 +168,39 @@ type stream struct{ s legacyclient.Stream }
 func (s stream) Context() context.Context        { return s.s.Context() }
 func (s stream) Request() publicclient.Request   { return request{r: s.s.Request()} }
 func (s stream) Response() publicclient.Response { return response{r: s.s.Response()} }
-func (s stream) Send(v interface{}) error        { return s.s.Send(v) }
-func (s stream) Recv(v interface{}) error        { return s.s.Recv(v) }
-func (s stream) Error() error                    { return s.s.Error() }
-func (s stream) Close() error                    { return s.s.Close() }
+func (s stream) Send(v interface{}) error        { return s.s.Send(toLegacyBody(v)) }
+func (s stream) Recv(v interface{}) error {
+	if frame, ok := v.(*publicbytes.Frame); ok {
+		var legacy legacybytes.Frame
+		if err := s.s.Recv(&legacy); err != nil {
+			return err
+		}
+		frame.Data = legacy.Data
+		return nil
+	}
+	return s.s.Recv(v)
+}
+func (s stream) Error() error { return s.s.Error() }
+func (s stream) Close() error { return s.s.Close() }
 func (s stream) CloseSend() error {
 	if c, ok := s.s.(interface{ CloseSend() error }); ok {
 		return c.CloseSend()
 	}
 	return nil
+}
+
+func toLegacyBody(body interface{}) interface{} {
+	if frame, ok := body.(*publicbytes.Frame); ok {
+		return &legacybytes.Frame{Data: frame.Data}
+	}
+	return body
+}
+
+func fromLegacyBody(body interface{}) interface{} {
+	if frame, ok := body.(*legacybytes.Frame); ok {
+		return &publicbytes.Frame{Data: frame.Data}
+	}
+	return body
 }
 
 type codecWriter struct{ w legacycodec.Writer }

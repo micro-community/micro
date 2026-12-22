@@ -6,6 +6,7 @@ import (
 	"time"
 
 	"github.com/micro-community/micro/v3/client"
+	publicbytes "github.com/micro-community/micro/v3/codec/bytes"
 	compatv3 "github.com/micro-community/micro/v3/compat/v3"
 	pb "github.com/micro-community/micro/v3/proto/alert"
 	legacyclient "github.com/micro-community/micro/v3/service/client"
@@ -66,5 +67,32 @@ func TestLegacyClientDrivesPublicGeneratedClient(t *testing.T) {
 	_, err := svc.ReportEvent(ctx, &pb.ReportEventRequest{Event: &pb.Event{Category: "compat"}}, client.WithAddress(legacy.Options().Address))
 	if err != nil {
 		t.Fatalf("call: %v", err)
+	}
+}
+
+func TestPublicRawFrameThroughLegacyClient(t *testing.T) {
+	legacy := legacymucp.NewServer(
+		legacyserver.Name("compat-raw-frame"),
+		legacyserver.Address("127.0.0.1:0"),
+		legacyserver.Transport(legacytransport.NewTransport()),
+	)
+	if err := pb.RegisterAlertHandler(compatv3.WrapServer(legacy), compatAlertHandler{}); err != nil {
+		t.Fatal(err)
+	}
+	if err := legacy.Start(); err != nil {
+		t.Fatal(err)
+	}
+	defer legacy.Stop()
+
+	legacyClient := legacymucpclient.NewClient(legacyclient.ContentType("application/json"))
+	cli := compatv3.WrapClient(legacyClient)
+	ctx := context.Background()
+	req := cli.NewRequest("compat-raw-frame", "Alert.ReportEvent", &publicbytes.Frame{Data: []byte(`{"event":{"category":"raw"}}`)})
+	var response publicbytes.Frame
+	if err := cli.Call(ctx, req, &response, client.WithAddress(legacy.Options().Address)); err != nil {
+		t.Fatal(err)
+	}
+	if len(response.Data) == 0 {
+		t.Fatal("empty raw response")
 	}
 }
