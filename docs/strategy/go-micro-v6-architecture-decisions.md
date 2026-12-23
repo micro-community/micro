@@ -168,4 +168,4 @@ Batch 4 已按独立提交完成根模块工程迁移；发布前仍需处理旧
 - `service/client/client.go` 主体接近，但 `DefaultRequestTimeout` 从 10 秒变为 1 分钟。
 - v5 使用 `Network` 替代 `Proxy`，并移除 `Transport`、`DialTimeout` 等配置，不能盲目 alias client。
 
-因此新增独立嵌套模块 `compat/upstreamv5`，只支持原始上游 v5 Registry 适配，使用真实 `github.com/micro/micro/v5@v5.0.0` 做互操作测试。它不承担当前 `compat/v3` 的 client 兼容承诺，也不增加根 go.mod 依赖。后续 client 与网络选项适配必须单独评审。
+因此新增独立嵌套模块 `compat/upstreamv5`，使用真实 `github.com/micro/micro/v5@v5.0.0` 做互操作测试，不增加根 go.mod 依赖。当前支持 Registry 与 unary client/server/raw Frame；原始 v5 发布模块不含 mucp/http，实测使用其 grpc 实现。streaming、Network 和其他网络配置仍未映射，后续适配必须单独评审。
