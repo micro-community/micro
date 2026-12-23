@@ -157,3 +157,15 @@ Batch 4 已按独立提交完成根模块工程迁移；发布前仍需处理旧
 - 旧平台服务冻结/清理与构建发布回归；legacy service/runtime/network/proxy 已冻结，删除需独立引用与外部兼容证据。
 
 这些内容不能混进一个“大爆炸重命名”提交。
+
+### 4.4 原始上游 v5 兼容边界
+
+原始 fork 上游是 `github.com/micro/micro`，与 `go-micro.dev` 框架线不同。原始上游 v5 已确认存在且源码可获取；v4 暂不做实现承诺。
+
+当前 fork v3 与原始 v5 的证据对比：
+
+- `service/registry/registry.go` 无差异，可复用 Registry 转换思路。
+- `service/client/client.go` 主体接近，但 `DefaultRequestTimeout` 从 10 秒变为 1 分钟。
+- v5 使用 `Network` 替代 `Proxy`，并移除 `Transport`、`DialTimeout` 等配置，不能盲目 alias client。
+
+因此新增独立嵌套模块 `compat/upstreamv5`，只支持原始上游 v5 Registry 适配，使用真实 `github.com/micro/micro/v5@v5.0.0` 做互操作测试。它不承担当前 `compat/v3` 的 client 兼容承诺，也不增加根 go.mod 依赖。后续 client 与网络选项适配必须单独评审。
