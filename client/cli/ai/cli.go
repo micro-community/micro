@@ -12,8 +12,6 @@ import (
 	compatv3 "github.com/micro-community/micro/v6/compat/v3"
 	"github.com/micro-community/micro/v6/gateway/a2a"
 	"github.com/micro-community/micro/v6/gateway/mcp"
-	legacyclient "github.com/micro-community/micro/v6/service/client"
-	legacyregistry "github.com/micro-community/micro/v6/service/registry"
 	"github.com/urfave/cli/v2"
 )
 
@@ -35,7 +33,7 @@ func (c jsonGatewayClient) Stream(ctx context.Context, req publicclient.Request,
 }
 
 func gatewayClient() publicclient.Client {
-	return jsonGatewayClient{Client: compatv3.WrapClient(legacyclient.DefaultClient)}
+	return jsonGatewayClient{Client: compatv3.GatewayClient()}
 }
 
 func bearerAuth(token string) func(*http.Request) error {
@@ -54,7 +52,7 @@ func bearerAuth(token string) func(*http.Request) error {
 
 func runMCP(c *cli.Context) error {
 	opts := mcp.Options{
-		Registry:       compatv3.WrapRegistry(legacyregistry.DefaultRegistry),
+		Registry:       compatv3.GatewayRegistry(),
 		Client:         gatewayClient(),
 		Address:        c.String("address"),
 		AllowedOrigins: c.StringSlice("allowed-origin"),
@@ -68,7 +66,7 @@ func runMCP(c *cli.Context) error {
 
 func runA2A(c *cli.Context) error {
 	return a2a.Serve(a2a.Options{
-		Registry: compatv3.WrapRegistry(legacyregistry.DefaultRegistry),
+		Registry: compatv3.GatewayRegistry(),
 		Client:   gatewayClient(),
 		Address:  c.String("address"),
 		BaseURL:  c.String("base-url"),

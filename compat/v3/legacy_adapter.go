@@ -14,13 +14,25 @@ import (
 // UpstreamClient wraps a public v6 client as a legacy service/client.Client.
 // Codec conversion: *publicbytes.Frame ↔ *legacybytes.Frame,
 // publiccodec.Reader/Writer ↔ legacycodec.Reader/Writer.
+//
+// The returned wrapper implements UpstreamBacked to allow gateway helpers
+// to detect and bypass double-wrapping.
 func UpstreamClient(c publicclient.Client) legacyclient.Client {
-	return &legacyClientAdapter{c: c}
+	return &LegacyClientAdapter{c: c}
 }
 
-type legacyClientAdapter struct{ c publicclient.Client }
+// UpstreamBacked is implemented by wrappers that delegate to an upstream
+// go-micro.dev/v6 implementation.
+type UpstreamBacked interface {
+	IsUpstreamBacked() bool
+}
 
-func (a *legacyClientAdapter) Init(opts ...legacyclient.Option) error {
+// LegacyClientAdapter wraps a public v6 client as a legacy client.
+type LegacyClientAdapter struct{ c publicclient.Client }
+
+func (a *LegacyClientAdapter) IsUpstreamBacked() bool { return true }
+
+func (a *LegacyClientAdapter) Init(opts ...legacyclient.Option) error {
 	var o legacyclient.Options
 	for _, opt := range opts {
 		opt(&o)
@@ -35,7 +47,7 @@ func (a *legacyClientAdapter) Init(opts ...legacyclient.Option) error {
 	})
 }
 
-func (a *legacyClientAdapter) Options() legacyclient.Options {
+func (a *LegacyClientAdapter) Options() legacyclient.Options {
 	o := a.c.Options()
 	return legacyclient.Options{
 		ContentType: o.ContentType, PoolSize: o.PoolSize, PoolTTL: o.PoolTTL,
@@ -47,7 +59,7 @@ func (a *legacyClientAdapter) Options() legacyclient.Options {
 	}
 }
 
-func (a *legacyClientAdapter) NewMessage(topic string, msg interface{}, opts ...legacyclient.MessageOption) legacyclient.Message {
+func (a *LegacyClientAdapter) NewMessage(topic string, msg interface{}, opts ...legacyclient.MessageOption) legacyclient.Message {
 	var o legacyclient.MessageOptions
 	for _, opt := range opts {
 		opt(&o)
@@ -57,7 +69,7 @@ func (a *legacyClientAdapter) NewMessage(topic string, msg interface{}, opts ...
 	})}
 }
 
-func (a *legacyClientAdapter) NewRequest(service, endpoint string, req interface{}, reqOpts ...legacyclient.RequestOption) legacyclient.Request {
+func (a *LegacyClientAdapter) NewRequest(service, endpoint string, req interface{}, reqOpts ...legacyclient.RequestOption) legacyclient.Request {
 	var o legacyclient.RequestOptions
 	for _, opt := range reqOpts {
 		opt(&o)
@@ -68,7 +80,7 @@ func (a *legacyClientAdapter) NewRequest(service, endpoint string, req interface
 	})}
 }
 
-func (a *legacyClientAdapter) Call(ctx context.Context, req legacyclient.Request, rsp interface{}, opts ...legacyclient.CallOption) error {
+func (a *LegacyClientAdapter) Call(ctx context.Context, req legacyclient.Request, rsp interface{}, opts ...legacyclient.CallOption) error {
 	upReq := a.toUpstreamRequest(req)
 	switch frame := rsp.(type) {
 	case *legacybytes.Frame:
@@ -82,7 +94,7 @@ func (a *legacyClientAdapter) Call(ctx context.Context, req legacyclient.Request
 	return a.c.Call(ctx, upReq, rsp, toUpstreamCallOptions(opts)...)
 }
 
-func (a *legacyClientAdapter) Stream(ctx context.Context, req legacyclient.Request, opts ...legacyclient.CallOption) (legacyclient.Stream, error) {
+func (a *LegacyClientAdapter) Stream(ctx context.Context, req legacyclient.Request, opts ...legacyclient.CallOption) (legacyclient.Stream, error) {
 	s, err := a.c.Stream(ctx, a.toUpstreamRequest(req), toUpstreamCallOptions(opts)...)
 	if err != nil {
 		return nil, err
@@ -90,7 +102,7 @@ func (a *legacyClientAdapter) Stream(ctx context.Context, req legacyclient.Reque
 	return legacyStreamAdapter{s: s}, nil
 }
 
-func (a *legacyClientAdapter) Publish(ctx context.Context, msg legacyclient.Message, opts ...legacyclient.PublishOption) error {
+func (a *LegacyClientAdapter) Publish(ctx context.Context, msg legacyclient.Message, opts ...legacyclient.PublishOption) error {
 	if m, ok := msg.(legacyMessageAdapter); ok {
 		return a.c.Publish(ctx, m.m)
 	}
@@ -99,9 +111,9 @@ func (a *legacyClientAdapter) Publish(ctx context.Context, msg legacyclient.Mess
 	}))
 }
 
-func (a *legacyClientAdapter) String() string { return "legacy-upstream-" + a.c.String() }
+func (a *LegacyClientAdapter) String() string { return "legacy-upstream-" + a.c.String() }
 
-func (a *legacyClientAdapter) toUpstreamRequest(req legacyclient.Request) publicclient.Request {
+func (a *LegacyClientAdapter) toUpstreamRequest(req legacyclient.Request) publicclient.Request {
 	if r, ok := req.(legacyRequestAdapter); ok {
 		return r.r
 	}
