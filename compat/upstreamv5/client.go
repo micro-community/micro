@@ -16,6 +16,36 @@ func WrapClient(c legacyclient.Client) publicclient.Client { return &clientAdapt
 
 type clientAdapter struct{ c legacyclient.Client }
 
+type networkContextKey struct{}
+
+// WithNetwork sets the original v5 default network used for route lookup.
+func WithNetwork(network string) publicclient.Option {
+	return func(o *publicclient.Options) {
+		if o.Context == nil {
+			o.Context = context.Background()
+		}
+		o.Context = context.WithValue(o.Context, networkContextKey{}, network)
+	}
+}
+
+// WithCallNetwork sets the original v5 network for one RPC call.
+func WithCallNetwork(network string) publicclient.CallOption {
+	return func(o *publicclient.CallOptions) {
+		if o.Context == nil {
+			o.Context = context.Background()
+		}
+		o.Context = context.WithValue(o.Context, networkContextKey{}, network)
+	}
+}
+
+func networkFromContext(ctx context.Context) string {
+	if ctx == nil {
+		return ""
+	}
+	network, _ := ctx.Value(networkContextKey{}).(string)
+	return network
+}
+
 func (a *clientAdapter) Init(opts ...publicclient.Option) error {
 	var o publicclient.Options
 	for _, opt := range opts {
@@ -23,6 +53,7 @@ func (a *clientAdapter) Init(opts ...publicclient.Option) error {
 	}
 	return a.c.Init(func(out *legacyclient.Options) {
 		out.ContentType = o.ContentType
+		out.Network = networkFromContext(o.Context)
 		out.PoolSize = o.PoolSize
 		out.PoolTTL = o.PoolTTL
 		out.CallOptions.Retries = o.CallOptions.Retries
@@ -34,6 +65,12 @@ func (a *clientAdapter) Init(opts ...publicclient.Option) error {
 func (a *clientAdapter) Options() publicclient.Options {
 	o := a.c.Options()
 	out := publicclient.Options{ContentType: o.ContentType, PoolSize: o.PoolSize, PoolTTL: o.PoolTTL, Context: o.Context}
+	if o.Network != "" {
+		if out.Context == nil {
+			out.Context = context.Background()
+		}
+		out.Context = context.WithValue(out.Context, networkContextKey{}, o.Network)
+	}
 	out.CallOptions.Retries = o.CallOptions.Retries
 	out.CallOptions.RequestTimeout = o.CallOptions.RequestTimeout
 	out.CallOptions.DialTimeout = o.CallOptions.DialTimeout
@@ -96,6 +133,9 @@ func legacyCallOptions(opts []publicclient.CallOption) []legacyclient.CallOption
 		}
 		if o.ServiceToken {
 			out.AuthToken = true
+		}
+		if network := networkFromContext(o.Context); network != "" {
+			out.Network = network
 		}
 	}}
 }
