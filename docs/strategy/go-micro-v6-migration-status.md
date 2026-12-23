@@ -66,7 +66,7 @@
 | **Batch 1** | 去快照：直接依赖 `go-micro.dev/v6 v6.18.0`，删除 `internal/upstream/gmicro` | ✅ 已完成（`672bcd12`） |
 | **Batch 2** | 切换默认实现：可选开关，默认 client/server/codec 切换到上游实现 | ✅ 已完成 |
 | **Batch 3** | AI 能力适配：MCP/A2A/API/Agent/Web 使用上游实现，解耦 legacy 依赖 | ✅ 已完成 |
-| **Batch 4** | 旧平台服务冻结/清理，兼容层（compat/v3、compat/v5）固化 | 🔜 待开始 |
+| **Batch 4** | 旧平台服务冻结/清理，兼容层（compat/v3、compat/v5）固化 | ✅ 已完成 |
 
 - 根模块路径为 `github.com/micro-community/micro/v6`；根模块预检 `/v3` 残留为 0。
 - 根目录旧 `service` 包仍在，公开 upstream `service` facade 未建立。
@@ -206,6 +206,13 @@ cells:micro 在 Go 官方镜像中已有 /go，不能直接 mkdir go，已改为
 - `compat/v3/legacy_adapter.go`：导出 `LegacyClientAdapter` 并实现 `UpstreamBacked` 接口，供 gateway helpers 自动检测。
 - `client/cli/ai/cli.go`：`gatewayClient()` 改用 `compatv3.GatewayClient()` 自适应路径，MCP/A2A registry 改用 `GatewayRegistry()`；保留 `jsonGatewayClient` 供测试。
 - 新增 `compat/v3/ai_test.go`：验证 `GatewayClient` 在 upstream-backed 和兼容模式下的正确行为。
+
+## Batch 4 验收结论（旧平台冻结/清理）
+
+- `plugin/LEGACY.md`：9 个旧插件模块状态清单与冻结声明，说明迁移路径。
+- `docs/upgrade-guide/v3-to-v6.md`：更新 module path、上游依赖、`UseUpstreamDefaults()`、`GatewayClient`/`GatewayRegistry`、`compat/v5` 说明和验证边界。
+- `toV6Xxx`/`fromV6Xxx` 遗留命名：0 残留。
+- 版本号保持 `v6.0.0-alpha.1`；tag 和 release 待单独授权。
 - protorpc：上游 envelope 唯一化，legacy 使用旧 proto API。
 - codec：公开 `codec/bytes` 别名上游，compat 显式处理同名 Frame，JSON/raw/streaming 测试通过。
 - `scripts/check_v6_module_migration.py --enforce-v6` 现在检查快照、replace 和精确版本。

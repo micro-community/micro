@@ -9,14 +9,28 @@ summary: Upgrading your project from Micro v3 to Micro v6
 
 # Upgrading your project from Micro v3 to Micro v6
 
-> Preview release preparation for `v6.0.0-alpha.1`. This version has not been pushed, tagged or published yet.
+> Preview release preparation for `v6.0.0-alpha.1`. Code has been pushed to
+> `master`; tagging and publishing remain pending.
 
-## Module path
+## Module path and upstream dependency
 
 The root Go module is now:
 
 ```text
 github.com/micro-community/micro/v6
+```
+
+Micro v6 **directly depends on `go-micro.dev/v6 v6.18.0`** (no fork, no replace).
+Public facade packages such as `client`, `server`, `registry`, `codec`, `transport`,
+`agent`, `model`, `gateway/*`, `web` etc. are thin aliases to the corresponding
+`go-micro.dev/v6` types. You can use either path:
+
+```go
+import (
+    "github.com/micro-community/micro/v6/client"
+    // equivalent to:
+    // "go-micro.dev/v6/client"
+)
 ```
 
 After the preview is published, update your module requirement and imports:
@@ -25,7 +39,9 @@ After the preview is published, update your module requirement and imports:
 go get github.com/micro-community/micro/v6@v6.0.0-alpha.1
 ```
 
-Projects that must remain on the old API can continue using an already published Micro v3 release. Do not mix `/v3` and `/v6` imports casually: similarly named types from different module paths are distinct Go types.
+Projects that must remain on the old API can continue using an already published
+Micro v3 release. Do not mix `/v3` and `/v6` imports casually: similarly named
+types from different module paths are distinct Go types.
 
 ## Generated protobuf code
 
@@ -40,17 +56,50 @@ Use the single compatibility entry point for supported in-tree legacy infrastruc
 ```go
 import (
     compatv3 "github.com/micro-community/micro/v6/compat/v3"
-    legacyclient "github.com/micro-community/micro/v6/service/client"
-    legacyregistry "github.com/micro-community/micro/v6/service/registry"
 )
 
 cli := compatv3.WrapClient(legacyclient.DefaultClient)
 reg := compatv3.WrapRegistry(legacyregistry.DefaultRegistry)
 ```
 
-The package has no init-time side effects and does not replace configured defaults. Unary services can use explicit wrappers; streaming services must use the service-specific registration functions. See the package documentation and support matrix for exact coverage.
+### Opt-in to upstream defaults (Batch 2)
 
-Compatibility does not mean transparent Go type interchange with the separately released Micro v3 module, arbitrary internal APIs or unlisted streaming combinations.
+To switch legacy `service/client.DefaultClient` and `service/server.DefaultServer`
+to upstream `go-micro.dev/v6` implementations at startup:
+
+```go
+import compatv3 "github.com/micro-community/micro/v6/compat/v3"
+
+func main() {
+    compatv3.UseUpstreamDefaults()
+    // ... service/client.DefaultClient now routed through upstream
+}
+```
+
+### AI gateway adaptive wiring (Batch 3)
+
+For MCP/A2A/API gateway wiring, use `GatewayClient()` and `GatewayRegistry()`
+which auto-detect whether upstream defaults are active and avoid double-wrapping:
+
+```go
+import compatv3 "github.com/micro-community/micro/v6/compat/v3"
+
+func main() {
+    compatv3.UseUpstreamDefaults()
+    // GatewayClient() returns upstream DefaultClient directly
+    cli := compatv3.GatewayClient()
+    reg := compatv3.GatewayRegistry()
+    // ... use cli/reg with MCP/A2A/API gateway options
+}
+```
+
+The package has no init-time side effects and does not replace configured defaults.
+Unary services can use explicit wrappers; streaming services must use the
+service-specific registration functions. See the package documentation and support
+matrix for exact coverage.
+
+Compatibility does not mean transparent Go type interchange with the separately
+released Micro v3 module, arbitrary internal APIs or unlisted streaming combinations.
 
 ## AI and gateway commands
 
@@ -69,13 +118,26 @@ MCP, A2A, API and Agent commands reuse configured legacy registry/client infrast
 
 ## Frozen platform services and nested plugins
 
-The legacy `service`, runtime, network and proxy packages are deprecated and frozen for new features. They remain available for existing CLI compatibility.
+The legacy `service/*`, runtime, network and proxy packages are deprecated and
+frozen for new features. They remain available for existing CLI compatibility.
 
-Legacy nested plugin modules remain on published Micro v3 versions. They are not migrated to v6 by the root module change, and their independent builds are still pending verification. The dep-test fixture is also retained as an independent legacy module.
+Legacy nested plugin modules remain on published Micro v3 versions (see
+`plugin/LEGACY.md`). They are not migrated to v6 by the root module change.
+Plugins will be upgraded individually after independent verification.
+
+`compat/v5` provides limited adapter coverage for original `micro/micro/v5`
+Registry, unary client/server, raw Frame and Registry.Watch streaming.
+v4 is not covered.
 
 ## Verification boundaries
 
-The root module has passed build, vet and 86 test packages, module verification, upstream snapshot checks and full proto regeneration.
+The root module has passed build, vet and 86 test packages, module verification,
+facade symbol checks and type-identity assertions. Key verification details:
+
+- **Upstream**: `go-micro.dev/v6 v6.18.0` direct dependency, no replace.
+- **Errors/protorpc/codec**: Single authoritative proto types, no duplicate registration.
+- **compat/v3**: Explicit Frame/codec conversion; server/client adaptive wrapping.
+- **AI CLI**: MCP/A2A/API/Agent gateway tests pass with both legacy and upstream defaults.
 
 The following boundaries apply to this preview:
 
