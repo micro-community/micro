@@ -1,3 +1,5 @@
+> 当前补充：Batch 4 后续已将内嵌快照替换为直接模块依赖。本文中的同步快照步骤视为历史记录，不再适用。
+
 # Batch 4：v6 主版本迁移与兼容收敛计划
 
 > 本文是 Batch 4 启动评审底稿。历史决策见 `go-micro-v6-architecture-decisions.md`，当前状态见 `go-micro-v6-migration-status.md`。

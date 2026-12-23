@@ -1,3 +1,5 @@
+> 历史计划：本文记录内嵌快照迁移方案。当前架构已改为直接依赖 `go-micro.dev/v6 v6.18.0`，快照不再保留；以 `micro-community-distribution-contract.md` 为准。
+
 # 参考 go-micro v6 正式重构方案（阶段二）
 
 ## 1. 状态与结论

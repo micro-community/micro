@@ -168,6 +168,34 @@ cells:micro 在 Go 官方镜像中已有 /go，不能直接 mkdir go，已改为
 
 ## 原始上游 v5 兼容切片
 
-- 新增独立嵌套模块 `compat/upstreamv5`，与当前 fork 的 `compat/v3` 分开。
-- 当前支持原始 `micro/micro/v5@v5.0.0` Registry、unary client/server/raw Frame 与 Registry.Watch server streaming；Router/Broker/Events/Store/Runtime/Build/Agent 的计划内 streaming 和 Network 映射已补齐，逐项证据见 `compat/upstreamv5/README.md`。
+- 新增独立嵌套模块 `compat/v5`，与当前 fork 的 `compat/v3` 分开。
+- 当前支持原始 `micro/micro/v5@v5.0.0` Registry、unary client/server/raw Frame 与 Registry.Watch server streaming；Router/Broker/Events/Store/Runtime/Build/Agent 的计划内 streaming 和 Network 映射已补齐，逐项证据见 `compat/v5/README.md`。
 - 原始上游 v4 不处理；client、Proxy/Network、Transport/DialTimeout 与默认值差异仍待单独评审。
+
+## 去快照迁移完成记录
+
+- 直接依赖 `go-micro.dev/v6 v6.18.0`，无 replace；`internal/upstream/gmicro` 已移除，旧同步脚本已删除。
+- 普通 facade 和 `compat/v3` 已统一切到上游公开类型，公开符号基线未减少。
+- errors：上游 `Error`/`MultiError` 与描述符唯一化。
+- protorpc：上游 envelope 唯一化，legacy 使用旧 proto API。
+- codec：公开 `codec/bytes` 别名上游，compat 显式处理同名 Frame，JSON/raw/streaming 测试通过。
+- `scripts/check_v6_module_migration.py --enforce-v6` 现在检查快照、replace 和精确版本。
+- 本迁移工作树未提交、未推送、未发布。
+
+## 去快照最终验收结果
+
+| 检查 | 结果 |
+|---|---|
+| `go build ./...` | 通过 |
+| `go vet ./...` | 通过 |
+| `go test -count=1 ./...` | 86 个测试包通过 |
+| `go test -count=1 ./agent ./client ./codec/... ./gateway/... ./model/...` | 通过 |
+| `go test -count=1 ./compat/v3 ./client/cli/ai ./service/server/grpc` | 通过 |
+| `go test -count=1 ./proto/errors ./proto/client` | 通过 |
+| `go mod verify` | `all modules verified` |
+| `go mod tidy -diff` | 0 diff |
+| 快照 Go 引用 | 0 |
+| 快照目录 / 上游 replace | 不存在 |
+| facade 公开符号 | 无缺失；仅新增上游 `File_errors_proto` |
+
+上游固定版本没有变化，MVS 同时提升了若干传递依赖（包括 bbolt、urfave/cli、gorilla/websocket、grpc/examples、zap、runewidth、uniseg 等），这是根模块依赖解析结果，不是上游升级。未执行真实 Provider、支付、生产部署或外部账户验收；旧嵌套插件结果不因根测试通过而扩展。

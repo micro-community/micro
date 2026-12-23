@@ -276,3 +276,13 @@ Batch 3 最近一次全量结果为 87 个测试包通过；上游固定快照 `
 10. Agent checkpoint 与人工审批：如何保证恢复时不重放副作用。
 11. mock provider 能证明什么，真实 provider 还必须验证什么。
 12. 从 `/v3` 到 `/v6`：Go module 主版本迁移的发布前检查清单。
+
+## 15. 从内嵌快照到直接上游依赖
+
+快照与上游公开类型混用会产生三类失败：Go `internal` 包访问限制、proto 重复注册，以及同名但不同包的 codec Frame 类型不兼容。最终结构是固定 `go-micro.dev/v6 v6.18.0`，facade 只做薄别名，compat 只做显式有限适配。
+
+- errors：上游类型与描述符唯一化，复用上游 Error/Is/Append/HasErrors 方法。
+- protorpc：上游 envelope 唯一化，legacy 使用旧 proto API，保留 wire 行为。
+- codec：上游默认实现作为新路径默认；`codec/bytes` 直接别名上游，公开 Frame 显式转换，解决 raw JSON 的 `Data` 误编码。
+
+`gen_v6_public_api.go` 通过 `go list -m` 从模块缓存获取源码。旧同步脚本已删除，迁移检查脚本额外阻止快照恢复和上游 replace。

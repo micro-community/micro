@@ -48,7 +48,7 @@ service/client、service/server、service/registry
   ↕
 internal/adapters/gmicro（迁移期适配）
   ↕
-internal/upstream/gmicro（固定 v6.18.0 快照）
+go-micro.dev/v6（固定 v6.18.0 模块依赖）
 ```
 
 这一阶段用于证明上游实现可以在本仓库运行，但不切换默认实现。适配器只回答“行为是否等价”，不作为最终公开架构。
@@ -60,7 +60,7 @@ internal/upstream/gmicro（固定 v6.18.0 快照）
   ↓
 client / server / registry / codec / agent / gateway/* / web
   ↓
-internal/upstream/gmicro
+go-micro.dev/v6
 
 旧调用方或旧平台服务
   ↓
@@ -88,7 +88,7 @@ compat/v3
 ### 3.1 固定快照
 
 - 来源：`go-micro.dev/v6@v6.18.0`。
-- 位置：`internal/upstream/gmicro`。
+- 位置：`go-micro.dev/v6`。
 - 工具：`scripts/sync_gmicro_v6.py`。
 - zip SHA-256：`c0db02c271db2dc45db6c5358a0321f2c93fbbfafb234f3b8b1185b5a3895a45`。
 - `--check` 用于校验工作树与同步清单一致。
@@ -99,7 +99,7 @@ compat/v3
 
 - 随上游树保留 LICENSE。
 - `PROVENANCE.md` 记录来源、版本、哈希、包清单和本地补丁。
-- 上游生成树原则上不做业务修改；确需补丁时最小化并登记。
+- 直接依赖上游模块，不再保留内嵌上游实现；公开 facade 只做薄别名与转发。
 - 根 LICENSE 的 Required Notice 继续保留。
 
 ### 3.3 依赖版本不能只照抄上游 go.mod
@@ -168,4 +168,11 @@ Batch 4 已按独立提交完成根模块工程迁移；发布前仍需处理旧
 - `service/client/client.go` 主体接近，但 `DefaultRequestTimeout` 从 10 秒变为 1 分钟。
 - v5 使用 `Network` 替代 `Proxy`，并移除 `Transport`、`DialTimeout` 等配置，不能盲目 alias client。
 
-因此新增独立嵌套模块 `compat/upstreamv5`，使用真实 `github.com/micro/micro/v5@v5.0.0` 做互操作测试，不增加根 go.mod 依赖。当前支持 Registry、unary client/server/raw Frame 与 Registry.Watch server streaming；原始 v5 发布模块不含 mucp/http，实测使用其 grpc 实现。Router/Broker/Events/Store/Runtime/Build/Agent 的计划内 streaming 与 Network 映射已补齐，逐项证据见 `compat/upstreamv5/README.md`。其他 streaming 与无对应项的公共选项不作承诺。
+因此新增独立嵌套模块 `compat/v5`，使用真实 `github.com/micro/micro/v5@v5.0.0` 做互操作测试，不增加根 go.mod 依赖。当前支持 Registry、unary client/server/raw Frame 与 Registry.Watch server streaming；原始 v5 发布模块不含 mucp/http，实测使用其 grpc 实现。Router/Broker/Events/Store/Runtime/Build/Agent 的计划内 streaming 与 Network 映射已补齐，逐项证据见 `compat/v5/README.md`。其他 streaming 与无对应项的公共选项不作承诺。
+
+## 6. 去快照后的 P0 处理结果
+
+- errors：根 `proto/errors` 使用上游类型与描述符别名，复用上游方法，消除 `errors.MultiError` 重复注册。
+- protorpc：根 `codec/protorpc` envelope 使用上游 Request/Response，legacy 使用旧 proto API，避免第二套注册和 wire 分叉。
+- codec：新路径采用上游默认实现；`codec/bytes` 薄别名上游 Frame/Codec。公开与上游同名但不同包的 Frame 在 compat 显式转换，解决 `Data` 字段误编码。
+- `scripts/check_v6_module_migration.py` 负责阻止快照恢复、上游 replace 和版本漂移。
