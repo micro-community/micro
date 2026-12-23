@@ -1,4 +1,4 @@
-package upstreamv5_test
+package v5_test
 
 import (
 	"context"
@@ -7,7 +7,7 @@ import (
 
 	agentpb "github.com/micro-community/micro/v6/agent/proto"
 	"github.com/micro-community/micro/v6/client"
-	compat "github.com/micro-community/micro/v6/compat/upstreamv5"
+	compat "github.com/micro-community/micro/v6/compat/v5"
 	legacyclient "github.com/micro/micro/v5/service/client"
 	legacygrpcclient "github.com/micro/micro/v5/service/client/grpc"
 	legacyserver "github.com/micro/micro/v5/service/server"

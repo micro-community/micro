@@ -1,4 +1,4 @@
-package upstreamv5
+package v5
 
 import (
 	"strings"

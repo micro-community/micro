@@ -1,10 +1,10 @@
-package upstreamv5_test
+package v5_test
 
 import (
 	"testing"
 	"time"
 
-	compat "github.com/micro-community/micro/v6/compat/upstreamv5"
+	compat "github.com/micro-community/micro/v6/compat/v5"
 	publicregistry "github.com/micro-community/micro/v6/registry"
 	upstreamregistry "github.com/micro/micro/v5/service/registry"
 	upstream "github.com/micro/micro/v5/service/registry/memory"

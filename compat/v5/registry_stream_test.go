@@ -1,4 +1,4 @@
-package upstreamv5_test
+package v5_test
 
 import (
 	"context"
@@ -6,7 +6,7 @@ import (
 	"time"
 
 	publicclient "github.com/micro-community/micro/v6/client"
-	compat "github.com/micro-community/micro/v6/compat/upstreamv5"
+	compat "github.com/micro-community/micro/v6/compat/v5"
 	pb "github.com/micro-community/micro/v6/proto/registry"
 	upstreamclient "github.com/micro/micro/v5/service/client"
 	upstreamgrpcclient "github.com/micro/micro/v5/service/client/grpc"
