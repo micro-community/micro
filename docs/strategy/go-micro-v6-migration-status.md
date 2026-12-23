@@ -169,5 +169,5 @@ cells:micro 在 Go 官方镜像中已有 /go，不能直接 mkdir go，已改为
 ## 原始上游 v5 兼容切片
 
 - 新增独立嵌套模块 `compat/upstreamv5`，与当前 fork 的 `compat/v3` 分开。
-- 当前支持原始 `micro/micro/v5@v5.0.0` Registry 与 unary client/server/raw Frame；使用发布模块实际包含的 grpc 实现完成端到端验证。
+- 当前支持原始 `micro/micro/v5@v5.0.0` Registry、unary client/server/raw Frame 与 Registry.Watch server streaming；使用发布模块实际包含的 grpc 实现完成端到端验证。
 - 原始上游 v4 不处理；client、Proxy/Network、Transport/DialTimeout 与默认值差异仍待单独评审。

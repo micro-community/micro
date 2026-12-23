@@ -3,6 +3,6 @@
 //
 // It is separate from compat/v3, which covers the community fork's in-tree
 // legacy implementation. This package currently supports Registry adaptation
-// and unary client/server calls. Streaming and network option differences
-// are not claimed.
+// unary client/server calls and Registry.Watch server streaming. Other
+// streaming methods and network option differences are not claimed.
 package upstreamv5
