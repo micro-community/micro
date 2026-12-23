@@ -5,6 +5,8 @@ series: Micro v3 到 v6 重构系列
 order: 1
 ---
 
+> **架构更新**：本文引用的 `internal/upstream/gmicro` 快照路径已迁移至直接依赖 `go-micro.dev/v6 v6.18.0`。对应源码在 `go-micro.dev/v6` 模块中。
+
 # 从 v3 到 v6：为什么不能只做模块路径替换
 
 ## 核心判断

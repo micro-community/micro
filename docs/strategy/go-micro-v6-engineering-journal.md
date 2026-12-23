@@ -6,7 +6,9 @@
 
 ### 1.1 facade 不是另一套运行时
 
-`scripts/gen_v6_public_api.go` 为公开包生成 type alias、常量和函数变量。公开包指向上游固定树，避免复制第二套核心逻辑。
+> **更新（2026-12）**：facade 已从"指向上游固定快照树"改为"直接别名 `go-micro.dev/v6` 公开类型"。生成器通过 `go list -m` 从模块缓存读取上游源码，不再以 `internal/upstream/gmicro` 快照为输入。
+
+`scripts/gen_v6_public_api.go` 为公开包生成 type alias、常量和函数变量。公开包指向上游 `go-micro.dev/v6` 模块，避免复制第二套核心逻辑。
 
 已建立核心、AI 和支撑 facade，包括 client/server/registry/codec/transport/broker、agent/model/store、gateway/api/mcp/a2a、web 等。
 

@@ -5,6 +5,8 @@ series: Micro v3 到 v6 重构系列
 order: 4
 ---
 
+> **架构更新**：本文引用的 `internal/upstream/gmicro` 快照路径已迁移至直接依赖 `go-micro.dev/v6 v6.18.0`。对应源码在 `go-micro.dev/v6` 模块中。
+
 # Agent checkpoint/审批：恢复时如何避免重放副作用
 
 ## 核心判断

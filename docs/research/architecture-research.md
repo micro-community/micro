@@ -5,6 +5,7 @@
 - 研究日期：2026-12-22。
 - 仓库：`/Users/admin/Documents/kimi-code/micro`，公开远端 `https://github.com/micro-community/micro.git`。
 - 分支与固定提交：`master`，`378d8635cd22347a70ce6b84e30aa423ca34646b`。
+- **架构更新（2026-12）**：本研究基于"内嵌快照"架构。自提交 `672bcd12` 起，`internal/upstream/gmicro` 快照已删除，改为直接依赖 `go-micro.dev/v6 v6.18.0`。文中以 `internal/upstream/gmicro` 路径引用的源码证据在新架构中对应 `go-micro.dev/v6` 模块的对应路径。架构契约见 `docs/strategy/micro-community-distribution-contract.md`。
 - 基线状态：研究开始前工作区干净；此前的 CI 修复提交和推送不属于本研究产物。
 - 范围：整个根模块及仓内嵌套模块，面向需要源码证据的接手负责人、架构师、安全负责人和技术尽调人员。
 - 默认授权：只读业务代码，仅新增 `docs/research/` 研究材料；运行经过安全检查的本地构建和测试；不调用真实外部账户、Provider、支付或生产服务，不推送、不部署、不发布。

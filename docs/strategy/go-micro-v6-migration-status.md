@@ -59,14 +59,19 @@
 - 网关与 agent 命令均通过 `compat/v3` 接入现有 legacy registry/client；已有真实 legacy 服务发现与 MCP/A2A/API/Agent.Chat RPC 集成测试。
 - 已修复 raw Frame 转换、legacy endpoint 命名和 CallOptions 零值覆盖默认超时三个 AI gateway 兼容问题。
 
-## 当前状态
+## 当前阶段
 
-- 标准全量测试：`go build ./...`、`go vet ./...`、`go test -count=1 ./...` 全部通过；Batch 4.4 删除旧适配测试包后为 **86 个测试包**。
-- 根模块路径已切换为 `github.com/micro-community/micro/v6`；根模块预检 `/v3` 残留为 0。
+| 批次 | 内容 | 状态 |
+|---|---|---|
+| **Batch 1** | 去快照：直接依赖 `go-micro.dev/v6 v6.18.0`，删除 `internal/upstream/gmicro` | ✅ 已完成（`672bcd12`） |
+| **Batch 2** | 切换默认实现：可选开关，默认 client/server/codec 切换到上游实现 | 🔜 待开始 |
+| **Batch 3** | AI 能力适配：MCP/A2A/API/Agent/Web 使用上游实现，解耦 legacy 依赖 | 🔜 待开始 |
+| **Batch 4** | 旧平台服务冻结/清理，兼容层（compat/v3、compat/v5）固化 | 🔜 待开始 |
+
+- 根模块路径为 `github.com/micro-community/micro/v6`；根模块预检 `/v3` 残留为 0。
 - 根目录旧 `service` 包仍在，公开 upstream `service` facade 未建立。
 - 根 `micro` 便捷入口未建立（仓库根 `main.go` 为 package main，需单独包结构调整）。
-- Batch 2、Batch 3 已完成；Batch 4 根模块工程迁移与最终离线验收已完成。旧插件独立构建补验、发布版本号和发布操作仍待处理。
-- 遗留旧 import 主要是旧实现内部与未迁移 CLI/测试辅助代码，按计划留给 compat/v3 与 Batch 4 清理。
+- 遗留旧 import 为 legacy 实现与测试辅助代码，按计划由 compat/v3 与后续批次处理。
 
 ## 剩余旧 import 规模（非测试+测试文件，排除 spike/internal/upstream/mu）
 
@@ -103,10 +108,15 @@ Batch 3 可以进入完成状态，但“真实模型网络调用”和“完整
 
 ## 下一步顺序
 
-Batch 4 预检与实施顺序见 `go-micro-v6-batch4-plan.md`。
+1. **Batch 2**：切换默认实现 — 可选开关控制默认 client/server/codec 使用上游实现，`compat/v3` 保持旧路径可用。见 `go-micro-v6-batch4-plan.md`（历史参考）与 `micro-community-distribution-contract.md`（当前契约）。
+2. **Batch 3**：AI 能力适配 — MCP/A2A/API/Agent/Web 解耦 legacy 依赖。
+3. **Batch 4**：旧平台服务冻结/清理。
 
-1. **发布前评审**：决定版本号与发布节奏，补验旧插件和完整 micro server 多进程场景。
-2. **发布操作**：远端推送、tag 与 goreleaser 均需单独授权。
+各批次分批提交，不同方向和性质的改动不混在一起。
+
+> ---
+> 
+> **以下为旧批次系统的历史记录**（Batch 2/3/4 被原方案视为已完成，新方案重新拆分为不同阶段）。旧批次记录不再更新，保留作技术参考。
 
 ## 验收命令
 
@@ -172,11 +182,16 @@ cells:micro 在 Go 官方镜像中已有 /go，不能直接 mkdir go，已改为
 - 当前支持原始 `micro/micro/v5@v5.0.0` Registry、unary client/server/raw Frame 与 Registry.Watch server streaming；Router/Broker/Events/Store/Runtime/Build/Agent 的计划内 streaming 和 Network 映射已补齐，逐项证据见 `compat/v5/README.md`。
 - 原始上游 v4 不处理；client、Proxy/Network、Transport/DialTimeout 与默认值差异仍待单独评审。
 
-## 去快照迁移完成记录
+## Batch 1 验收结论（去快照迁移）
 
-- 直接依赖 `go-micro.dev/v6 v6.18.0`，无 replace；`internal/upstream/gmicro` 已移除，旧同步脚本已删除。
-- 普通 facade 和 `compat/v3` 已统一切到上游公开类型，公开符号基线未减少。
-- errors：上游 `Error`/`MultiError` 与描述符唯一化。
+- 直接依赖 `go-micro.dev/v6 v6.18.0`，无 replace；`internal/upstream/gmicro` 已移除（272 文件），旧同步脚本 `scripts/sync_gmicro_v6.py` 已删除。
+- 36 个公开 facade `api_alias.go` 指向 `go-micro.dev/v6` 公开类型；生成器 `scripts/gen_v6_public_api.go` 通过 `go list -m` 从模块缓存读取上游源码。
+- errors：上游 `Error`/`MultiError` 与描述符唯一化，`proto/errors` 为薄别名。
+- protorpc：上游 `Request`/`Response` 别名，描述符从 `protoregistry.GlobalFiles` 解析。
+- codec：`codec/bytes` 直接别名上游 `Codec`/`Frame`/`NewCodec`；`compat/v3` 显式转换 public↔legacy Frame。
+- `scripts/check_v6_module_migration.py --enforce-v6` 检查快照不存在、go.mod 精确版本和无 replace。
+- 全量验证：`go build/vet ./...` 通过；86 个测试包通过；`go mod verify` / `go mod tidy -diff` 通过；facade 公开符号 0 缺失；6 个核心类型与上游 reflect 身份一致。
+- 提交 `672bcd12`，已推送 `origin/master`。
 - protorpc：上游 envelope 唯一化，legacy 使用旧 proto API。
 - codec：公开 `codec/bytes` 别名上游，compat 显式处理同名 Frame，JSON/raw/streaming 测试通过。
 - `scripts/check_v6_module_migration.py --enforce-v6` 现在检查快照、replace 和精确版本。
