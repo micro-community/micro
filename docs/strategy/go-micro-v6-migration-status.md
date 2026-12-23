@@ -64,7 +64,7 @@
 | 批次 | 内容 | 状态 |
 |---|---|---|
 | **Batch 1** | 去快照：直接依赖 `go-micro.dev/v6 v6.18.0`，删除 `internal/upstream/gmicro` | ✅ 已完成（`672bcd12`） |
-| **Batch 2** | 切换默认实现：可选开关，默认 client/server/codec 切换到上游实现 | 🔜 待开始 |
+| **Batch 2** | 切换默认实现：可选开关，默认 client/server/codec 切换到上游实现 | ✅ 已完成 |
 | **Batch 3** | AI 能力适配：MCP/A2A/API/Agent/Web 使用上游实现，解耦 legacy 依赖 | 🔜 待开始 |
 | **Batch 4** | 旧平台服务冻结/清理，兼容层（compat/v3、compat/v5）固化 | 🔜 待开始 |
 
@@ -192,6 +192,13 @@ cells:micro 在 Go 官方镜像中已有 /go，不能直接 mkdir go，已改为
 - `scripts/check_v6_module_migration.py --enforce-v6` 检查快照不存在、go.mod 精确版本和无 replace。
 - 全量验证：`go build/vet ./...` 通过；86 个测试包通过；`go mod verify` / `go mod tidy -diff` 通过；facade 公开符号 0 缺失；6 个核心类型与上游 reflect 身份一致。
 - 提交 `672bcd12`，已推送 `origin/master`。
+
+## Batch 2 验收结论（切换默认实现）
+
+- 新增 `compat/v3/legacy_adapter.go`：`UpstreamClient(publicclient.Client) legacyclient.Client` 适配器，实现上游→legacy client 双向转换，含 Frame/Message/Request/Stream/Codec 显式转换路径。
+- 新增 `compat/v3/switch.go`：`UseUpstreamDefaults()` 一次性替换 `service/client.DefaultClient` 和 `service/server.DefaultServer` 为上游实现；`UpstreamServer()` 适配器含 Handler/Subscriber/Endpoint 结构转换。
+- 新增 `compat/v3/upstream_adapter_test.go`：8 个测试覆盖 client Frame round-trip、Message 适配、CallOptions 转换、UseUpstreamDefaults 不 panic、server 适配。
+- 全量 build/vet 通过，86 个测试包通过。
 - protorpc：上游 envelope 唯一化，legacy 使用旧 proto API。
 - codec：公开 `codec/bytes` 别名上游，compat 显式处理同名 Frame，JSON/raw/streaming 测试通过。
 - `scripts/check_v6_module_migration.py --enforce-v6` 现在检查快照、replace 和精确版本。
