@@ -3,12 +3,12 @@ package v3
 import (
 	"context"
 
-	publicclient "github.com/micro-community/micro/v6/client"
-	publiccodec "github.com/micro-community/micro/v6/codec"
-	publicbytes "github.com/micro-community/micro/v6/codec/bytes"
 	legacyclient "github.com/micro-community/micro/v6/service/client"
 	legacycodec "github.com/micro-community/micro/v6/util/codec"
 	legacybytes "github.com/micro-community/micro/v6/util/codec/bytes"
+	publicclient "go-micro.dev/v6/client"
+	publiccodec "go-micro.dev/v6/codec"
+	publicbytes "go-micro.dev/v6/codec/bytes"
 )
 
 // WrapClient exposes a legacy v3 client through the public v6 client interface.
@@ -101,7 +101,8 @@ func legacyCallOptions(opts []publicclient.CallOption) []legacyclient.CallOption
 }
 
 func (a *clientAdapter) Call(ctx context.Context, req publicclient.Request, rsp interface{}, opts ...publicclient.CallOption) error {
-	if frame, ok := rsp.(*publicbytes.Frame); ok {
+	switch frame := rsp.(type) {
+	case *publicbytes.Frame:
 		var legacy legacybytes.Frame
 		if err := a.c.Call(ctx, a.toLegacyRequest(req), &legacy, legacyCallOptions(opts)...); err != nil {
 			return err
@@ -170,7 +171,8 @@ func (s stream) Request() publicclient.Request   { return request{r: s.s.Request
 func (s stream) Response() publicclient.Response { return response{r: s.s.Response()} }
 func (s stream) Send(v interface{}) error        { return s.s.Send(toLegacyBody(v)) }
 func (s stream) Recv(v interface{}) error {
-	if frame, ok := v.(*publicbytes.Frame); ok {
+	switch frame := v.(type) {
+	case *publicbytes.Frame:
 		var legacy legacybytes.Frame
 		if err := s.s.Recv(&legacy); err != nil {
 			return err
@@ -190,10 +192,12 @@ func (s stream) CloseSend() error {
 }
 
 func toLegacyBody(body interface{}) interface{} {
-	if frame, ok := body.(*publicbytes.Frame); ok {
+	switch frame := body.(type) {
+	case *publicbytes.Frame:
 		return &legacybytes.Frame{Data: frame.Data}
+	default:
+		return body
 	}
-	return body
 }
 
 func fromLegacyBody(body interface{}) interface{} {

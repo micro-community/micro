@@ -22,8 +22,8 @@ import (
 	"strconv"
 	"sync"
 
+	proto "github.com/golang/protobuf/proto"
 	"github.com/micro-community/micro/v6/codec"
-	"google.golang.org/protobuf/proto"
 )
 
 type flusher interface {

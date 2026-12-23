@@ -88,6 +88,9 @@ def main():
         return 0
 
     errors = []
+    snapshot = root / "internal/upstream/gmicro"
+    if snapshot.exists():
+        errors.append("internal/upstream/gmicro must not exist")
     expected = "module " + args.target_module
     try:
         module_lines = (root / "go.mod").read_text().splitlines()
@@ -96,6 +99,10 @@ def main():
     else:
         if not any(line.strip() == expected for line in module_lines):
             errors.append(f"root go.mod must contain {expected!r}")
+        if not any(line.strip() == "go-micro.dev/v6 v6.18.0" for line in module_lines):
+            errors.append("root go.mod must require go-micro.dev/v6 v6.18.0 directly")
+        if any(line.strip().startswith("replace") and "go-micro.dev/v6" in line for line in module_lines):
+            errors.append("go-micro.dev/v6 replace is not allowed")
     if occurrences:
         errors.append(f"legacy module remains in {len(occurrences)} root-module files")
     for error in errors:
