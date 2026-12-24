@@ -10,6 +10,9 @@ summary: Architecture - Design, goals and tradeoffs
 ## Architecture
 {: .no_toc }
 
+> 中文 / 当前 v6 架构图（ASCII 线框图，含整体/产品/应用/数据/技术含安全合规）见
+> [micro-v6-architecture.md](./micro-v6-architecture.md)。本文为英文原始设计文档。
+
 This document covers the architecture of micro, design decisions and tradeoffs made.
 
 ## Contents
